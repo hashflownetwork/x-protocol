@@ -2,36 +2,36 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   ILayerZeroNonceContract,
   ILayerZeroNonceContractInterface,
-} from "../../../../contracts/interfaces/external/ILayerZeroNonceContract";
+} from '../../../../contracts/interfaces/external/ILayerZeroNonceContract.js';
 
 const _abi = [
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "dstChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: 'dstChainId',
+        type: 'uint16',
       },
       {
-        internalType: "bytes",
-        name: "path",
-        type: "bytes",
+        internalType: 'bytes',
+        name: 'path',
+        type: 'bytes',
       },
     ],
-    name: "outboundNonce",
+    name: 'outboundNonce',
     outputs: [
       {
-        internalType: "uint64",
-        name: "",
-        type: "uint64",
+        internalType: 'uint64',
+        name: '',
+        type: 'uint64',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
 ] as const;
 
@@ -42,12 +42,12 @@ export class ILayerZeroNonceContract__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): ILayerZeroNonceContract {
     return new Contract(
       address,
       _abi,
-      runner
+      runner,
     ) as unknown as ILayerZeroNonceContract;
   }
 }

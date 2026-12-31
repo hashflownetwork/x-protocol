@@ -6,10 +6,10 @@ interface ILayerZeroOracle {
     // @notice query the oracle price for relaying block information to the destination chain
     // @param _dstChainId the destination endpoint identifier
     // @param _outboundProofType the proof type identifier to specify the data to be relayed
-    function getPrice(uint16 _dstChainId, uint16 _outboundProofType)
-        external
-        view
-        returns (uint256 price);
+    function getPrice(
+        uint16 _dstChainId,
+        uint16 _outboundProofType
+    ) external view returns (uint256 price);
 
     // @notice Ultra-Light Node notifies the Oracle of a new block information relaying request
     // @param _dstChainId the destination endpoint identifier

@@ -12,38 +12,38 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
   TypedEventLog,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export interface ILayerZeroRelayerInterface extends Interface {
   getFunction(
-    nameOrSignature: "getPrice" | "isApproved" | "notifyRelayer"
+    nameOrSignature: 'getPrice' | 'isApproved' | 'notifyRelayer',
   ): FunctionFragment;
 
   encodeFunctionData(
-    functionFragment: "getPrice",
-    values: [BigNumberish, BigNumberish, AddressLike, BigNumberish, BytesLike]
+    functionFragment: 'getPrice',
+    values: [BigNumberish, BigNumberish, AddressLike, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "isApproved",
-    values: [AddressLike]
+    functionFragment: 'isApproved',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "notifyRelayer",
-    values: [BigNumberish, BigNumberish, BytesLike]
+    functionFragment: 'notifyRelayer',
+    values: [BigNumberish, BigNumberish, BytesLike],
   ): string;
 
-  decodeFunctionResult(functionFragment: "getPrice", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "isApproved", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'getPrice', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'isApproved', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "notifyRelayer",
-    data: BytesLike
+    functionFragment: 'notifyRelayer',
+    data: BytesLike,
   ): Result;
 }
 
@@ -56,38 +56,38 @@ export interface ILayerZeroRelayer extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   getPrice: TypedContractMethod<
@@ -96,54 +96,54 @@ export interface ILayerZeroRelayer extends BaseContract {
       _outboundProofType: BigNumberish,
       _userApplication: AddressLike,
       _payloadSize: BigNumberish,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [bigint],
-    "view"
+    'view'
   >;
 
-  isApproved: TypedContractMethod<[_address: AddressLike], [boolean], "view">;
+  isApproved: TypedContractMethod<[_address: AddressLike], [boolean], 'view'>;
 
   notifyRelayer: TypedContractMethod<
     [
       _dstChainId: BigNumberish,
       _outboundProofType: BigNumberish,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "getPrice"
+    nameOrSignature: 'getPrice',
   ): TypedContractMethod<
     [
       _dstChainId: BigNumberish,
       _outboundProofType: BigNumberish,
       _userApplication: AddressLike,
       _payloadSize: BigNumberish,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [bigint],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "isApproved"
-  ): TypedContractMethod<[_address: AddressLike], [boolean], "view">;
+    nameOrSignature: 'isApproved',
+  ): TypedContractMethod<[_address: AddressLike], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "notifyRelayer"
+    nameOrSignature: 'notifyRelayer',
   ): TypedContractMethod<
     [
       _dstChainId: BigNumberish,
       _outboundProofType: BigNumberish,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   filters: {};

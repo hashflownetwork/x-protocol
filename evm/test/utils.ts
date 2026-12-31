@@ -1,18 +1,17 @@
-import {
+import type {
   BigNumberish,
   TransactionResponse,
-  solidityPackedKeccak256,
   Signer,
   TypedDataDomain,
 } from 'ethers';
-import {
+import { solidityPackedKeccak256 } from 'ethers';
+import type {
+  HardhatEthers,
   HardhatEthersSigner,
-  SignerWithAddress,
-} from '@nomicfoundation/hardhat-ethers/signers';
-import { HardhatRuntimeEnvironment } from 'hardhat/types';
+} from '@nomicfoundation/hardhat-ethers/types';
 
 export async function sendETH(
-  signer: SignerWithAddress,
+  signer: HardhatEthersSigner,
   value: BigNumberish,
   recipient: string,
 ): Promise<TransactionResponse> {
@@ -400,10 +399,10 @@ export function expandTo18Decimals(n: number): bigint {
 }
 
 export async function mineBlock(
-  hre: HardhatRuntimeEnvironment,
+  ethers: HardhatEthers,
   timestamp: number,
 ): Promise<void> {
-  return hre.ethers.provider.send('evm_mine', [timestamp]);
+  return ethers.provider.send('evm_mine', [timestamp]);
 }
 
 export function hashMessage(message: string): string {

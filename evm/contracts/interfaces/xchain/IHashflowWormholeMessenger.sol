@@ -50,24 +50,21 @@ interface IHashflowWormholeMessenger is IHashflowXChainMessenger {
 
     /// @notice Returns the associated Hashflow Chain ID to a Wormhole Chain ID.
     /// @param wormholeChainId The Wormhole Chain ID.
-    function wormholeChainIdToHChainId(uint16 wormholeChainId)
-        external
-        view
-        returns (uint16);
+    function wormholeChainIdToHChainId(
+        uint16 wormholeChainId
+    ) external view returns (uint16);
 
     /// @notice Returns the associated Wormhole Chain ID to a Hashflow Chain ID.
     /// @param hChainId The Hashflow Chain Id.
-    function hChainIdToWormholeChainId(uint16 hChainId)
-        external
-        view
-        returns (uint16);
+    function hChainIdToWormholeChainId(
+        uint16 hChainId
+    ) external view returns (uint16);
 
     /// @notice Returns the currently set permissioned Relayer for a Hashflow Chain.
     /// @param hChainId The Hashflow Chain ID.
-    function permissionedRelayers(uint16 hChainId)
-        external
-        view
-        returns (bytes32);
+    function permissionedRelayers(
+        uint16 hChainId
+    ) external view returns (bytes32);
 
     /// @notice Updates the Wormhole bridge endpoint.
     /// @param wormhole The new Wormhole bridge endpoint.
@@ -79,14 +76,17 @@ interface IHashflowWormholeMessenger is IHashflowXChainMessenger {
 
     /// @notice Updates the Wormhole fast consistency level.
     /// @param consistencyLevel The new fast consistency level.
-    function updateWormholeConsistencyLevelFast(uint8 consistencyLevel)
-        external;
+    function updateWormholeConsistencyLevelFast(
+        uint8 consistencyLevel
+    ) external;
 
     /// @notice Updates the permissioned Relayer for a hashflow chain ID.
     /// @param hChainId The Hashflow Chain ID.
     /// @param relayer The permissioned Relayer.
-    function updatePermissionedRelayer(uint16 hChainId, bytes32 relayer)
-        external;
+    function updatePermissionedRelayer(
+        uint16 hChainId,
+        bytes32 relayer
+    ) external;
 
     /// @notice Receives a message sent via Wormhole.
     /// @param encodedVM the encoded Wormhole VAA.

@@ -25,12 +25,9 @@ contract HashflowFactory is IHashflowFactory, Ownable2Step, Initializable {
     mapping(address => bool) public allowedPoolCreators;
 
     /// @inheritdoc IHashflowFactory
-    function initialize(address _router)
-        external
-        override
-        initializer
-        onlyOwner
-    {
+    function initialize(
+        address _router
+    ) external override initializer onlyOwner {
         require(
             _router != address(0),
             'HashflowFactory::initialize Router cannot be 0 address.'
@@ -39,11 +36,10 @@ contract HashflowFactory is IHashflowFactory, Ownable2Step, Initializable {
     }
 
     /// @inheritdoc IHashflowFactory
-    function updatePoolCreatorAuthorization(address poolCreator, bool status)
-        external
-        override
-        onlyOwner
-    {
+    function updatePoolCreatorAuthorization(
+        address poolCreator,
+        bool status
+    ) external override onlyOwner {
         require(
             poolCreator != address(0),
             'HashflowFactory::updatePoolCreatorAuthorization Pool creator cannot be 0 address.'
@@ -53,10 +49,10 @@ contract HashflowFactory is IHashflowFactory, Ownable2Step, Initializable {
     }
 
     /// @inheritdoc IHashflowFactory
-    function createPool(string calldata name, address signer)
-        external
-        override
-    {
+    function createPool(
+        string calldata name,
+        address signer
+    ) external override {
         require(
             allowedPoolCreators[_msgSender()],
             'HashflowFactory::createPool Not authorized.'

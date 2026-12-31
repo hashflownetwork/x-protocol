@@ -29,9 +29,10 @@ contract DummyXChainApp {
         );
     }
 
-    function authorizeXChainMessengerCaller(address router, address messenger)
-        external
-    {
+    function authorizeXChainMessengerCaller(
+        address router,
+        address messenger
+    ) external {
         IHashflowRouter(router).updateXChainMessengerCallerAuthorization(
             messenger,
             true
@@ -50,11 +51,9 @@ contract DummyXChainApp {
         );
     }
 
-    function debugXCalldata(address dstContract)
-        external
-        pure
-        returns (bytes32, bytes memory)
-    {
+    function debugXCalldata(
+        address dstContract
+    ) external pure returns (bytes32, bytes memory) {
         return (
             bytes32(uint256(uint160(dstContract))),
             abi.encodeWithSelector(DummyXChainApp.xChainReceive.selector, 4)

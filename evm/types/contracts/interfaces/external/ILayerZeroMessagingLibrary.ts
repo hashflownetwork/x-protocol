@@ -12,30 +12,30 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
   TypedEventLog,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export interface ILayerZeroMessagingLibraryInterface extends Interface {
   getFunction(
-    nameOrSignature: "estimateFees" | "getConfig" | "send" | "setConfig"
+    nameOrSignature: 'estimateFees' | 'getConfig' | 'send' | 'setConfig',
   ): FunctionFragment;
 
   encodeFunctionData(
-    functionFragment: "estimateFees",
-    values: [BigNumberish, AddressLike, BytesLike, boolean, BytesLike]
+    functionFragment: 'estimateFees',
+    values: [BigNumberish, AddressLike, BytesLike, boolean, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getConfig",
-    values: [BigNumberish, AddressLike, BigNumberish]
+    functionFragment: 'getConfig',
+    values: [BigNumberish, AddressLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "send",
+    functionFragment: 'send',
     values: [
       AddressLike,
       BigNumberish,
@@ -44,21 +44,21 @@ export interface ILayerZeroMessagingLibraryInterface extends Interface {
       BytesLike,
       AddressLike,
       AddressLike,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "setConfig",
-    values: [BigNumberish, AddressLike, BigNumberish, BytesLike]
+    functionFragment: 'setConfig',
+    values: [BigNumberish, AddressLike, BigNumberish, BytesLike],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "estimateFees",
-    data: BytesLike
+    functionFragment: 'estimateFees',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "getConfig", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "send", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "setConfig", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'getConfig', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'send', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'setConfig', data: BytesLike): Result;
 }
 
 export interface ILayerZeroMessagingLibrary extends BaseContract {
@@ -70,38 +70,38 @@ export interface ILayerZeroMessagingLibrary extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   estimateFees: TypedContractMethod<
@@ -110,20 +110,20 @@ export interface ILayerZeroMessagingLibrary extends BaseContract {
       _userApplication: AddressLike,
       _payload: BytesLike,
       _payInZRO: boolean,
-      _adapterParam: BytesLike
+      _adapterParam: BytesLike,
     ],
     [[bigint, bigint] & { nativeFee: bigint; zroFee: bigint }],
-    "view"
+    'view'
   >;
 
   getConfig: TypedContractMethod<
     [
       _chainId: BigNumberish,
       _userApplication: AddressLike,
-      _configType: BigNumberish
+      _configType: BigNumberish,
     ],
     [string],
-    "view"
+    'view'
   >;
 
   send: TypedContractMethod<
@@ -135,10 +135,10 @@ export interface ILayerZeroMessagingLibrary extends BaseContract {
       _payload: BytesLike,
       refundAddress: AddressLike,
       _zroPaymentAddress: AddressLike,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   setConfig: TypedContractMethod<
@@ -146,42 +146,42 @@ export interface ILayerZeroMessagingLibrary extends BaseContract {
       _chainId: BigNumberish,
       _userApplication: AddressLike,
       _configType: BigNumberish,
-      _config: BytesLike
+      _config: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "estimateFees"
+    nameOrSignature: 'estimateFees',
   ): TypedContractMethod<
     [
       _chainId: BigNumberish,
       _userApplication: AddressLike,
       _payload: BytesLike,
       _payInZRO: boolean,
-      _adapterParam: BytesLike
+      _adapterParam: BytesLike,
     ],
     [[bigint, bigint] & { nativeFee: bigint; zroFee: bigint }],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "getConfig"
+    nameOrSignature: 'getConfig',
   ): TypedContractMethod<
     [
       _chainId: BigNumberish,
       _userApplication: AddressLike,
-      _configType: BigNumberish
+      _configType: BigNumberish,
     ],
     [string],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "send"
+    nameOrSignature: 'send',
   ): TypedContractMethod<
     [
       _userApplication: AddressLike,
@@ -191,22 +191,22 @@ export interface ILayerZeroMessagingLibrary extends BaseContract {
       _payload: BytesLike,
       refundAddress: AddressLike,
       _zroPaymentAddress: AddressLike,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "setConfig"
+    nameOrSignature: 'setConfig',
   ): TypedContractMethod<
     [
       _chainId: BigNumberish,
       _userApplication: AddressLike,
       _configType: BigNumberish,
-      _config: BytesLike
+      _config: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   filters: {};

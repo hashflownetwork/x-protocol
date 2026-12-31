@@ -2,11 +2,11 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   IHashflowXChainMessenger,
   IHashflowXChainMessengerInterface,
-} from "../../../../contracts/interfaces/xchain/IHashflowXChainMessenger";
+} from '../../../../contracts/interfaces/xchain/IHashflowXChainMessenger.js';
 
 const _abi = [
   {
@@ -14,184 +14,184 @@ const _abi = [
     inputs: [
       {
         indexed: false,
-        internalType: "uint16",
-        name: "chainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: 'chainId',
+        type: 'uint16',
       },
       {
         indexed: false,
-        internalType: "bytes",
-        name: "remoteAddress",
-        type: "bytes",
+        internalType: 'bytes',
+        name: 'remoteAddress',
+        type: 'bytes',
       },
     ],
-    name: "UpdateXChainRemoteAddress",
-    type: "event",
+    name: 'UpdateXChainRemoteAddress',
+    type: 'event',
   },
   {
     inputs: [],
-    name: "hChainId",
+    name: 'hChainId',
     outputs: [
       {
-        internalType: "uint16",
-        name: "",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '',
+        type: 'uint16',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [],
-    name: "router",
+    name: 'router',
     outputs: [
       {
-        internalType: "address",
-        name: "",
-        type: "address",
+        internalType: 'address',
+        name: '',
+        type: 'address',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
         components: [
           {
-            internalType: "uint16",
-            name: "srcChainId",
-            type: "uint16",
+            internalType: 'uint16',
+            name: 'srcChainId',
+            type: 'uint16',
           },
           {
-            internalType: "uint16",
-            name: "dstChainId",
-            type: "uint16",
+            internalType: 'uint16',
+            name: 'dstChainId',
+            type: 'uint16',
           },
           {
-            internalType: "address",
-            name: "srcPool",
-            type: "address",
+            internalType: 'address',
+            name: 'srcPool',
+            type: 'address',
           },
           {
-            internalType: "bytes32",
-            name: "dstPool",
-            type: "bytes32",
+            internalType: 'bytes32',
+            name: 'dstPool',
+            type: 'bytes32',
           },
           {
-            internalType: "address",
-            name: "srcExternalAccount",
-            type: "address",
+            internalType: 'address',
+            name: 'srcExternalAccount',
+            type: 'address',
           },
           {
-            internalType: "bytes32",
-            name: "dstExternalAccount",
-            type: "bytes32",
+            internalType: 'bytes32',
+            name: 'dstExternalAccount',
+            type: 'bytes32',
           },
           {
-            internalType: "address",
-            name: "trader",
-            type: "address",
+            internalType: 'address',
+            name: 'trader',
+            type: 'address',
           },
           {
-            internalType: "bytes32",
-            name: "dstTrader",
-            type: "bytes32",
+            internalType: 'bytes32',
+            name: 'dstTrader',
+            type: 'bytes32',
           },
           {
-            internalType: "address",
-            name: "baseToken",
-            type: "address",
+            internalType: 'address',
+            name: 'baseToken',
+            type: 'address',
           },
           {
-            internalType: "bytes32",
-            name: "quoteToken",
-            type: "bytes32",
+            internalType: 'bytes32',
+            name: 'quoteToken',
+            type: 'bytes32',
           },
           {
-            internalType: "uint256",
-            name: "baseTokenAmount",
-            type: "uint256",
+            internalType: 'uint256',
+            name: 'baseTokenAmount',
+            type: 'uint256',
           },
           {
-            internalType: "uint256",
-            name: "quoteTokenAmount",
-            type: "uint256",
+            internalType: 'uint256',
+            name: 'quoteTokenAmount',
+            type: 'uint256',
           },
           {
-            internalType: "bytes32",
-            name: "txid",
-            type: "bytes32",
+            internalType: 'bytes32',
+            name: 'txid',
+            type: 'bytes32',
           },
         ],
-        internalType: "struct IHashflowXChainMessenger.XChainQuote",
-        name: "xChainQuote",
-        type: "tuple",
+        internalType: 'struct IHashflowXChainMessenger.XChainQuote',
+        name: 'xChainQuote',
+        type: 'tuple',
       },
       {
-        internalType: "address",
-        name: "caller",
-        type: "address",
+        internalType: 'address',
+        name: 'caller',
+        type: 'address',
       },
       {
-        internalType: "bytes32",
-        name: "dstContract",
-        type: "bytes32",
+        internalType: 'bytes32',
+        name: 'dstContract',
+        type: 'bytes32',
       },
       {
-        internalType: "bytes",
-        name: "dstCalldata",
-        type: "bytes",
+        internalType: 'bytes',
+        name: 'dstCalldata',
+        type: 'bytes',
       },
     ],
-    name: "tradeXChain",
+    name: 'tradeXChain',
     outputs: [],
-    stateMutability: "payable",
-    type: "function",
+    stateMutability: 'payable',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "hChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: 'hChainId',
+        type: 'uint16',
       },
       {
-        internalType: "bytes",
-        name: "remoteAddress",
-        type: "bytes",
+        internalType: 'bytes',
+        name: 'remoteAddress',
+        type: 'bytes',
       },
     ],
-    name: "updateXChainRemoteAddress",
+    name: 'updateXChainRemoteAddress',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
   {
     inputs: [],
-    name: "withdrawFunds",
+    name: 'withdrawFunds',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "hChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: 'hChainId',
+        type: 'uint16',
       },
     ],
-    name: "xChainRemotes",
+    name: 'xChainRemotes',
     outputs: [
       {
-        internalType: "bytes",
-        name: "",
-        type: "bytes",
+        internalType: 'bytes',
+        name: '',
+        type: 'bytes',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
 ] as const;
 
@@ -202,12 +202,12 @@ export class IHashflowXChainMessenger__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): IHashflowXChainMessenger {
     return new Contract(
       address,
       _abi,
-      runner
+      runner,
     ) as unknown as IHashflowXChainMessenger;
   }
 }

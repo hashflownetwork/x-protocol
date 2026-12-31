@@ -2,11 +2,11 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   IHashflowFactory,
   IHashflowFactoryInterface,
-} from "../../../contracts/interfaces/IHashflowFactory";
+} from '../../../contracts/interfaces/IHashflowFactory.js';
 
 const _abi = [
   {
@@ -14,151 +14,151 @@ const _abi = [
     inputs: [
       {
         indexed: false,
-        internalType: "address",
-        name: "pool",
-        type: "address",
+        internalType: 'address',
+        name: 'pool',
+        type: 'address',
       },
       {
         indexed: false,
-        internalType: "address",
-        name: "operations",
-        type: "address",
+        internalType: 'address',
+        name: 'operations',
+        type: 'address',
       },
     ],
-    name: "CreatePool",
-    type: "event",
+    name: 'CreatePool',
+    type: 'event',
   },
   {
     anonymous: false,
     inputs: [
       {
         indexed: false,
-        internalType: "address",
-        name: "poolCreator",
-        type: "address",
+        internalType: 'address',
+        name: 'poolCreator',
+        type: 'address',
       },
       {
         indexed: false,
-        internalType: "bool",
-        name: "authorizationStatus",
-        type: "bool",
+        internalType: 'bool',
+        name: 'authorizationStatus',
+        type: 'bool',
       },
     ],
-    name: "UpdatePoolCreatorAuthorization",
-    type: "event",
+    name: 'UpdatePoolCreatorAuthorization',
+    type: 'event',
   },
   {
     anonymous: false,
     inputs: [
       {
         indexed: false,
-        internalType: "address",
-        name: "poolImpl",
-        type: "address",
+        internalType: 'address',
+        name: 'poolImpl',
+        type: 'address',
       },
       {
         indexed: false,
-        internalType: "address",
-        name: "prevPoolImpl",
-        type: "address",
+        internalType: 'address',
+        name: 'prevPoolImpl',
+        type: 'address',
       },
     ],
-    name: "UpdatePoolImplementation",
-    type: "event",
+    name: 'UpdatePoolImplementation',
+    type: 'event',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "poolCreator",
-        type: "address",
+        internalType: 'address',
+        name: 'poolCreator',
+        type: 'address',
       },
     ],
-    name: "allowedPoolCreators",
+    name: 'allowedPoolCreators',
     outputs: [
       {
-        internalType: "bool",
-        name: "",
-        type: "bool",
+        internalType: 'bool',
+        name: '',
+        type: 'bool',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "string",
-        name: "name",
-        type: "string",
+        internalType: 'string',
+        name: 'name',
+        type: 'string',
       },
       {
-        internalType: "address",
-        name: "signer",
-        type: "address",
+        internalType: 'address',
+        name: 'signer',
+        type: 'address',
       },
     ],
-    name: "createPool",
+    name: 'createPool',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "router",
-        type: "address",
+        internalType: 'address',
+        name: 'router',
+        type: 'address',
       },
     ],
-    name: "initialize",
+    name: 'initialize',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
   {
     inputs: [],
-    name: "router",
+    name: 'router',
     outputs: [
       {
-        internalType: "address",
-        name: "",
-        type: "address",
+        internalType: 'address',
+        name: '',
+        type: 'address',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "poolCreator",
-        type: "address",
+        internalType: 'address',
+        name: 'poolCreator',
+        type: 'address',
       },
       {
-        internalType: "bool",
-        name: "status",
-        type: "bool",
+        internalType: 'bool',
+        name: 'status',
+        type: 'bool',
       },
     ],
-    name: "updatePoolCreatorAuthorization",
+    name: 'updatePoolCreatorAuthorization',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "poolImpl",
-        type: "address",
+        internalType: 'address',
+        name: 'poolImpl',
+        type: 'address',
       },
     ],
-    name: "updatePoolImpl",
+    name: 'updatePoolImpl',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
 ] as const;
 
@@ -169,7 +169,7 @@ export class IHashflowFactory__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): IHashflowFactory {
     return new Contract(address, _abi, runner) as unknown as IHashflowFactory;
   }

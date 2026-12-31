@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../common";
+} from '../common.js';
 
 export declare namespace IHashflowRouter {
   export type XChainFillMessageStruct = {
@@ -49,7 +49,7 @@ export declare namespace IHashflowRouter {
     txid: string,
     srcCaller: string,
     dstContract: string,
-    dstContractCalldata: string
+    dstContractCalldata: string,
   ] & {
     srcHashflowChainId: bigint;
     srcPool: string;
@@ -91,7 +91,7 @@ export declare namespace IQuote {
     quoteExpiry: bigint,
     txid: string,
     takerSignature: string,
-    makerSignature: string
+    makerSignature: string,
   ] & {
     pool: string;
     externalAccount: string;
@@ -135,7 +135,7 @@ export declare namespace IQuote {
     quoteExpiry: bigint,
     nonce: bigint,
     txid: string,
-    signature: string
+    signature: string,
   ] & {
     pool: string;
     externalAccount: string;
@@ -189,7 +189,7 @@ export declare namespace IQuote {
     txid: string,
     xChainMessenger: string,
     takerSignature: string,
-    makerSignature: string
+    makerSignature: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -247,7 +247,7 @@ export declare namespace IQuote {
     nonce: bigint,
     txid: string,
     xChainMessenger: string,
-    signature: string
+    signature: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -272,126 +272,126 @@ export declare namespace IQuote {
 export interface HashflowRouterInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "_WETH"
-      | "acceptOwnership"
-      | "authorizedPools"
-      | "authorizedXChainCallers"
-      | "authorizedXChainMessengersByCallee"
-      | "authorizedXChainMessengersByPool"
-      | "authorizedXChainPools"
-      | "eip712Domain"
-      | "factory"
-      | "fillXChain"
-      | "forceUnauthorizePool"
-      | "initialize"
-      | "killswitchPool"
-      | "limitOrderGuardian"
-      | "owner"
-      | "pendingOwner"
-      | "renounceOwnership"
-      | "tradeRFQM"
-      | "tradeRFQMLimitOrder"
-      | "tradeRFQMLimitOrderWithPermit"
-      | "tradeRFQMWithPermit"
-      | "tradeRFQT"
-      | "tradeRFQTWithPermit"
-      | "tradeXChainRFQM"
-      | "tradeXChainRFQMWithPermit"
-      | "tradeXChainRFQT"
-      | "tradeXChainRFQTWithPermit"
-      | "transferOwnership"
-      | "updateLimitOrderGuardian"
-      | "updatePoolAuthorization"
-      | "updateXChainCallerAuthorization"
-      | "updateXChainMessengerAuthorization"
-      | "updateXChainMessengerCallerAuthorization"
-      | "updateXChainPoolAuthorization"
-      | "withdrawFunds"
+      | '_WETH'
+      | 'acceptOwnership'
+      | 'authorizedPools'
+      | 'authorizedXChainCallers'
+      | 'authorizedXChainMessengersByCallee'
+      | 'authorizedXChainMessengersByPool'
+      | 'authorizedXChainPools'
+      | 'eip712Domain'
+      | 'factory'
+      | 'fillXChain'
+      | 'forceUnauthorizePool'
+      | 'initialize'
+      | 'killswitchPool'
+      | 'limitOrderGuardian'
+      | 'owner'
+      | 'pendingOwner'
+      | 'renounceOwnership'
+      | 'tradeRFQM'
+      | 'tradeRFQMLimitOrder'
+      | 'tradeRFQMLimitOrderWithPermit'
+      | 'tradeRFQMWithPermit'
+      | 'tradeRFQT'
+      | 'tradeRFQTWithPermit'
+      | 'tradeXChainRFQM'
+      | 'tradeXChainRFQMWithPermit'
+      | 'tradeXChainRFQT'
+      | 'tradeXChainRFQTWithPermit'
+      | 'transferOwnership'
+      | 'updateLimitOrderGuardian'
+      | 'updatePoolAuthorization'
+      | 'updateXChainCallerAuthorization'
+      | 'updateXChainMessengerAuthorization'
+      | 'updateXChainMessengerCallerAuthorization'
+      | 'updateXChainPoolAuthorization'
+      | 'withdrawFunds',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
-      | "EIP712DomainChanged"
-      | "Initialized"
-      | "OwnershipTransferStarted"
-      | "OwnershipTransferred"
-      | "UpdateLimitOrderGuardian"
-      | "UpdatePoolAuthorizaton"
-      | "UpdateXChainCallerAuthorization"
-      | "UpdateXChainMessengerAuthorization"
-      | "UpdateXChainMessengerCallerAuthorization"
-      | "UpdateXChainPoolAuthorization"
+      | 'EIP712DomainChanged'
+      | 'Initialized'
+      | 'OwnershipTransferStarted'
+      | 'OwnershipTransferred'
+      | 'UpdateLimitOrderGuardian'
+      | 'UpdatePoolAuthorizaton'
+      | 'UpdateXChainCallerAuthorization'
+      | 'UpdateXChainMessengerAuthorization'
+      | 'UpdateXChainMessengerCallerAuthorization'
+      | 'UpdateXChainPoolAuthorization',
   ): EventFragment;
 
-  encodeFunctionData(functionFragment: "_WETH", values?: undefined): string;
+  encodeFunctionData(functionFragment: '_WETH', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "acceptOwnership",
-    values?: undefined
+    functionFragment: 'acceptOwnership',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "authorizedPools",
-    values: [AddressLike]
+    functionFragment: 'authorizedPools',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "authorizedXChainCallers",
-    values: [AddressLike, BigNumberish, BytesLike]
+    functionFragment: 'authorizedXChainCallers',
+    values: [AddressLike, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "authorizedXChainMessengersByCallee",
-    values: [AddressLike, AddressLike]
+    functionFragment: 'authorizedXChainMessengersByCallee',
+    values: [AddressLike, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "authorizedXChainMessengersByPool",
-    values: [AddressLike, AddressLike]
+    functionFragment: 'authorizedXChainMessengersByPool',
+    values: [AddressLike, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "authorizedXChainPools",
-    values: [BytesLike, BigNumberish, BytesLike]
+    functionFragment: 'authorizedXChainPools',
+    values: [BytesLike, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "eip712Domain",
-    values?: undefined
+    functionFragment: 'eip712Domain',
+    values?: undefined,
   ): string;
-  encodeFunctionData(functionFragment: "factory", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'factory', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "fillXChain",
-    values: [IHashflowRouter.XChainFillMessageStruct]
-  ): string;
-  encodeFunctionData(
-    functionFragment: "forceUnauthorizePool",
-    values: [AddressLike]
+    functionFragment: 'fillXChain',
+    values: [IHashflowRouter.XChainFillMessageStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "initialize",
-    values: [AddressLike]
+    functionFragment: 'forceUnauthorizePool',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "killswitchPool",
-    values: [AddressLike, boolean]
+    functionFragment: 'initialize',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "limitOrderGuardian",
-    values?: undefined
-  ): string;
-  encodeFunctionData(functionFragment: "owner", values?: undefined): string;
-  encodeFunctionData(
-    functionFragment: "pendingOwner",
-    values?: undefined
+    functionFragment: 'killswitchPool',
+    values: [AddressLike, boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "renounceOwnership",
-    values?: undefined
+    functionFragment: 'limitOrderGuardian',
+    values?: undefined,
+  ): string;
+  encodeFunctionData(functionFragment: 'owner', values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: 'pendingOwner',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQM",
-    values: [IQuote.RFQMQuoteStruct]
+    functionFragment: 'renounceOwnership',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQMLimitOrder",
-    values: [IQuote.RFQMQuoteStruct, BytesLike]
+    functionFragment: 'tradeRFQM',
+    values: [IQuote.RFQMQuoteStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQMLimitOrderWithPermit",
+    functionFragment: 'tradeRFQMLimitOrder',
+    values: [IQuote.RFQMQuoteStruct, BytesLike],
+  ): string;
+  encodeFunctionData(
+    functionFragment: 'tradeRFQMLimitOrderWithPermit',
     values: [
       IQuote.RFQMQuoteStruct,
       BytesLike,
@@ -399,41 +399,41 @@ export interface HashflowRouterInterface extends Interface {
       BigNumberish,
       BytesLike,
       BytesLike,
-      BigNumberish
-    ]
+      BigNumberish,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQMWithPermit",
+    functionFragment: 'tradeRFQMWithPermit',
     values: [
       IQuote.RFQMQuoteStruct,
       BigNumberish,
       BigNumberish,
       BytesLike,
       BytesLike,
-      BigNumberish
-    ]
+      BigNumberish,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQT",
-    values: [IQuote.RFQTQuoteStruct]
+    functionFragment: 'tradeRFQT',
+    values: [IQuote.RFQTQuoteStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQTWithPermit",
+    functionFragment: 'tradeRFQTWithPermit',
     values: [
       IQuote.RFQTQuoteStruct,
       BigNumberish,
       BigNumberish,
       BytesLike,
       BytesLike,
-      BigNumberish
-    ]
+      BigNumberish,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChainRFQM",
-    values: [IQuote.XChainRFQMQuoteStruct, BytesLike, BytesLike]
+    functionFragment: 'tradeXChainRFQM',
+    values: [IQuote.XChainRFQMQuoteStruct, BytesLike, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChainRFQMWithPermit",
+    functionFragment: 'tradeXChainRFQMWithPermit',
     values: [
       IQuote.XChainRFQMQuoteStruct,
       BytesLike,
@@ -442,15 +442,15 @@ export interface HashflowRouterInterface extends Interface {
       BigNumberish,
       BytesLike,
       BytesLike,
-      BigNumberish
-    ]
+      BigNumberish,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChainRFQT",
-    values: [IQuote.XChainRFQTQuoteStruct, BytesLike, BytesLike]
+    functionFragment: 'tradeXChainRFQT',
+    values: [IQuote.XChainRFQTQuoteStruct, BytesLike, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChainRFQTWithPermit",
+    functionFragment: 'tradeXChainRFQTWithPermit',
     values: [
       IQuote.XChainRFQTQuoteStruct,
       BytesLike,
@@ -459,160 +459,160 @@ export interface HashflowRouterInterface extends Interface {
       BigNumberish,
       BytesLike,
       BytesLike,
-      BigNumberish
-    ]
+      BigNumberish,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "transferOwnership",
-    values: [AddressLike]
+    functionFragment: 'transferOwnership',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateLimitOrderGuardian",
-    values: [AddressLike]
+    functionFragment: 'updateLimitOrderGuardian',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updatePoolAuthorization",
-    values: [AddressLike, boolean]
+    functionFragment: 'updatePoolAuthorization',
+    values: [AddressLike, boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainCallerAuthorization",
-    values: [BigNumberish, BytesLike, boolean]
+    functionFragment: 'updateXChainCallerAuthorization',
+    values: [BigNumberish, BytesLike, boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainMessengerAuthorization",
-    values: [AddressLike, boolean]
+    functionFragment: 'updateXChainMessengerAuthorization',
+    values: [AddressLike, boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainMessengerCallerAuthorization",
-    values: [AddressLike, boolean]
+    functionFragment: 'updateXChainMessengerCallerAuthorization',
+    values: [AddressLike, boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainPoolAuthorization",
-    values: [BigNumberish, BytesLike, boolean]
+    functionFragment: 'updateXChainPoolAuthorization',
+    values: [BigNumberish, BytesLike, boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "withdrawFunds",
-    values: [AddressLike]
+    functionFragment: 'withdrawFunds',
+    values: [AddressLike],
   ): string;
 
-  decodeFunctionResult(functionFragment: "_WETH", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: '_WETH', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "acceptOwnership",
-    data: BytesLike
+    functionFragment: 'acceptOwnership',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "authorizedPools",
-    data: BytesLike
+    functionFragment: 'authorizedPools',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "authorizedXChainCallers",
-    data: BytesLike
+    functionFragment: 'authorizedXChainCallers',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "authorizedXChainMessengersByCallee",
-    data: BytesLike
+    functionFragment: 'authorizedXChainMessengersByCallee',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "authorizedXChainMessengersByPool",
-    data: BytesLike
+    functionFragment: 'authorizedXChainMessengersByPool',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "authorizedXChainPools",
-    data: BytesLike
+    functionFragment: 'authorizedXChainPools',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "eip712Domain",
-    data: BytesLike
+    functionFragment: 'eip712Domain',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "factory", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "fillXChain", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'factory', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'fillXChain', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "forceUnauthorizePool",
-    data: BytesLike
+    functionFragment: 'forceUnauthorizePool',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "initialize", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'initialize', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "killswitchPool",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "limitOrderGuardian",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "owner", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "pendingOwner",
-    data: BytesLike
+    functionFragment: 'killswitchPool',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "renounceOwnership",
-    data: BytesLike
+    functionFragment: 'limitOrderGuardian',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "tradeRFQM", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'owner', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "tradeRFQMLimitOrder",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "tradeRFQMLimitOrderWithPermit",
-    data: BytesLike
+    functionFragment: 'pendingOwner',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "tradeRFQMWithPermit",
-    data: BytesLike
+    functionFragment: 'renounceOwnership',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "tradeRFQT", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'tradeRFQM', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "tradeRFQTWithPermit",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "tradeXChainRFQM",
-    data: BytesLike
+    functionFragment: 'tradeRFQMLimitOrder',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "tradeXChainRFQMWithPermit",
-    data: BytesLike
+    functionFragment: 'tradeRFQMLimitOrderWithPermit',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "tradeXChainRFQT",
-    data: BytesLike
+    functionFragment: 'tradeRFQMWithPermit',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'tradeRFQT', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'tradeRFQTWithPermit',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "tradeXChainRFQTWithPermit",
-    data: BytesLike
+    functionFragment: 'tradeXChainRFQM',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "transferOwnership",
-    data: BytesLike
+    functionFragment: 'tradeXChainRFQMWithPermit',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateLimitOrderGuardian",
-    data: BytesLike
+    functionFragment: 'tradeXChainRFQT',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updatePoolAuthorization",
-    data: BytesLike
+    functionFragment: 'tradeXChainRFQTWithPermit',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainCallerAuthorization",
-    data: BytesLike
+    functionFragment: 'transferOwnership',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainMessengerAuthorization",
-    data: BytesLike
+    functionFragment: 'updateLimitOrderGuardian',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainMessengerCallerAuthorization",
-    data: BytesLike
+    functionFragment: 'updatePoolAuthorization',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainPoolAuthorization",
-    data: BytesLike
+    functionFragment: 'updateXChainCallerAuthorization',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "withdrawFunds",
-    data: BytesLike
+    functionFragment: 'updateXChainMessengerAuthorization',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'updateXChainMessengerCallerAuthorization',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'updateXChainPoolAuthorization',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'withdrawFunds',
+    data: BytesLike,
   ): Result;
 }
 
@@ -694,13 +694,13 @@ export namespace UpdateXChainCallerAuthorizationEvent {
     pool: AddressLike,
     otherHashflowChainId: BigNumberish,
     caller: BytesLike,
-    authorized: boolean
+    authorized: boolean,
   ];
   export type OutputTuple = [
     pool: string,
     otherHashflowChainId: bigint,
     caller: string,
-    authorized: boolean
+    authorized: boolean,
   ];
   export interface OutputObject {
     pool: string;
@@ -718,12 +718,12 @@ export namespace UpdateXChainMessengerAuthorizationEvent {
   export type InputTuple = [
     pool: AddressLike,
     xChainMessenger: AddressLike,
-    authorized: boolean
+    authorized: boolean,
   ];
   export type OutputTuple = [
     pool: string,
     xChainMessenger: string,
-    authorized: boolean
+    authorized: boolean,
   ];
   export interface OutputObject {
     pool: string;
@@ -740,12 +740,12 @@ export namespace UpdateXChainMessengerCallerAuthorizationEvent {
   export type InputTuple = [
     callee: AddressLike,
     xChainMessenger: AddressLike,
-    authorized: boolean
+    authorized: boolean,
   ];
   export type OutputTuple = [
     callee: string,
     xChainMessenger: string,
-    authorized: boolean
+    authorized: boolean,
   ];
   export interface OutputObject {
     callee: string;
@@ -763,13 +763,13 @@ export namespace UpdateXChainPoolAuthorizationEvent {
     pool: AddressLike,
     otherHashflowChainId: BigNumberish,
     otherChainPool: BytesLike,
-    authorized: boolean
+    authorized: boolean,
   ];
   export type OutputTuple = [
     pool: string,
     otherHashflowChainId: bigint,
     otherChainPool: string,
-    authorized: boolean
+    authorized: boolean,
   ];
   export interface OutputObject {
     pool: string;
@@ -792,68 +792,68 @@ export interface HashflowRouter extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
-  _WETH: TypedContractMethod<[], [string], "view">;
+  _WETH: TypedContractMethod<[], [string], 'view'>;
 
-  acceptOwnership: TypedContractMethod<[], [void], "nonpayable">;
+  acceptOwnership: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  authorizedPools: TypedContractMethod<[arg0: AddressLike], [boolean], "view">;
+  authorizedPools: TypedContractMethod<[arg0: AddressLike], [boolean], 'view'>;
 
   authorizedXChainCallers: TypedContractMethod<
     [arg0: AddressLike, arg1: BigNumberish, arg2: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
 
   authorizedXChainMessengersByCallee: TypedContractMethod<
     [arg0: AddressLike, arg1: AddressLike],
     [boolean],
-    "view"
+    'view'
   >;
 
   authorizedXChainMessengersByPool: TypedContractMethod<
     [arg0: AddressLike, arg1: AddressLike],
     [boolean],
-    "view"
+    'view'
   >;
 
   authorizedXChainPools: TypedContractMethod<
     [arg0: BytesLike, arg1: BigNumberish, arg2: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
 
   eip712Domain: TypedContractMethod<
@@ -867,55 +867,55 @@ export interface HashflowRouter extends BaseContract {
         verifyingContract: string;
         salt: string;
         extensions: bigint[];
-      }
+      },
     ],
-    "view"
+    'view'
   >;
 
-  factory: TypedContractMethod<[], [string], "view">;
+  factory: TypedContractMethod<[], [string], 'view'>;
 
   fillXChain: TypedContractMethod<
     [fillMessage: IHashflowRouter.XChainFillMessageStruct],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   forceUnauthorizePool: TypedContractMethod<
     [pool: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   initialize: TypedContractMethod<
     [_factory: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   killswitchPool: TypedContractMethod<
     [pool: AddressLike, enabled: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  limitOrderGuardian: TypedContractMethod<[], [string], "view">;
+  limitOrderGuardian: TypedContractMethod<[], [string], 'view'>;
 
-  owner: TypedContractMethod<[], [string], "view">;
+  owner: TypedContractMethod<[], [string], 'view'>;
 
-  pendingOwner: TypedContractMethod<[], [string], "view">;
+  pendingOwner: TypedContractMethod<[], [string], 'view'>;
 
-  renounceOwnership: TypedContractMethod<[], [void], "view">;
+  renounceOwnership: TypedContractMethod<[], [void], 'view'>;
 
   tradeRFQM: TypedContractMethod<
     [quote: IQuote.RFQMQuoteStruct],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeRFQMLimitOrder: TypedContractMethod<
     [quote: IQuote.RFQMQuoteStruct, guardianSignature: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeRFQMLimitOrderWithPermit: TypedContractMethod<
@@ -926,10 +926,10 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeRFQMWithPermit: TypedContractMethod<
@@ -939,16 +939,16 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeRFQT: TypedContractMethod<
     [quote: IQuote.RFQTQuoteStruct],
     [void],
-    "payable"
+    'payable'
   >;
 
   tradeRFQTWithPermit: TypedContractMethod<
@@ -958,20 +958,20 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeXChainRFQM: TypedContractMethod<
     [
       quote: IQuote.XChainRFQMQuoteStruct,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   tradeXChainRFQMWithPermit: TypedContractMethod<
@@ -983,20 +983,20 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   tradeXChainRFQT: TypedContractMethod<
     [
       quote: IQuote.XChainRFQTQuoteStruct,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   tradeXChainRFQTWithPermit: TypedContractMethod<
@@ -1008,111 +1008,111 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   transferOwnership: TypedContractMethod<
     [newOwner: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateLimitOrderGuardian: TypedContractMethod<
     [guardian: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updatePoolAuthorization: TypedContractMethod<
     [pool: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainCallerAuthorization: TypedContractMethod<
     [
       otherHashflowChainId: BigNumberish,
       caller: BytesLike,
-      authorized: boolean
+      authorized: boolean,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainMessengerAuthorization: TypedContractMethod<
     [xChainMessenger: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainMessengerCallerAuthorization: TypedContractMethod<
     [xChainMessenger: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainPoolAuthorization: TypedContractMethod<
     [
       otherHashflowChainId: BigNumberish,
       otherPool: BytesLike,
-      authorized: boolean
+      authorized: boolean,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   withdrawFunds: TypedContractMethod<
     [token: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "_WETH"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: '_WETH',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "acceptOwnership"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'acceptOwnership',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "authorizedPools"
-  ): TypedContractMethod<[arg0: AddressLike], [boolean], "view">;
+    nameOrSignature: 'authorizedPools',
+  ): TypedContractMethod<[arg0: AddressLike], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "authorizedXChainCallers"
+    nameOrSignature: 'authorizedXChainCallers',
   ): TypedContractMethod<
     [arg0: AddressLike, arg1: BigNumberish, arg2: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "authorizedXChainMessengersByCallee"
+    nameOrSignature: 'authorizedXChainMessengersByCallee',
   ): TypedContractMethod<
     [arg0: AddressLike, arg1: AddressLike],
     [boolean],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "authorizedXChainMessengersByPool"
+    nameOrSignature: 'authorizedXChainMessengersByPool',
   ): TypedContractMethod<
     [arg0: AddressLike, arg1: AddressLike],
     [boolean],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "authorizedXChainPools"
+    nameOrSignature: 'authorizedXChainPools',
   ): TypedContractMethod<
     [arg0: BytesLike, arg1: BigNumberish, arg2: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "eip712Domain"
+    nameOrSignature: 'eip712Domain',
   ): TypedContractMethod<
     [],
     [
@@ -1124,57 +1124,57 @@ export interface HashflowRouter extends BaseContract {
         verifyingContract: string;
         salt: string;
         extensions: bigint[];
-      }
+      },
     ],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "factory"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'factory',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "fillXChain"
+    nameOrSignature: 'fillXChain',
   ): TypedContractMethod<
     [fillMessage: IHashflowRouter.XChainFillMessageStruct],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "forceUnauthorizePool"
-  ): TypedContractMethod<[pool: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'forceUnauthorizePool',
+  ): TypedContractMethod<[pool: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "initialize"
-  ): TypedContractMethod<[_factory: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'initialize',
+  ): TypedContractMethod<[_factory: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "killswitchPool"
+    nameOrSignature: 'killswitchPool',
   ): TypedContractMethod<
     [pool: AddressLike, enabled: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "limitOrderGuardian"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'limitOrderGuardian',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "owner"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'owner',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "pendingOwner"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'pendingOwner',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "renounceOwnership"
-  ): TypedContractMethod<[], [void], "view">;
+    nameOrSignature: 'renounceOwnership',
+  ): TypedContractMethod<[], [void], 'view'>;
   getFunction(
-    nameOrSignature: "tradeRFQM"
-  ): TypedContractMethod<[quote: IQuote.RFQMQuoteStruct], [void], "nonpayable">;
+    nameOrSignature: 'tradeRFQM',
+  ): TypedContractMethod<[quote: IQuote.RFQMQuoteStruct], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "tradeRFQMLimitOrder"
+    nameOrSignature: 'tradeRFQMLimitOrder',
   ): TypedContractMethod<
     [quote: IQuote.RFQMQuoteStruct, guardianSignature: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "tradeRFQMLimitOrderWithPermit"
+    nameOrSignature: 'tradeRFQMLimitOrderWithPermit',
   ): TypedContractMethod<
     [
       quote: IQuote.RFQMQuoteStruct,
@@ -1183,13 +1183,13 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "tradeRFQMWithPermit"
+    nameOrSignature: 'tradeRFQMWithPermit',
   ): TypedContractMethod<
     [
       quote: IQuote.RFQMQuoteStruct,
@@ -1197,16 +1197,16 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "tradeRFQT"
-  ): TypedContractMethod<[quote: IQuote.RFQTQuoteStruct], [void], "payable">;
+    nameOrSignature: 'tradeRFQT',
+  ): TypedContractMethod<[quote: IQuote.RFQTQuoteStruct], [void], 'payable'>;
   getFunction(
-    nameOrSignature: "tradeRFQTWithPermit"
+    nameOrSignature: 'tradeRFQTWithPermit',
   ): TypedContractMethod<
     [
       quote: IQuote.RFQTQuoteStruct,
@@ -1214,24 +1214,24 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "tradeXChainRFQM"
+    nameOrSignature: 'tradeXChainRFQM',
   ): TypedContractMethod<
     [
       quote: IQuote.XChainRFQMQuoteStruct,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "tradeXChainRFQMWithPermit"
+    nameOrSignature: 'tradeXChainRFQMWithPermit',
   ): TypedContractMethod<
     [
       quote: IQuote.XChainRFQMQuoteStruct,
@@ -1241,24 +1241,24 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "tradeXChainRFQT"
+    nameOrSignature: 'tradeXChainRFQT',
   ): TypedContractMethod<
     [
       quote: IQuote.XChainRFQTQuoteStruct,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "tradeXChainRFQTWithPermit"
+    nameOrSignature: 'tradeXChainRFQTWithPermit',
   ): TypedContractMethod<
     [
       quote: IQuote.XChainRFQTQuoteStruct,
@@ -1268,129 +1268,129 @@ export interface HashflowRouter extends BaseContract {
       v: BigNumberish,
       r: BytesLike,
       s: BytesLike,
-      amountToApprove: BigNumberish
+      amountToApprove: BigNumberish,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "transferOwnership"
-  ): TypedContractMethod<[newOwner: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'transferOwnership',
+  ): TypedContractMethod<[newOwner: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updateLimitOrderGuardian"
-  ): TypedContractMethod<[guardian: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'updateLimitOrderGuardian',
+  ): TypedContractMethod<[guardian: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updatePoolAuthorization"
+    nameOrSignature: 'updatePoolAuthorization',
   ): TypedContractMethod<
     [pool: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainCallerAuthorization"
+    nameOrSignature: 'updateXChainCallerAuthorization',
   ): TypedContractMethod<
     [
       otherHashflowChainId: BigNumberish,
       caller: BytesLike,
-      authorized: boolean
+      authorized: boolean,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainMessengerAuthorization"
+    nameOrSignature: 'updateXChainMessengerAuthorization',
   ): TypedContractMethod<
     [xChainMessenger: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainMessengerCallerAuthorization"
+    nameOrSignature: 'updateXChainMessengerCallerAuthorization',
   ): TypedContractMethod<
     [xChainMessenger: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainPoolAuthorization"
+    nameOrSignature: 'updateXChainPoolAuthorization',
   ): TypedContractMethod<
     [
       otherHashflowChainId: BigNumberish,
       otherPool: BytesLike,
-      authorized: boolean
+      authorized: boolean,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "withdrawFunds"
-  ): TypedContractMethod<[token: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'withdrawFunds',
+  ): TypedContractMethod<[token: AddressLike], [void], 'nonpayable'>;
 
   getEvent(
-    key: "EIP712DomainChanged"
+    key: 'EIP712DomainChanged',
   ): TypedContractEvent<
     EIP712DomainChangedEvent.InputTuple,
     EIP712DomainChangedEvent.OutputTuple,
     EIP712DomainChangedEvent.OutputObject
   >;
   getEvent(
-    key: "Initialized"
+    key: 'Initialized',
   ): TypedContractEvent<
     InitializedEvent.InputTuple,
     InitializedEvent.OutputTuple,
     InitializedEvent.OutputObject
   >;
   getEvent(
-    key: "OwnershipTransferStarted"
+    key: 'OwnershipTransferStarted',
   ): TypedContractEvent<
     OwnershipTransferStartedEvent.InputTuple,
     OwnershipTransferStartedEvent.OutputTuple,
     OwnershipTransferStartedEvent.OutputObject
   >;
   getEvent(
-    key: "OwnershipTransferred"
+    key: 'OwnershipTransferred',
   ): TypedContractEvent<
     OwnershipTransferredEvent.InputTuple,
     OwnershipTransferredEvent.OutputTuple,
     OwnershipTransferredEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateLimitOrderGuardian"
+    key: 'UpdateLimitOrderGuardian',
   ): TypedContractEvent<
     UpdateLimitOrderGuardianEvent.InputTuple,
     UpdateLimitOrderGuardianEvent.OutputTuple,
     UpdateLimitOrderGuardianEvent.OutputObject
   >;
   getEvent(
-    key: "UpdatePoolAuthorizaton"
+    key: 'UpdatePoolAuthorizaton',
   ): TypedContractEvent<
     UpdatePoolAuthorizatonEvent.InputTuple,
     UpdatePoolAuthorizatonEvent.OutputTuple,
     UpdatePoolAuthorizatonEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainCallerAuthorization"
+    key: 'UpdateXChainCallerAuthorization',
   ): TypedContractEvent<
     UpdateXChainCallerAuthorizationEvent.InputTuple,
     UpdateXChainCallerAuthorizationEvent.OutputTuple,
     UpdateXChainCallerAuthorizationEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainMessengerAuthorization"
+    key: 'UpdateXChainMessengerAuthorization',
   ): TypedContractEvent<
     UpdateXChainMessengerAuthorizationEvent.InputTuple,
     UpdateXChainMessengerAuthorizationEvent.OutputTuple,
     UpdateXChainMessengerAuthorizationEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainMessengerCallerAuthorization"
+    key: 'UpdateXChainMessengerCallerAuthorization',
   ): TypedContractEvent<
     UpdateXChainMessengerCallerAuthorizationEvent.InputTuple,
     UpdateXChainMessengerCallerAuthorizationEvent.OutputTuple,
     UpdateXChainMessengerCallerAuthorizationEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainPoolAuthorization"
+    key: 'UpdateXChainPoolAuthorization',
   ): TypedContractEvent<
     UpdateXChainPoolAuthorizationEvent.InputTuple,
     UpdateXChainPoolAuthorizationEvent.OutputTuple,
@@ -1398,7 +1398,7 @@ export interface HashflowRouter extends BaseContract {
   >;
 
   filters: {
-    "EIP712DomainChanged()": TypedContractEvent<
+    'EIP712DomainChanged()': TypedContractEvent<
       EIP712DomainChangedEvent.InputTuple,
       EIP712DomainChangedEvent.OutputTuple,
       EIP712DomainChangedEvent.OutputObject
@@ -1409,7 +1409,7 @@ export interface HashflowRouter extends BaseContract {
       EIP712DomainChangedEvent.OutputObject
     >;
 
-    "Initialized(uint8)": TypedContractEvent<
+    'Initialized(uint8)': TypedContractEvent<
       InitializedEvent.InputTuple,
       InitializedEvent.OutputTuple,
       InitializedEvent.OutputObject
@@ -1420,7 +1420,7 @@ export interface HashflowRouter extends BaseContract {
       InitializedEvent.OutputObject
     >;
 
-    "OwnershipTransferStarted(address,address)": TypedContractEvent<
+    'OwnershipTransferStarted(address,address)': TypedContractEvent<
       OwnershipTransferStartedEvent.InputTuple,
       OwnershipTransferStartedEvent.OutputTuple,
       OwnershipTransferStartedEvent.OutputObject
@@ -1431,7 +1431,7 @@ export interface HashflowRouter extends BaseContract {
       OwnershipTransferStartedEvent.OutputObject
     >;
 
-    "OwnershipTransferred(address,address)": TypedContractEvent<
+    'OwnershipTransferred(address,address)': TypedContractEvent<
       OwnershipTransferredEvent.InputTuple,
       OwnershipTransferredEvent.OutputTuple,
       OwnershipTransferredEvent.OutputObject
@@ -1442,7 +1442,7 @@ export interface HashflowRouter extends BaseContract {
       OwnershipTransferredEvent.OutputObject
     >;
 
-    "UpdateLimitOrderGuardian(address)": TypedContractEvent<
+    'UpdateLimitOrderGuardian(address)': TypedContractEvent<
       UpdateLimitOrderGuardianEvent.InputTuple,
       UpdateLimitOrderGuardianEvent.OutputTuple,
       UpdateLimitOrderGuardianEvent.OutputObject
@@ -1453,7 +1453,7 @@ export interface HashflowRouter extends BaseContract {
       UpdateLimitOrderGuardianEvent.OutputObject
     >;
 
-    "UpdatePoolAuthorizaton(address,bool)": TypedContractEvent<
+    'UpdatePoolAuthorizaton(address,bool)': TypedContractEvent<
       UpdatePoolAuthorizatonEvent.InputTuple,
       UpdatePoolAuthorizatonEvent.OutputTuple,
       UpdatePoolAuthorizatonEvent.OutputObject
@@ -1464,7 +1464,7 @@ export interface HashflowRouter extends BaseContract {
       UpdatePoolAuthorizatonEvent.OutputObject
     >;
 
-    "UpdateXChainCallerAuthorization(address,uint16,bytes32,bool)": TypedContractEvent<
+    'UpdateXChainCallerAuthorization(address,uint16,bytes32,bool)': TypedContractEvent<
       UpdateXChainCallerAuthorizationEvent.InputTuple,
       UpdateXChainCallerAuthorizationEvent.OutputTuple,
       UpdateXChainCallerAuthorizationEvent.OutputObject
@@ -1475,7 +1475,7 @@ export interface HashflowRouter extends BaseContract {
       UpdateXChainCallerAuthorizationEvent.OutputObject
     >;
 
-    "UpdateXChainMessengerAuthorization(address,address,bool)": TypedContractEvent<
+    'UpdateXChainMessengerAuthorization(address,address,bool)': TypedContractEvent<
       UpdateXChainMessengerAuthorizationEvent.InputTuple,
       UpdateXChainMessengerAuthorizationEvent.OutputTuple,
       UpdateXChainMessengerAuthorizationEvent.OutputObject
@@ -1486,7 +1486,7 @@ export interface HashflowRouter extends BaseContract {
       UpdateXChainMessengerAuthorizationEvent.OutputObject
     >;
 
-    "UpdateXChainMessengerCallerAuthorization(address,address,bool)": TypedContractEvent<
+    'UpdateXChainMessengerCallerAuthorization(address,address,bool)': TypedContractEvent<
       UpdateXChainMessengerCallerAuthorizationEvent.InputTuple,
       UpdateXChainMessengerCallerAuthorizationEvent.OutputTuple,
       UpdateXChainMessengerCallerAuthorizationEvent.OutputObject
@@ -1497,7 +1497,7 @@ export interface HashflowRouter extends BaseContract {
       UpdateXChainMessengerCallerAuthorizationEvent.OutputObject
     >;
 
-    "UpdateXChainPoolAuthorization(address,uint16,bytes32,bool)": TypedContractEvent<
+    'UpdateXChainPoolAuthorization(address,uint16,bytes32,bool)': TypedContractEvent<
       UpdateXChainPoolAuthorizationEvent.InputTuple,
       UpdateXChainPoolAuthorizationEvent.OutputTuple,
       UpdateXChainPoolAuthorizationEvent.OutputObject

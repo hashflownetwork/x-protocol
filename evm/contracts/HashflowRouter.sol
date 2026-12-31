@@ -52,22 +52,19 @@ contract HashflowRouter is
     address public limitOrderGuardian;
 
     /// @dev To be used for RFQ-m trades, verified by the router.
-    bytes32 internal constant QUOTE_TYPEHASH =
-        keccak256(
-            'Quote(bytes32 txid,address trader,address pool,address externalAccount,address baseToken,address quoteToken,uint256 baseTokenAmount,uint256 quoteTokenAmount,uint256 quoteExpiry)'
-        );
+    bytes32 internal constant QUOTE_TYPEHASH = keccak256(
+        'Quote(bytes32 txid,address trader,address pool,address externalAccount,address baseToken,address quoteToken,uint256 baseTokenAmount,uint256 quoteTokenAmount,uint256 quoteExpiry)'
+    );
 
     /// @dev To be used for RFQ-m trades, verified by the router.
-    bytes32 internal constant QUOTE_LIMIT_ORDER_TYPEHASH =
-        keccak256(
-            'Quote(bytes32 txid,address baseToken,address quoteToken,uint256 baseTokenAmount,uint256 quoteTokenAmount,uint256 quoteExpiry)'
-        );
+    bytes32 internal constant QUOTE_LIMIT_ORDER_TYPEHASH = keccak256(
+        'Quote(bytes32 txid,address baseToken,address quoteToken,uint256 baseTokenAmount,uint256 quoteTokenAmount,uint256 quoteExpiry)'
+    );
 
     /// @dev To be used for cross-chain RFQ-m trades, verified by the router.
-    bytes32 internal constant XCHAIN_QUOTE_TYPEHASH =
-        keccak256(
-            'XChainQuote(bytes32 txid,uint256 srcChainId,uint256 dstChainId,bytes32 dstTrader,address srcPool,address srcExternalAccount,bytes32 dstPool,bytes32 dstExternalAccount,address baseToken,bytes32 quoteToken,uint256 baseTokenAmount,uint256 quoteTokenAmount,uint256 quoteExpiry)'
-        );
+    bytes32 internal constant XCHAIN_QUOTE_TYPEHASH = keccak256(
+        'XChainQuote(bytes32 txid,uint256 srcChainId,uint256 dstChainId,bytes32 dstTrader,address srcPool,address srcExternalAccount,bytes32 dstPool,bytes32 dstExternalAccount,address baseToken,bytes32 quoteToken,uint256 baseTokenAmount,uint256 quoteTokenAmount,uint256 quoteExpiry)'
+    );
 
     mapping(bytes32 => bool) private _usedTxids;
 
@@ -78,12 +75,9 @@ contract HashflowRouter is
     }
 
     /// @inheritdoc IHashflowRouter
-    function initialize(address _factory)
-        external
-        override
-        initializer
-        onlyOwner
-    {
+    function initialize(
+        address _factory
+    ) external override initializer onlyOwner {
         require(
             _factory != address(0),
             'HashflowRouter::initialize Factory cannot be 0 address.'
@@ -313,10 +307,9 @@ contract HashflowRouter is
     }
 
     /// @inheritdoc IHashflowRouter
-    function fillXChain(XChainFillMessage memory fillMessage)
-        external
-        override
-    {
+    function fillXChain(
+        XChainFillMessage memory fillMessage
+    ) external override {
         require(
             authorizedXChainMessengersByPool[fillMessage.dstPool][_msgSender()],
             'HashflowRouter::fillXChain Unauthorized messenger.'
@@ -399,9 +392,8 @@ contract HashflowRouter is
             'HashflowRouter::updateXChainCallerAuthorization Caller is empty.'
         );
 
-        authorizedXChainCallers[msg.sender][otherHashflowChainId][
-            caller
-        ] = authorized;
+        authorizedXChainCallers[msg.sender][otherHashflowChainId][caller] =
+            authorized;
 
         emit UpdateXChainCallerAuthorization(
             msg.sender,
@@ -421,9 +413,8 @@ contract HashflowRouter is
             'HashflowRouter::updateXChainMessengerAuthorization Pool not authorized.'
         );
 
-        authorizedXChainMessengersByPool[_msgSender()][
-            xChainMessenger
-        ] = authorized;
+        authorizedXChainMessengersByPool[_msgSender()][xChainMessenger] =
+            authorized;
 
         emit UpdateXChainMessengerAuthorization(
             _msgSender(),
@@ -436,9 +427,8 @@ contract HashflowRouter is
         address xChainMessenger,
         bool authorized
     ) external override {
-        authorizedXChainMessengersByCallee[msg.sender][
-            xChainMessenger
-        ] = authorized;
+        authorizedXChainMessengersByCallee[msg.sender][xChainMessenger] =
+            authorized;
 
         emit UpdateXChainMessengerCallerAuthorization(
             msg.sender,
@@ -460,10 +450,10 @@ contract HashflowRouter is
     }
 
     /// @inheritdoc IHashflowRouter
-    function updatePoolAuthorization(address pool, bool authorized)
-        external
-        override
-    {
+    function updatePoolAuthorization(
+        address pool,
+        bool authorized
+    ) external override {
         require(
             _msgSender() == factory,
             'HashflowRouter: msg.sender should be the Factory.'
@@ -476,11 +466,10 @@ contract HashflowRouter is
 
     /// @inheritdoc IHashflowRouter
 
-    function killswitchPool(address pool, bool enabled)
-        external
-        override
-        onlyOwner
-    {
+    function killswitchPool(
+        address pool,
+        bool enabled
+    ) external override onlyOwner {
         IHashflowPool(pool).killswitchOperations(enabled);
     }
 
@@ -497,11 +486,9 @@ contract HashflowRouter is
     }
 
     /// @inheritdoc IHashflowRouter
-    function updateLimitOrderGuardian(address guardian)
-        external
-        override
-        onlyOwner
-    {
+    function updateLimitOrderGuardian(
+        address guardian
+    ) external override onlyOwner {
         require(
             guardian != address(0),
             'HashflowRouter::updateLimitOrderGuardian Guardian cannot be 0 address.'
@@ -558,9 +545,10 @@ contract HashflowRouter is
         } else {
             // If the external account is present we transfer to it. Otherwise we transfer
             // to the pool.
-            address accountToTransferTo = quote.externalAccount != address(0)
-                ? quote.externalAccount
-                : quote.pool;
+            address accountToTransferTo =
+                quote.externalAccount != address(0)
+                    ? quote.externalAccount
+                    : quote.pool;
 
             if (multihop) {
                 IERC20(quote.baseToken).safeTransfer(
@@ -653,10 +641,9 @@ contract HashflowRouter is
 
     // Section: X-Chain RFQ-T.
 
-    function _validateXChainRFQTQuote(XChainRFQTQuote memory quote)
-        private
-        view
-    {
+    function _validateXChainRFQTQuote(
+        XChainRFQTQuote memory quote
+    ) private view {
         require(
             quote.effectiveBaseTokenAmount <= quote.baseTokenAmount,
             'HashflowRouter::_validateXChainRFQTQuote effectiveBaseTokenAmount too high.'
@@ -856,11 +843,9 @@ contract HashflowRouter is
         );
     }
 
-    function _hashQuoteLimitOrderRFQM(RFQMQuote memory quote)
-        private
-        view
-        returns (bytes32)
-    {
+    function _hashQuoteLimitOrderRFQM(
+        RFQMQuote memory quote
+    ) private view returns (bytes32) {
         return
             _hashTypedDataV4(
                 keccak256(
@@ -878,11 +863,9 @@ contract HashflowRouter is
     }
 
     /// @dev Helper for EIP-712 Quote hash generation.
-    function _hashQuoteRFQM(RFQMQuote memory quote)
-        private
-        view
-        returns (bytes32)
-    {
+    function _hashQuoteRFQM(
+        RFQMQuote memory quote
+    ) private view returns (bytes32) {
         return
             _hashTypedDataV4(
                 keccak256(
@@ -903,11 +886,9 @@ contract HashflowRouter is
     }
 
     /// @dev Helper for EIP-712 Quote hash generation.
-    function _hashXChainQuoteRFQM(XChainRFQMQuote memory quote)
-        private
-        view
-        returns (bytes32)
-    {
+    function _hashXChainQuoteRFQM(
+        XChainRFQMQuote memory quote
+    ) private view returns (bytes32) {
         return
             _hashTypedDataV4(
                 keccak256(
@@ -931,11 +912,9 @@ contract HashflowRouter is
             );
     }
 
-    function _hashGuardianQuoteRFQM(RFQMQuote memory quote)
-        private
-        view
-        returns (bytes32)
-    {
+    function _hashGuardianQuoteRFQM(
+        RFQMQuote memory quote
+    ) private view returns (bytes32) {
         return
             keccak256(
                 abi.encodePacked(

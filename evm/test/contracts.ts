@@ -1,8 +1,8 @@
-import { ethers } from 'hardhat';
-import { SignerWithAddress } from '@nomicfoundation/hardhat-ethers/signers';
+import type { HardhatEthersSigner } from '@nomicfoundation/hardhat-ethers/types';
+import { ethers } from './network';
 import { expandTo18Decimals } from './utils';
 
-import {
+import type {
   HashflowRouter,
   HashflowFactory,
   TestToken1,
@@ -94,7 +94,7 @@ export class ContractFactory {
 }
 
 export class Contracts {
-  signers: SignerWithAddress[];
+  signers: HardhatEthersSigner[];
   factory: HashflowFactory;
   xChainMessenger: IHashflowXChainMessenger;
   router: HashflowRouter;
@@ -112,7 +112,7 @@ export class Contracts {
   mmExternalAccount2: string;
 
   constructor(
-    signers: SignerWithAddress[],
+    signers: HardhatEthersSigner[],
     factory: HashflowFactory,
     xChainMessenger: IHashflowXChainMessenger,
     router: HashflowRouter,

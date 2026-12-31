@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export declare namespace WormholeStructs {
   export type GuardianSetStruct = {
@@ -31,7 +31,7 @@ export declare namespace WormholeStructs {
 
   export type GuardianSetStructOutput = [
     keys: string[],
-    expirationTime: bigint
+    expirationTime: bigint,
   ] & { keys: string[]; expirationTime: bigint };
 
   export type SignatureStruct = {
@@ -45,7 +45,7 @@ export declare namespace WormholeStructs {
     r: string,
     s: string,
     v: bigint,
-    guardianIndex: bigint
+    guardianIndex: bigint,
   ] & { r: string; s: string; v: bigint; guardianIndex: bigint };
 
   export type VMStruct = {
@@ -73,7 +73,7 @@ export declare namespace WormholeStructs {
     payload: string,
     guardianSetIndex: bigint,
     signatures: WormholeStructs.SignatureStructOutput[],
-    hash: string
+    hash: string,
   ] & {
     version: bigint;
     timestamp: bigint;
@@ -92,123 +92,123 @@ export declare namespace WormholeStructs {
 export interface IWormholeInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "chainId"
-      | "getCurrentGuardianSetIndex"
-      | "getGuardianSet"
-      | "getGuardianSetExpiry"
-      | "governanceActionIsConsumed"
-      | "governanceChainId"
-      | "governanceContract"
-      | "isInitialized"
-      | "messageFee"
-      | "parseAndVerifyVM"
-      | "parseVM"
-      | "publishMessage"
-      | "verifySignatures"
-      | "verifyVM"
+      | 'chainId'
+      | 'getCurrentGuardianSetIndex'
+      | 'getGuardianSet'
+      | 'getGuardianSetExpiry'
+      | 'governanceActionIsConsumed'
+      | 'governanceChainId'
+      | 'governanceContract'
+      | 'isInitialized'
+      | 'messageFee'
+      | 'parseAndVerifyVM'
+      | 'parseVM'
+      | 'publishMessage'
+      | 'verifySignatures'
+      | 'verifyVM',
   ): FunctionFragment;
 
-  getEvent(nameOrSignatureOrTopic: "LogMessagePublished"): EventFragment;
+  getEvent(nameOrSignatureOrTopic: 'LogMessagePublished'): EventFragment;
 
-  encodeFunctionData(functionFragment: "chainId", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'chainId', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "getCurrentGuardianSetIndex",
-    values?: undefined
+    functionFragment: 'getCurrentGuardianSetIndex',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "getGuardianSet",
-    values: [BigNumberish]
+    functionFragment: 'getGuardianSet',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "getGuardianSetExpiry",
-    values?: undefined
+    functionFragment: 'getGuardianSetExpiry',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "governanceActionIsConsumed",
-    values: [BytesLike]
+    functionFragment: 'governanceActionIsConsumed',
+    values: [BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "governanceChainId",
-    values?: undefined
+    functionFragment: 'governanceChainId',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "governanceContract",
-    values?: undefined
+    functionFragment: 'governanceContract',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "isInitialized",
-    values: [AddressLike]
+    functionFragment: 'isInitialized',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "messageFee",
-    values?: undefined
+    functionFragment: 'messageFee',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "parseAndVerifyVM",
-    values: [BytesLike]
+    functionFragment: 'parseAndVerifyVM',
+    values: [BytesLike],
   ): string;
-  encodeFunctionData(functionFragment: "parseVM", values: [BytesLike]): string;
+  encodeFunctionData(functionFragment: 'parseVM', values: [BytesLike]): string;
   encodeFunctionData(
-    functionFragment: "publishMessage",
-    values: [BigNumberish, BytesLike, BigNumberish]
+    functionFragment: 'publishMessage',
+    values: [BigNumberish, BytesLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "verifySignatures",
+    functionFragment: 'verifySignatures',
     values: [
       BytesLike,
       WormholeStructs.SignatureStruct[],
-      WormholeStructs.GuardianSetStruct
-    ]
+      WormholeStructs.GuardianSetStruct,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "verifyVM",
-    values: [WormholeStructs.VMStruct]
+    functionFragment: 'verifyVM',
+    values: [WormholeStructs.VMStruct],
   ): string;
 
-  decodeFunctionResult(functionFragment: "chainId", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'chainId', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "getCurrentGuardianSetIndex",
-    data: BytesLike
+    functionFragment: 'getCurrentGuardianSetIndex',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getGuardianSet",
-    data: BytesLike
+    functionFragment: 'getGuardianSet',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getGuardianSetExpiry",
-    data: BytesLike
+    functionFragment: 'getGuardianSetExpiry',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "governanceActionIsConsumed",
-    data: BytesLike
+    functionFragment: 'governanceActionIsConsumed',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "governanceChainId",
-    data: BytesLike
+    functionFragment: 'governanceChainId',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "governanceContract",
-    data: BytesLike
+    functionFragment: 'governanceContract',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "isInitialized",
-    data: BytesLike
+    functionFragment: 'isInitialized',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "messageFee", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'messageFee', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "parseAndVerifyVM",
-    data: BytesLike
+    functionFragment: 'parseAndVerifyVM',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "parseVM", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'parseVM', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "publishMessage",
-    data: BytesLike
+    functionFragment: 'publishMessage',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "verifySignatures",
-    data: BytesLike
+    functionFragment: 'verifySignatures',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "verifyVM", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'verifyVM', data: BytesLike): Result;
 }
 
 export namespace LogMessagePublishedEvent {
@@ -217,14 +217,14 @@ export namespace LogMessagePublishedEvent {
     sequence: BigNumberish,
     nonce: BigNumberish,
     payload: BytesLike,
-    consistencyLevel: BigNumberish
+    consistencyLevel: BigNumberish,
   ];
   export type OutputTuple = [
     sender: string,
     sequence: bigint,
     nonce: bigint,
     payload: string,
-    consistencyLevel: bigint
+    consistencyLevel: bigint,
   ];
   export interface OutputObject {
     sender: string;
@@ -248,65 +248,65 @@ export interface IWormhole extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
-  chainId: TypedContractMethod<[], [bigint], "view">;
+  chainId: TypedContractMethod<[], [bigint], 'view'>;
 
-  getCurrentGuardianSetIndex: TypedContractMethod<[], [bigint], "view">;
+  getCurrentGuardianSetIndex: TypedContractMethod<[], [bigint], 'view'>;
 
   getGuardianSet: TypedContractMethod<
     [index: BigNumberish],
     [WormholeStructs.GuardianSetStructOutput],
-    "view"
+    'view'
   >;
 
-  getGuardianSetExpiry: TypedContractMethod<[], [bigint], "view">;
+  getGuardianSetExpiry: TypedContractMethod<[], [bigint], 'view'>;
 
   governanceActionIsConsumed: TypedContractMethod<
     [hash: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
 
-  governanceChainId: TypedContractMethod<[], [bigint], "view">;
+  governanceChainId: TypedContractMethod<[], [bigint], 'view'>;
 
-  governanceContract: TypedContractMethod<[], [string], "view">;
+  governanceContract: TypedContractMethod<[], [string], 'view'>;
 
-  isInitialized: TypedContractMethod<[impl: AddressLike], [boolean], "view">;
+  isInitialized: TypedContractMethod<[impl: AddressLike], [boolean], 'view'>;
 
-  messageFee: TypedContractMethod<[], [bigint], "view">;
+  messageFee: TypedContractMethod<[], [bigint], 'view'>;
 
   parseAndVerifyVM: TypedContractMethod<
     [encodedVM: BytesLike],
@@ -315,76 +315,76 @@ export interface IWormhole extends BaseContract {
         vm: WormholeStructs.VMStructOutput;
         valid: boolean;
         reason: string;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
 
   parseVM: TypedContractMethod<
     [encodedVM: BytesLike],
     [WormholeStructs.VMStructOutput],
-    "view"
+    'view'
   >;
 
   publishMessage: TypedContractMethod<
     [nonce: BigNumberish, payload: BytesLike, consistencyLevel: BigNumberish],
     [bigint],
-    "payable"
+    'payable'
   >;
 
   verifySignatures: TypedContractMethod<
     [
       hash: BytesLike,
       signatures: WormholeStructs.SignatureStruct[],
-      guardianSet: WormholeStructs.GuardianSetStruct
+      guardianSet: WormholeStructs.GuardianSetStruct,
     ],
     [[boolean, string] & { valid: boolean; reason: string }],
-    "view"
+    'view'
   >;
 
   verifyVM: TypedContractMethod<
     [vm: WormholeStructs.VMStruct],
     [[boolean, string] & { valid: boolean; reason: string }],
-    "view"
+    'view'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "chainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'chainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "getCurrentGuardianSetIndex"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'getCurrentGuardianSetIndex',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "getGuardianSet"
+    nameOrSignature: 'getGuardianSet',
   ): TypedContractMethod<
     [index: BigNumberish],
     [WormholeStructs.GuardianSetStructOutput],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "getGuardianSetExpiry"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'getGuardianSetExpiry',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "governanceActionIsConsumed"
-  ): TypedContractMethod<[hash: BytesLike], [boolean], "view">;
+    nameOrSignature: 'governanceActionIsConsumed',
+  ): TypedContractMethod<[hash: BytesLike], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "governanceChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'governanceChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "governanceContract"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'governanceContract',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "isInitialized"
-  ): TypedContractMethod<[impl: AddressLike], [boolean], "view">;
+    nameOrSignature: 'isInitialized',
+  ): TypedContractMethod<[impl: AddressLike], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "messageFee"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'messageFee',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "parseAndVerifyVM"
+    nameOrSignature: 'parseAndVerifyVM',
   ): TypedContractMethod<
     [encodedVM: BytesLike],
     [
@@ -392,45 +392,45 @@ export interface IWormhole extends BaseContract {
         vm: WormholeStructs.VMStructOutput;
         valid: boolean;
         reason: string;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "parseVM"
+    nameOrSignature: 'parseVM',
   ): TypedContractMethod<
     [encodedVM: BytesLike],
     [WormholeStructs.VMStructOutput],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "publishMessage"
+    nameOrSignature: 'publishMessage',
   ): TypedContractMethod<
     [nonce: BigNumberish, payload: BytesLike, consistencyLevel: BigNumberish],
     [bigint],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "verifySignatures"
+    nameOrSignature: 'verifySignatures',
   ): TypedContractMethod<
     [
       hash: BytesLike,
       signatures: WormholeStructs.SignatureStruct[],
-      guardianSet: WormholeStructs.GuardianSetStruct
+      guardianSet: WormholeStructs.GuardianSetStruct,
     ],
     [[boolean, string] & { valid: boolean; reason: string }],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "verifyVM"
+    nameOrSignature: 'verifyVM',
   ): TypedContractMethod<
     [vm: WormholeStructs.VMStruct],
     [[boolean, string] & { valid: boolean; reason: string }],
-    "view"
+    'view'
   >;
 
   getEvent(
-    key: "LogMessagePublished"
+    key: 'LogMessagePublished',
   ): TypedContractEvent<
     LogMessagePublishedEvent.InputTuple,
     LogMessagePublishedEvent.OutputTuple,
@@ -438,7 +438,7 @@ export interface IWormhole extends BaseContract {
   >;
 
   filters: {
-    "LogMessagePublished(address,uint64,uint32,bytes,uint8)": TypedContractEvent<
+    'LogMessagePublished(address,uint64,uint32,bytes,uint8)': TypedContractEvent<
       LogMessagePublishedEvent.InputTuple,
       LogMessagePublishedEvent.OutputTuple,
       LogMessagePublishedEvent.OutputObject

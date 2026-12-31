@@ -1,22 +1,25 @@
 {
   "name": "@hashflow/contracts-evm",
-  "version": "2.0.17",
+  "version": "3.0.0",
   "description": "EVM Smart Contracts for Solidity",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
   "scripts": {
-    "test": "hardhat test",
-    "lint": "eslint .",
-    "build:contracts": "hardhat compile",
-    "build:abi": "ts-node scripts/extractABI.ts",
-    "build:tsc": "rm -rf dist && tsc",
-    "build": "yarn build:contracts && yarn build:abi && yarn build:tsc"
+    "test": "hardhat test mocha",
+    "lint": "eslint . && prettier --check 'contracts/**/*.sol'",
+    "typecheck": "tsc --noEmit",
+    "build:contracts": "hardhat build",
+    "build:abi": "node scripts/extractABI.ts",
+    "build:tsc": "rm -rf dist && tsc -p tsconfig.build.json && echo '{\"type\":\"commonjs\"}' > dist/src/package.json",
+    "build": "yarn build:contracts && yarn check:size && yarn build:abi && yarn build:tsc",
+    "check:bytecode": "node scripts/checkBytecode.ts",
+    "check:size": "node scripts/checkSize.ts"
   },
   "files": [
     "contracts",
+    "!contracts/testing",
     "deployed-contracts",
     "dist/src",
-    "dist/types",
     "abi"
   ],
   "keywords": [
@@ -26,44 +29,46 @@
   "author": "Victor Ionescu <victor@hashflow.com>",
   "license": "MIT",
   "devDependencies": {
-    "@aave/core-v3": "1.17.2",
-    "@coral-xyz/anchor": "^0.29.0",
-    "@fireblocks/fireblocks-web3-provider": "^1.2.3",
-    "@hashflow/contracts-solana": "^0.0.4",
-    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
-    "@nomicfoundation/hardhat-ethers": "^3.0.6",
-    "@nomicfoundation/hardhat-ignition": "^0.15.5",
-    "@nomicfoundation/hardhat-ignition-ethers": "^0.15.5",
-    "@nomicfoundation/hardhat-network-helpers": "^1.0.11",
-    "@nomicfoundation/hardhat-verify": "^2.0.8",
-    "@nomicfoundation/ignition-core": "^0.15.5",
-    "@solana/web3.js": "^1.78.4",
-    "@typechain/ethers-v6": "^0.5.1",
-    "@typechain/hardhat": "^9.1.0",
-    "@types/chai": "^4.2.0",
-    "@types/mocha": ">=9.1.0",
-    "@types/node": ">=16.0.0",
-    "@typescript-eslint/eslint-plugin": "^6.4.1",
-    "@typescript-eslint/parser": "^6.4.1",
-    "chai": "^4.2.0",
-    "dotenv": "^16.3.1",
-    "eslint": "^8.47.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-import": "^2.28.1",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-prettier": "^5.0.0",
-    "ethers": "^6.4.0",
-    "hardhat": "^2.22.18",
-    "hardhat-contract-sizer": "^2.10.0",
-    "hardhat-gas-reporter": "^2.2.2",
-    "prettier": "^3.0.2",
-    "prettier-plugin-solidity": "^1.1.3",
-    "solidity-coverage": "^0.8.0",
-    "ts-node": ">=8.0.0",
-    "typechain": "^8.3.2",
-    "typescript": ">=4.5.0"
+    "@eslint/js": "^10.0.1",
+    "@nomicfoundation/hardhat-ethers": "^4.2.3",
+    "@nomicfoundation/hardhat-ethers-chai-matchers": "^3.0.14",
+    "@nomicfoundation/hardhat-mocha": "^4.0.2",
+    "@nomicfoundation/hardhat-typechain": "^3.1.3",
+    "@nomicfoundation/hardhat-verify": "^3.1.6",
+    "@openzeppelin/contracts": "4.9.2",
+    "@types/chai": "^5",
+    "@types/mocha": "^10",
+    "@types/node": "^22",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "axios": "^1.23.0",
+    "chai": "^6.3.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.3.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "ethers": "^6.14.0",
+    "globals": "^17.15.1",
+    "hardhat": "^3.25.0",
+    "mocha": "^12",
+    "prettier": "^3.10.3",
+    "prettier-plugin-solidity": "^2.5.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.79.0"
   },
-  "dependencies": {
-    "@openzeppelin/contracts": "4.9.2"
-  }
+  "//resolutions": "ethers pins ws 8.23.1, which has denial of service advisories fixed in 8.23.4. Remove this override once ethers depends on a fixed version.",
+  "resolutions": {
+    "**/ethers/ws": "^8.23.4"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@openzeppelin/contracts": ">=4.9.2 <5"
+  },
+  "peerDependenciesMeta": {
+    "@openzeppelin/contracts": {
+      "optional": true
+    }
+  },
+  "type": "module"
 }

@@ -11,53 +11,53 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
   TypedEventLog,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export interface ILayerZeroUserApplicationConfigInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "forceResumeReceive"
-      | "setConfig"
-      | "setReceiveVersion"
-      | "setSendVersion"
+      | 'forceResumeReceive'
+      | 'setConfig'
+      | 'setReceiveVersion'
+      | 'setSendVersion',
   ): FunctionFragment;
 
   encodeFunctionData(
-    functionFragment: "forceResumeReceive",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'forceResumeReceive',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setConfig",
-    values: [BigNumberish, BigNumberish, BigNumberish, BytesLike]
+    functionFragment: 'setConfig',
+    values: [BigNumberish, BigNumberish, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setReceiveVersion",
-    values: [BigNumberish]
+    functionFragment: 'setReceiveVersion',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "setSendVersion",
-    values: [BigNumberish]
+    functionFragment: 'setSendVersion',
+    values: [BigNumberish],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "forceResumeReceive",
-    data: BytesLike
+    functionFragment: 'forceResumeReceive',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "setConfig", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'setConfig', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "setReceiveVersion",
-    data: BytesLike
+    functionFragment: 'setReceiveVersion',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setSendVersion",
-    data: BytesLike
+    functionFragment: 'setSendVersion',
+    data: BytesLike,
   ): Result;
 }
 
@@ -70,44 +70,44 @@ export interface ILayerZeroUserApplicationConfig extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   forceResumeReceive: TypedContractMethod<
     [_srcChainId: BigNumberish, _srcAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setConfig: TypedContractMethod<
@@ -115,53 +115,53 @@ export interface ILayerZeroUserApplicationConfig extends BaseContract {
       _version: BigNumberish,
       _chainId: BigNumberish,
       _configType: BigNumberish,
-      _config: BytesLike
+      _config: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setReceiveVersion: TypedContractMethod<
     [_version: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setSendVersion: TypedContractMethod<
     [_version: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "forceResumeReceive"
+    nameOrSignature: 'forceResumeReceive',
   ): TypedContractMethod<
     [_srcChainId: BigNumberish, _srcAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setConfig"
+    nameOrSignature: 'setConfig',
   ): TypedContractMethod<
     [
       _version: BigNumberish,
       _chainId: BigNumberish,
       _configType: BigNumberish,
-      _config: BytesLike
+      _config: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setReceiveVersion"
-  ): TypedContractMethod<[_version: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setReceiveVersion',
+  ): TypedContractMethod<[_version: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "setSendVersion"
-  ): TypedContractMethod<[_version: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setSendVersion',
+  ): TypedContractMethod<[_version: BigNumberish], [void], 'nonpayable'>;
 
   filters: {};
 }

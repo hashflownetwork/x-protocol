@@ -36,11 +36,9 @@ library LzLib {
     }
 
     // Build Adapter Params
-    function buildDefaultAdapterParams(uint256 _uaGas)
-        internal
-        pure
-        returns (bytes memory)
-    {
+    function buildDefaultAdapterParams(
+        uint256 _uaGas
+    ) internal pure returns (bytes memory) {
         // txType 1
         // bytes  [2       32      ]
         // fields [txType  extraGas]
@@ -72,11 +70,9 @@ library LzLib {
             );
     }
 
-    function getGasLimit(bytes memory _adapterParams)
-        internal
-        pure
-        returns (uint256 gasLimit)
-    {
+    function getGasLimit(
+        bytes memory _adapterParams
+    ) internal pure returns (uint256 gasLimit) {
         require(
             _adapterParams.length == 34 || _adapterParams.length > 66,
             'Invalid adapterParams'
@@ -87,7 +83,9 @@ library LzLib {
     }
 
     // Decode Adapter Params
-    function decodeAdapterParams(bytes memory _adapterParams)
+    function decodeAdapterParams(
+        bytes memory _adapterParams
+    )
         internal
         pure
         returns (
@@ -119,20 +117,16 @@ library LzLib {
     //---------------------------------------------------------------------------
     // Address type handling
     // TODO: testing
-    function bytes32ToAddress(bytes32 _bytes32Address)
-        internal
-        pure
-        returns (address _address)
-    {
+    function bytes32ToAddress(
+        bytes32 _bytes32Address
+    ) internal pure returns (address _address) {
         require(bytes12(_bytes32Address) == bytes12(0), 'Invalid address'); // first 12 bytes should be empty
         return address(uint160(uint256(_bytes32Address)));
     }
 
-    function addressToBytes32(address _address)
-        internal
-        pure
-        returns (bytes32 _bytes32Address)
-    {
+    function addressToBytes32(
+        address _address
+    ) internal pure returns (bytes32 _bytes32Address) {
         return bytes32(uint256(uint160(_address)));
     }
 }

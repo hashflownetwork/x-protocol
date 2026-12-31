@@ -1,12 +1,4 @@
 {
-    "goerli": {
-        "address": "0x7D916a5b5A23A9FB583Cd9B227B0a0b9C01eAA85",
-        "deploymentTransactionHash": "0x1db40b2f22f9f3f9fa31eed1a39fe0e9bac77bb37d92a1cb7e749146300a9ef9"
-    },
-    "mumbai": {
-        "address": "0x2524923e88Cc8356B35753C270214a2e2d70745F",
-        "deploymentTransactionHash": "0xacd5813cfe03c181a23ef3467f7eddf29f61dd9350e7eff6c87f474eedd72f81"
-    },
     "bnb-testnet": {
         "address": "0x2524923e88Cc8356B35753C270214a2e2d70745F",
         "deploymentTransactionHash": "0x82f7a6c43b802a566b7edc0a2b99b5ac588d316414c04bd4f93a9257a48e9945"
@@ -50,9 +42,5 @@
     "base": {
         "address": "0xCa310B1B942A30Ff4b40a5E1b69AB4607eC79Bc1",
         "deploymentTransactionHash": "0x06061ac736bb7db65d3d13821ba5ef60f4322c30c0ae2bb5674655e783c48ac7"
-    },
-    "monad-testnet": {
-        "address": "0xCa310B1B942A30Ff4b40a5E1b69AB4607eC79Bc1",
-        "deploymentTransactionHash": "0xd26aa21de1a307e520487bf255854fb74518e8cfddf7418dad5f5e60802d7c5f"
     }
 }

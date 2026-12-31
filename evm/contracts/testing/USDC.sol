@@ -7,10 +7,9 @@ import '@openzeppelin/contracts/token/ERC20/ERC20.sol';
 import '@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol';
 
 contract USDC is ERC20Permit {
-    constructor(uint256 _totalSupply)
-    ERC20('USDC', 'USDC')
-    ERC20Permit('USDC')
-    {
+    constructor(
+        uint256 _totalSupply
+    ) ERC20('USDC', 'USDC') ERC20Permit('USDC') {
         _mint(msg.sender, _totalSupply);
     }
 

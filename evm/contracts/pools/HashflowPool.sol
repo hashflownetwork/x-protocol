@@ -14,13 +14,15 @@ import '../interfaces/IHashflowPool.sol';
 import '../interfaces/IHashflowRouter.sol';
 
 interface IERC20AllowanceExtension {
-    function increaseAllowance(address spender, uint256 addedValue)
-        external
-        returns (bool);
+    function increaseAllowance(
+        address spender,
+        uint256 addedValue
+    ) external returns (bool);
 
-    function decreaseAllowance(address spender, uint256 subtractedValue)
-        external
-        returns (bool);
+    function decreaseAllowance(
+        address spender,
+        uint256 subtractedValue
+    ) external returns (bool);
 }
 
 contract HashflowPool is IHashflowPool, Initializable, Context {
@@ -109,12 +111,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @inheritdoc IHashflowPool
-    function tradeRFQT(RFQTQuote memory quote)
-        external
-        payable
-        override
-        authorizedRouter
-    {
+    function tradeRFQT(
+        RFQTQuote memory quote
+    ) external payable override authorizedRouter {
         /// Trust assumption: the Router has transferred baseToken.
         require(
             quote.baseToken != address(0) ||
@@ -163,11 +162,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @inheritdoc IHashflowPool
-    function tradeRFQM(RFQMQuote memory quote)
-        external
-        override
-        authorizedRouter
-    {
+    function tradeRFQM(
+        RFQMQuote memory quote
+    ) external override authorizedRouter {
         SignerConfiguration memory signerConfig = signerConfiguration;
         require(signerConfig.enabled, 'HashflowPool::tradeRFQM Disabled.');
 
@@ -204,12 +201,10 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @inheritdoc IHashflowPool
-    function tradeXChainRFQT(XChainRFQTQuote memory quote, address trader)
-        external
-        payable
-        override
-        authorizedRouter
-    {
+    function tradeXChainRFQT(
+        XChainRFQTQuote memory quote,
+        address trader
+    ) external payable override authorizedRouter {
         require(
             quote.srcExternalAccount != address(0) ||
                 quote.baseToken != address(0) ||
@@ -279,11 +274,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @inheritdoc IHashflowPool
-    function tradeXChainRFQM(XChainRFQMQuote memory quote)
-        external
-        override
-        authorizedRouter
-    {
+    function tradeXChainRFQM(
+        XChainRFQMQuote memory quote
+    ) external override authorizedRouter {
         SignerConfiguration memory signerConfig = signerConfiguration;
         require(
             signerConfig.enabled,
@@ -339,12 +332,10 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @dev ERC1271 implementation.
-    function isValidSignature(bytes32 hash, bytes memory signature)
-        external
-        view
-        override
-        returns (bytes4 magicValue)
-    {
+    function isValidSignature(
+        bytes32 hash,
+        bytes memory signature
+    ) external view override returns (bytes4 magicValue) {
         if (hash.recover(signature) == signerConfiguration.signer) {
             magicValue = 0x1626ba7e;
         }
@@ -420,11 +411,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @inheritdoc IHashflowPool
-    function updateSigner(address newSigner)
-        external
-        override
-        authorizedOperations
-    {
+    function updateSigner(
+        address newSigner
+    ) external override authorizedOperations {
         require(newSigner != address(0));
 
         SignerConfiguration memory signerConfig = signerConfiguration;
@@ -436,11 +425,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     }
 
     /// @inheritdoc IHashflowPool
-    function killswitchOperations(bool enabled)
-        external
-        override
-        authorizedRouter
-    {
+    function killswitchOperations(
+        bool enabled
+    ) external override authorizedRouter {
         SignerConfiguration memory signerConfig = signerConfiguration;
 
         signerConfig.enabled = enabled;
@@ -448,12 +435,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
         signerConfiguration = signerConfig;
     }
 
-    function getReserves(address token)
-        external
-        view
-        override
-        returns (uint256)
-    {
+    function getReserves(
+        address token
+    ) external view override returns (uint256) {
         return _getReserves(token);
     }
 
@@ -522,11 +506,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
     /**
      * @dev Generates a quote hash for RFQ-t.
      */
-    function _hashQuoteRFQT(RFQTQuote memory quote)
-        private
-        view
-        returns (bytes32)
-    {
+    function _hashQuoteRFQT(
+        RFQTQuote memory quote
+    ) private view returns (bytes32) {
         return
             keccak256(
                 abi.encodePacked(
@@ -551,11 +533,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
             );
     }
 
-    function _hashQuoteRFQM(RFQMQuote memory quote)
-        private
-        view
-        returns (bytes32)
-    {
+    function _hashQuoteRFQM(
+        RFQMQuote memory quote
+    ) private view returns (bytes32) {
         return
             keccak256(
                 abi.encodePacked(
@@ -578,11 +558,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
             );
     }
 
-    function _hashXChainQuoteRFQT(XChainRFQTQuote memory quote)
-        private
-        pure
-        returns (bytes32)
-    {
+    function _hashXChainQuoteRFQT(
+        XChainRFQTQuote memory quote
+    ) private pure returns (bytes32) {
         bytes32 digest = keccak256(
             abi.encodePacked(
                 keccak256(
@@ -612,11 +590,9 @@ contract HashflowPool is IHashflowPool, Initializable, Context {
             );
     }
 
-    function _hashXChainQuoteRFQM(XChainRFQMQuote memory quote)
-        private
-        pure
-        returns (bytes32)
-    {
+    function _hashXChainQuoteRFQM(
+        XChainRFQMQuote memory quote
+    ) private pure returns (bytes32) {
         return
             keccak256(
                 abi.encodePacked(

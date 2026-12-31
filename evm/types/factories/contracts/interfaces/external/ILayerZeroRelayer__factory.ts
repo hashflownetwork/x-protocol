@@ -2,93 +2,93 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   ILayerZeroRelayer,
   ILayerZeroRelayerInterface,
-} from "../../../../contracts/interfaces/external/ILayerZeroRelayer";
+} from '../../../../contracts/interfaces/external/ILayerZeroRelayer.js';
 
 const _abi = [
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "_dstChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_dstChainId',
+        type: 'uint16',
       },
       {
-        internalType: "uint16",
-        name: "_outboundProofType",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_outboundProofType',
+        type: 'uint16',
       },
       {
-        internalType: "address",
-        name: "_userApplication",
-        type: "address",
+        internalType: 'address',
+        name: '_userApplication',
+        type: 'address',
       },
       {
-        internalType: "uint256",
-        name: "_payloadSize",
-        type: "uint256",
+        internalType: 'uint256',
+        name: '_payloadSize',
+        type: 'uint256',
       },
       {
-        internalType: "bytes",
-        name: "_adapterParams",
-        type: "bytes",
+        internalType: 'bytes',
+        name: '_adapterParams',
+        type: 'bytes',
       },
     ],
-    name: "getPrice",
+    name: 'getPrice',
     outputs: [
       {
-        internalType: "uint256",
-        name: "price",
-        type: "uint256",
+        internalType: 'uint256',
+        name: 'price',
+        type: 'uint256',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "_address",
-        type: "address",
+        internalType: 'address',
+        name: '_address',
+        type: 'address',
       },
     ],
-    name: "isApproved",
+    name: 'isApproved',
     outputs: [
       {
-        internalType: "bool",
-        name: "approved",
-        type: "bool",
+        internalType: 'bool',
+        name: 'approved',
+        type: 'bool',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "_dstChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_dstChainId',
+        type: 'uint16',
       },
       {
-        internalType: "uint16",
-        name: "_outboundProofType",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_outboundProofType',
+        type: 'uint16',
       },
       {
-        internalType: "bytes",
-        name: "_adapterParams",
-        type: "bytes",
+        internalType: 'bytes',
+        name: '_adapterParams',
+        type: 'bytes',
       },
     ],
-    name: "notifyRelayer",
+    name: 'notifyRelayer',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
 ] as const;
 
@@ -99,7 +99,7 @@ export class ILayerZeroRelayer__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): ILayerZeroRelayer {
     return new Contract(address, _abi, runner) as unknown as ILayerZeroRelayer;
   }

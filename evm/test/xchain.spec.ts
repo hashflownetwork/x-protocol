@@ -1,19 +1,19 @@
 import { expect } from 'chai';
-import { ethers } from 'hardhat';
+import { ethers } from './network';
 import { hashMessage, sendETH } from './utils';
+import type { XChainQuoteData, XChainRFQMQuoteData } from './utils';
 import {
   expandTo18Decimals,
-  XChainQuoteData,
   signQuoteXChain,
   signQuoteXChainRFQMTaker,
   signQuoteXChainRFQMMaker,
-  XChainRFQMQuoteData,
   signERC20Permit,
   padAddressTo32Bytes,
   ZERO_ADDRESS,
 } from './utils';
-import { HashflowPool, IHashflowLayerZeroMessenger } from '../types/index';
-import { Contracts, ContractFactory } from './contracts';
+import type { HashflowPool, IHashflowLayerZeroMessenger } from '../types/index';
+import type { Contracts } from './contracts';
+import { ContractFactory } from './contracts';
 
 const eth = ZERO_ADDRESS;
 

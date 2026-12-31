@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../common";
+} from '../../common.js';
 
 export declare namespace IHashflowXChainMessenger {
   export type XChainQuoteStruct = {
@@ -53,7 +53,7 @@ export declare namespace IHashflowXChainMessenger {
     quoteToken: string,
     baseTokenAmount: bigint,
     quoteTokenAmount: bigint,
-    txid: string
+    txid: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -74,217 +74,217 @@ export declare namespace IHashflowXChainMessenger {
 export interface HashflowWormholeMessengerInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "acceptOwnership"
-      | "hChainId"
-      | "hChainIdToWormholeChainId"
-      | "owner"
-      | "pendingOwner"
-      | "permissionedRelayers"
-      | "renounceOwnership"
-      | "router"
-      | "tradeXChain"
-      | "transferOwnership"
-      | "updatePermissionedRelayer"
-      | "updateWormhole"
-      | "updateWormholeChainIdForHashflowChainId"
-      | "updateWormholeConsistencyLevel"
-      | "updateWormholeConsistencyLevelFast"
-      | "updateXChainRemoteAddress"
-      | "withdrawFunds"
-      | "wormholeChainIdToHChainId"
-      | "wormholeConsistencyLevel"
-      | "wormholeConsistencyLevelFast"
-      | "wormholeEndpoint"
-      | "wormholeReceive"
-      | "xChainRemotes"
+      | 'acceptOwnership'
+      | 'hChainId'
+      | 'hChainIdToWormholeChainId'
+      | 'owner'
+      | 'pendingOwner'
+      | 'permissionedRelayers'
+      | 'renounceOwnership'
+      | 'router'
+      | 'tradeXChain'
+      | 'transferOwnership'
+      | 'updatePermissionedRelayer'
+      | 'updateWormhole'
+      | 'updateWormholeChainIdForHashflowChainId'
+      | 'updateWormholeConsistencyLevel'
+      | 'updateWormholeConsistencyLevelFast'
+      | 'updateXChainRemoteAddress'
+      | 'withdrawFunds'
+      | 'wormholeChainIdToHChainId'
+      | 'wormholeConsistencyLevel'
+      | 'wormholeConsistencyLevelFast'
+      | 'wormholeEndpoint'
+      | 'wormholeReceive'
+      | 'xChainRemotes',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
-      | "OwnershipTransferStarted"
-      | "OwnershipTransferred"
-      | "UpdatePermissionedRelayer"
-      | "UpdateWormholeChainId"
-      | "UpdateWormholeConsistencyLevel"
-      | "UpdateWormholeConsistencyLevelFast"
-      | "UpdateWormholeEndpoint"
-      | "UpdateXChainRemoteAddress"
-      | "WormholeReceive"
-      | "WormholeSend"
-      | "WormholeSendFast"
+      | 'OwnershipTransferStarted'
+      | 'OwnershipTransferred'
+      | 'UpdatePermissionedRelayer'
+      | 'UpdateWormholeChainId'
+      | 'UpdateWormholeConsistencyLevel'
+      | 'UpdateWormholeConsistencyLevelFast'
+      | 'UpdateWormholeEndpoint'
+      | 'UpdateXChainRemoteAddress'
+      | 'WormholeReceive'
+      | 'WormholeSend'
+      | 'WormholeSendFast',
   ): EventFragment;
 
   encodeFunctionData(
-    functionFragment: "acceptOwnership",
-    values?: undefined
+    functionFragment: 'acceptOwnership',
+    values?: undefined,
   ): string;
-  encodeFunctionData(functionFragment: "hChainId", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'hChainId', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "hChainIdToWormholeChainId",
-    values: [BigNumberish]
+    functionFragment: 'hChainIdToWormholeChainId',
+    values: [BigNumberish],
   ): string;
-  encodeFunctionData(functionFragment: "owner", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'owner', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "pendingOwner",
-    values?: undefined
-  ): string;
-  encodeFunctionData(
-    functionFragment: "permissionedRelayers",
-    values: [BigNumberish]
+    functionFragment: 'pendingOwner',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "renounceOwnership",
-    values?: undefined
+    functionFragment: 'permissionedRelayers',
+    values: [BigNumberish],
   ): string;
-  encodeFunctionData(functionFragment: "router", values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "tradeXChain",
+    functionFragment: 'renounceOwnership',
+    values?: undefined,
+  ): string;
+  encodeFunctionData(functionFragment: 'router', values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: 'tradeXChain',
     values: [
       IHashflowXChainMessenger.XChainQuoteStruct,
       AddressLike,
       BytesLike,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "transferOwnership",
-    values: [AddressLike]
+    functionFragment: 'transferOwnership',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updatePermissionedRelayer",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'updatePermissionedRelayer',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateWormhole",
-    values: [AddressLike]
+    functionFragment: 'updateWormhole',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateWormholeChainIdForHashflowChainId",
-    values: [BigNumberish, BigNumberish]
+    functionFragment: 'updateWormholeChainIdForHashflowChainId',
+    values: [BigNumberish, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateWormholeConsistencyLevel",
-    values: [BigNumberish]
+    functionFragment: 'updateWormholeConsistencyLevel',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateWormholeConsistencyLevelFast",
-    values: [BigNumberish]
+    functionFragment: 'updateWormholeConsistencyLevelFast',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainRemoteAddress",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'updateXChainRemoteAddress',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "withdrawFunds",
-    values?: undefined
+    functionFragment: 'withdrawFunds',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "wormholeChainIdToHChainId",
-    values: [BigNumberish]
+    functionFragment: 'wormholeChainIdToHChainId',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "wormholeConsistencyLevel",
-    values?: undefined
+    functionFragment: 'wormholeConsistencyLevel',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "wormholeConsistencyLevelFast",
-    values?: undefined
+    functionFragment: 'wormholeConsistencyLevelFast',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "wormholeEndpoint",
-    values?: undefined
+    functionFragment: 'wormholeEndpoint',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "wormholeReceive",
-    values: [BytesLike]
+    functionFragment: 'wormholeReceive',
+    values: [BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "xChainRemotes",
-    values: [BigNumberish]
+    functionFragment: 'xChainRemotes',
+    values: [BigNumberish],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "acceptOwnership",
-    data: BytesLike
+    functionFragment: 'acceptOwnership',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "hChainId", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'hChainId', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "hChainIdToWormholeChainId",
-    data: BytesLike
+    functionFragment: 'hChainIdToWormholeChainId',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "owner", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'owner', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "pendingOwner",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "permissionedRelayers",
-    data: BytesLike
+    functionFragment: 'pendingOwner',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "renounceOwnership",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "router", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "tradeXChain",
-    data: BytesLike
+    functionFragment: 'permissionedRelayers',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "transferOwnership",
-    data: BytesLike
+    functionFragment: 'renounceOwnership',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'router', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'tradeXChain',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updatePermissionedRelayer",
-    data: BytesLike
+    functionFragment: 'transferOwnership',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateWormhole",
-    data: BytesLike
+    functionFragment: 'updatePermissionedRelayer',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateWormholeChainIdForHashflowChainId",
-    data: BytesLike
+    functionFragment: 'updateWormhole',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateWormholeConsistencyLevel",
-    data: BytesLike
+    functionFragment: 'updateWormholeChainIdForHashflowChainId',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateWormholeConsistencyLevelFast",
-    data: BytesLike
+    functionFragment: 'updateWormholeConsistencyLevel',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainRemoteAddress",
-    data: BytesLike
+    functionFragment: 'updateWormholeConsistencyLevelFast',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "withdrawFunds",
-    data: BytesLike
+    functionFragment: 'updateXChainRemoteAddress',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "wormholeChainIdToHChainId",
-    data: BytesLike
+    functionFragment: 'withdrawFunds',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "wormholeConsistencyLevel",
-    data: BytesLike
+    functionFragment: 'wormholeChainIdToHChainId',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "wormholeConsistencyLevelFast",
-    data: BytesLike
+    functionFragment: 'wormholeConsistencyLevel',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "wormholeEndpoint",
-    data: BytesLike
+    functionFragment: 'wormholeConsistencyLevelFast',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "wormholeReceive",
-    data: BytesLike
+    functionFragment: 'wormholeEndpoint',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "xChainRemotes",
-    data: BytesLike
+    functionFragment: 'wormholeReceive',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'xChainRemotes',
+    data: BytesLike,
   ): Result;
 }
 
@@ -330,7 +330,7 @@ export namespace UpdatePermissionedRelayerEvent {
 export namespace UpdateWormholeChainIdEvent {
   export type InputTuple = [
     hChainId: BigNumberish,
-    wormholeChainId: BigNumberish
+    wormholeChainId: BigNumberish,
   ];
   export type OutputTuple = [hChainId: bigint, wormholeChainId: bigint];
   export interface OutputObject {
@@ -370,11 +370,11 @@ export namespace UpdateWormholeConsistencyLevelFastEvent {
 export namespace UpdateWormholeEndpointEvent {
   export type InputTuple = [
     wormholeEndpoint: AddressLike,
-    prevWormholeEndpoint: AddressLike
+    prevWormholeEndpoint: AddressLike,
   ];
   export type OutputTuple = [
     wormholeEndpoint: string,
-    prevWormholeEndpoint: string
+    prevWormholeEndpoint: string,
   ];
   export interface OutputObject {
     wormholeEndpoint: string;
@@ -415,7 +415,7 @@ export namespace WormholeSendEvent {
   export type InputTuple = [
     txid: BytesLike,
     value: BigNumberish,
-    sequence: BigNumberish
+    sequence: BigNumberish,
   ];
   export type OutputTuple = [txid: string, value: bigint, sequence: bigint];
   export interface OutputObject {
@@ -433,7 +433,7 @@ export namespace WormholeSendFastEvent {
   export type InputTuple = [
     txid: BytesLike,
     value: BigNumberish,
-    sequence: BigNumberish
+    sequence: BigNumberish,
   ];
   export type OutputTuple = [txid: string, value: bigint, sequence: bigint];
   export interface OutputObject {
@@ -456,314 +456,314 @@ export interface HashflowWormholeMessenger extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
-  acceptOwnership: TypedContractMethod<[], [void], "nonpayable">;
+  acceptOwnership: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  hChainId: TypedContractMethod<[], [bigint], "view">;
+  hChainId: TypedContractMethod<[], [bigint], 'view'>;
 
   hChainIdToWormholeChainId: TypedContractMethod<
     [arg0: BigNumberish],
     [bigint],
-    "view"
+    'view'
   >;
 
-  owner: TypedContractMethod<[], [string], "view">;
+  owner: TypedContractMethod<[], [string], 'view'>;
 
-  pendingOwner: TypedContractMethod<[], [string], "view">;
+  pendingOwner: TypedContractMethod<[], [string], 'view'>;
 
   permissionedRelayers: TypedContractMethod<
     [arg0: BigNumberish],
     [string],
-    "view"
+    'view'
   >;
 
-  renounceOwnership: TypedContractMethod<[], [void], "view">;
+  renounceOwnership: TypedContractMethod<[], [void], 'view'>;
 
-  router: TypedContractMethod<[], [string], "view">;
+  router: TypedContractMethod<[], [string], 'view'>;
 
   tradeXChain: TypedContractMethod<
     [
       quote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   transferOwnership: TypedContractMethod<
     [newOwner: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updatePermissionedRelayer: TypedContractMethod<
     [_hChainId: BigNumberish, relayer: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateWormhole: TypedContractMethod<
     [wormhole: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateWormholeChainIdForHashflowChainId: TypedContractMethod<
     [hashflowChainId: BigNumberish, wormholeChainId: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateWormholeConsistencyLevel: TypedContractMethod<
     [consistencyLevel: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateWormholeConsistencyLevelFast: TypedContractMethod<
     [consistencyLevel: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainRemoteAddress: TypedContractMethod<
     [_hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  withdrawFunds: TypedContractMethod<[], [void], "nonpayable">;
+  withdrawFunds: TypedContractMethod<[], [void], 'nonpayable'>;
 
   wormholeChainIdToHChainId: TypedContractMethod<
     [arg0: BigNumberish],
     [bigint],
-    "view"
+    'view'
   >;
 
-  wormholeConsistencyLevel: TypedContractMethod<[], [bigint], "view">;
+  wormholeConsistencyLevel: TypedContractMethod<[], [bigint], 'view'>;
 
-  wormholeConsistencyLevelFast: TypedContractMethod<[], [bigint], "view">;
+  wormholeConsistencyLevelFast: TypedContractMethod<[], [bigint], 'view'>;
 
-  wormholeEndpoint: TypedContractMethod<[], [string], "view">;
+  wormholeEndpoint: TypedContractMethod<[], [string], 'view'>;
 
   wormholeReceive: TypedContractMethod<
     [encodedVM: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  xChainRemotes: TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+  xChainRemotes: TypedContractMethod<[arg0: BigNumberish], [string], 'view'>;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "acceptOwnership"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'acceptOwnership',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "hChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'hChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "hChainIdToWormholeChainId"
-  ): TypedContractMethod<[arg0: BigNumberish], [bigint], "view">;
+    nameOrSignature: 'hChainIdToWormholeChainId',
+  ): TypedContractMethod<[arg0: BigNumberish], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "owner"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'owner',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "pendingOwner"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'pendingOwner',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "permissionedRelayers"
-  ): TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+    nameOrSignature: 'permissionedRelayers',
+  ): TypedContractMethod<[arg0: BigNumberish], [string], 'view'>;
   getFunction(
-    nameOrSignature: "renounceOwnership"
-  ): TypedContractMethod<[], [void], "view">;
+    nameOrSignature: 'renounceOwnership',
+  ): TypedContractMethod<[], [void], 'view'>;
   getFunction(
-    nameOrSignature: "router"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'router',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "tradeXChain"
+    nameOrSignature: 'tradeXChain',
   ): TypedContractMethod<
     [
       quote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "transferOwnership"
-  ): TypedContractMethod<[newOwner: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'transferOwnership',
+  ): TypedContractMethod<[newOwner: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updatePermissionedRelayer"
+    nameOrSignature: 'updatePermissionedRelayer',
   ): TypedContractMethod<
     [_hChainId: BigNumberish, relayer: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateWormhole"
-  ): TypedContractMethod<[wormhole: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'updateWormhole',
+  ): TypedContractMethod<[wormhole: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updateWormholeChainIdForHashflowChainId"
+    nameOrSignature: 'updateWormholeChainIdForHashflowChainId',
   ): TypedContractMethod<
     [hashflowChainId: BigNumberish, wormholeChainId: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateWormholeConsistencyLevel"
+    nameOrSignature: 'updateWormholeConsistencyLevel',
   ): TypedContractMethod<
     [consistencyLevel: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateWormholeConsistencyLevelFast"
+    nameOrSignature: 'updateWormholeConsistencyLevelFast',
   ): TypedContractMethod<
     [consistencyLevel: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainRemoteAddress"
+    nameOrSignature: 'updateXChainRemoteAddress',
   ): TypedContractMethod<
     [_hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "withdrawFunds"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'withdrawFunds',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "wormholeChainIdToHChainId"
-  ): TypedContractMethod<[arg0: BigNumberish], [bigint], "view">;
+    nameOrSignature: 'wormholeChainIdToHChainId',
+  ): TypedContractMethod<[arg0: BigNumberish], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "wormholeConsistencyLevel"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'wormholeConsistencyLevel',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "wormholeConsistencyLevelFast"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'wormholeConsistencyLevelFast',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "wormholeEndpoint"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'wormholeEndpoint',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "wormholeReceive"
-  ): TypedContractMethod<[encodedVM: BytesLike], [void], "nonpayable">;
+    nameOrSignature: 'wormholeReceive',
+  ): TypedContractMethod<[encodedVM: BytesLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "xChainRemotes"
-  ): TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+    nameOrSignature: 'xChainRemotes',
+  ): TypedContractMethod<[arg0: BigNumberish], [string], 'view'>;
 
   getEvent(
-    key: "OwnershipTransferStarted"
+    key: 'OwnershipTransferStarted',
   ): TypedContractEvent<
     OwnershipTransferStartedEvent.InputTuple,
     OwnershipTransferStartedEvent.OutputTuple,
     OwnershipTransferStartedEvent.OutputObject
   >;
   getEvent(
-    key: "OwnershipTransferred"
+    key: 'OwnershipTransferred',
   ): TypedContractEvent<
     OwnershipTransferredEvent.InputTuple,
     OwnershipTransferredEvent.OutputTuple,
     OwnershipTransferredEvent.OutputObject
   >;
   getEvent(
-    key: "UpdatePermissionedRelayer"
+    key: 'UpdatePermissionedRelayer',
   ): TypedContractEvent<
     UpdatePermissionedRelayerEvent.InputTuple,
     UpdatePermissionedRelayerEvent.OutputTuple,
     UpdatePermissionedRelayerEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateWormholeChainId"
+    key: 'UpdateWormholeChainId',
   ): TypedContractEvent<
     UpdateWormholeChainIdEvent.InputTuple,
     UpdateWormholeChainIdEvent.OutputTuple,
     UpdateWormholeChainIdEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateWormholeConsistencyLevel"
+    key: 'UpdateWormholeConsistencyLevel',
   ): TypedContractEvent<
     UpdateWormholeConsistencyLevelEvent.InputTuple,
     UpdateWormholeConsistencyLevelEvent.OutputTuple,
     UpdateWormholeConsistencyLevelEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateWormholeConsistencyLevelFast"
+    key: 'UpdateWormholeConsistencyLevelFast',
   ): TypedContractEvent<
     UpdateWormholeConsistencyLevelFastEvent.InputTuple,
     UpdateWormholeConsistencyLevelFastEvent.OutputTuple,
     UpdateWormholeConsistencyLevelFastEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateWormholeEndpoint"
+    key: 'UpdateWormholeEndpoint',
   ): TypedContractEvent<
     UpdateWormholeEndpointEvent.InputTuple,
     UpdateWormholeEndpointEvent.OutputTuple,
     UpdateWormholeEndpointEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainRemoteAddress"
+    key: 'UpdateXChainRemoteAddress',
   ): TypedContractEvent<
     UpdateXChainRemoteAddressEvent.InputTuple,
     UpdateXChainRemoteAddressEvent.OutputTuple,
     UpdateXChainRemoteAddressEvent.OutputObject
   >;
   getEvent(
-    key: "WormholeReceive"
+    key: 'WormholeReceive',
   ): TypedContractEvent<
     WormholeReceiveEvent.InputTuple,
     WormholeReceiveEvent.OutputTuple,
     WormholeReceiveEvent.OutputObject
   >;
   getEvent(
-    key: "WormholeSend"
+    key: 'WormholeSend',
   ): TypedContractEvent<
     WormholeSendEvent.InputTuple,
     WormholeSendEvent.OutputTuple,
     WormholeSendEvent.OutputObject
   >;
   getEvent(
-    key: "WormholeSendFast"
+    key: 'WormholeSendFast',
   ): TypedContractEvent<
     WormholeSendFastEvent.InputTuple,
     WormholeSendFastEvent.OutputTuple,
@@ -771,7 +771,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
   >;
 
   filters: {
-    "OwnershipTransferStarted(address,address)": TypedContractEvent<
+    'OwnershipTransferStarted(address,address)': TypedContractEvent<
       OwnershipTransferStartedEvent.InputTuple,
       OwnershipTransferStartedEvent.OutputTuple,
       OwnershipTransferStartedEvent.OutputObject
@@ -782,7 +782,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       OwnershipTransferStartedEvent.OutputObject
     >;
 
-    "OwnershipTransferred(address,address)": TypedContractEvent<
+    'OwnershipTransferred(address,address)': TypedContractEvent<
       OwnershipTransferredEvent.InputTuple,
       OwnershipTransferredEvent.OutputTuple,
       OwnershipTransferredEvent.OutputObject
@@ -793,7 +793,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       OwnershipTransferredEvent.OutputObject
     >;
 
-    "UpdatePermissionedRelayer(uint16,bytes32)": TypedContractEvent<
+    'UpdatePermissionedRelayer(uint16,bytes32)': TypedContractEvent<
       UpdatePermissionedRelayerEvent.InputTuple,
       UpdatePermissionedRelayerEvent.OutputTuple,
       UpdatePermissionedRelayerEvent.OutputObject
@@ -804,7 +804,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       UpdatePermissionedRelayerEvent.OutputObject
     >;
 
-    "UpdateWormholeChainId(uint256,uint256)": TypedContractEvent<
+    'UpdateWormholeChainId(uint256,uint256)': TypedContractEvent<
       UpdateWormholeChainIdEvent.InputTuple,
       UpdateWormholeChainIdEvent.OutputTuple,
       UpdateWormholeChainIdEvent.OutputObject
@@ -815,7 +815,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       UpdateWormholeChainIdEvent.OutputObject
     >;
 
-    "UpdateWormholeConsistencyLevel(uint256)": TypedContractEvent<
+    'UpdateWormholeConsistencyLevel(uint256)': TypedContractEvent<
       UpdateWormholeConsistencyLevelEvent.InputTuple,
       UpdateWormholeConsistencyLevelEvent.OutputTuple,
       UpdateWormholeConsistencyLevelEvent.OutputObject
@@ -826,7 +826,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       UpdateWormholeConsistencyLevelEvent.OutputObject
     >;
 
-    "UpdateWormholeConsistencyLevelFast(uint256)": TypedContractEvent<
+    'UpdateWormholeConsistencyLevelFast(uint256)': TypedContractEvent<
       UpdateWormholeConsistencyLevelFastEvent.InputTuple,
       UpdateWormholeConsistencyLevelFastEvent.OutputTuple,
       UpdateWormholeConsistencyLevelFastEvent.OutputObject
@@ -837,7 +837,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       UpdateWormholeConsistencyLevelFastEvent.OutputObject
     >;
 
-    "UpdateWormholeEndpoint(address,address)": TypedContractEvent<
+    'UpdateWormholeEndpoint(address,address)': TypedContractEvent<
       UpdateWormholeEndpointEvent.InputTuple,
       UpdateWormholeEndpointEvent.OutputTuple,
       UpdateWormholeEndpointEvent.OutputObject
@@ -848,7 +848,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       UpdateWormholeEndpointEvent.OutputObject
     >;
 
-    "UpdateXChainRemoteAddress(uint16,bytes)": TypedContractEvent<
+    'UpdateXChainRemoteAddress(uint16,bytes)': TypedContractEvent<
       UpdateXChainRemoteAddressEvent.InputTuple,
       UpdateXChainRemoteAddressEvent.OutputTuple,
       UpdateXChainRemoteAddressEvent.OutputObject
@@ -859,7 +859,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       UpdateXChainRemoteAddressEvent.OutputObject
     >;
 
-    "WormholeReceive(bytes32)": TypedContractEvent<
+    'WormholeReceive(bytes32)': TypedContractEvent<
       WormholeReceiveEvent.InputTuple,
       WormholeReceiveEvent.OutputTuple,
       WormholeReceiveEvent.OutputObject
@@ -870,7 +870,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       WormholeReceiveEvent.OutputObject
     >;
 
-    "WormholeSend(bytes32,uint256,uint256)": TypedContractEvent<
+    'WormholeSend(bytes32,uint256,uint256)': TypedContractEvent<
       WormholeSendEvent.InputTuple,
       WormholeSendEvent.OutputTuple,
       WormholeSendEvent.OutputObject
@@ -881,7 +881,7 @@ export interface HashflowWormholeMessenger extends BaseContract {
       WormholeSendEvent.OutputObject
     >;
 
-    "WormholeSendFast(bytes32,uint256,uint256)": TypedContractEvent<
+    'WormholeSendFast(bytes32,uint256,uint256)': TypedContractEvent<
       WormholeSendFastEvent.InputTuple,
       WormholeSendFastEvent.OutputTuple,
       WormholeSendFastEvent.OutputObject
