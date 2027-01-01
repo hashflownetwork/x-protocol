@@ -1,44 +1,58 @@
+import type { NewTaskDefinition } from 'hardhat/types/tasks';
 import { task } from 'hardhat/config';
 import {
   getDeployedContractMetadata,
   getNetworkConfigFromHardhatRuntimeEnvironment,
 } from './utils';
+import { requireOptions } from './utils';
 
-task(
-  'factory:update-pool-creator-authorization',
-  'Updates Pool Creator Authorization',
-)
-  .addParam('poolCreator', 'The address of the Pool creator')
-  .addFlag('revoke', 'Whether to revoke authorization')
-  .setAction(async (taskArgs, hre) => {
-    const networkConfig = getNetworkConfigFromHardhatRuntimeEnvironment(hre);
+export const operationsTasks: NewTaskDefinition[] = [];
 
-    const factoryContractMetadata = getDeployedContractMetadata(
-      'IHashflowFactory',
-      networkConfig.name,
-    );
+operationsTasks.push(
+  task(
+    'factory:update-pool-creator-authorization',
+    'Updates Pool Creator Authorization',
+  )
+    .addOption({
+      name: 'poolCreator',
+      description: 'The address of the Pool creator',
+      defaultValue: '',
+    })
+    .addFlag({ name: 'revoke', description: 'Whether to revoke authorization' })
+    .setInlineAction(async (taskArgs, hre) => {
+      requireOptions(taskArgs, ['poolCreator']);
+      const { ethers } = await hre.network.getOrCreate();
 
-    if (!factoryContractMetadata) {
-      throw new Error(
-        `Could not find Factory deployment metadata for ${networkConfig.name}`,
+      const networkConfig = getNetworkConfigFromHardhatRuntimeEnvironment(hre);
+
+      const factoryContractMetadata = getDeployedContractMetadata(
+        'IHashflowFactory',
+        networkConfig.name,
       );
-    }
 
-    const hashflowFactoryContract = await hre.ethers.getContractAt(
-      'IHashflowFactory',
-      factoryContractMetadata.address,
-    );
+      if (!factoryContractMetadata) {
+        throw new Error(
+          `Could not find Factory deployment metadata for ${networkConfig.name}`,
+        );
+      }
 
-    const { poolCreator } = taskArgs;
-    const authorizationStatus = !taskArgs.revoke;
+      const hashflowFactoryContract = await ethers.getContractAt(
+        'IHashflowFactory',
+        factoryContractMetadata.address,
+      );
 
-    const tx = await hashflowFactoryContract.updatePoolCreatorAuthorization(
-      poolCreator,
-      authorizationStatus,
-    );
-    await tx.wait();
+      const { poolCreator } = taskArgs;
+      const authorizationStatus = !taskArgs.revoke;
 
-    console.log(
-      `Updated authorization for ${poolCreator} to ${authorizationStatus}`,
-    );
-  });
+      const tx = await hashflowFactoryContract.updatePoolCreatorAuthorization(
+        poolCreator,
+        authorizationStatus,
+      );
+      await tx.wait();
+
+      console.log(
+        `Updated authorization for ${poolCreator} to ${authorizationStatus}`,
+      );
+    })
+    .build(),
+);

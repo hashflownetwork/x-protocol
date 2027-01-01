@@ -2,78 +2,78 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   ILayerZeroOracle,
   ILayerZeroOracleInterface,
-} from "../../../../contracts/interfaces/external/ILayerZeroOracle";
+} from '../../../../contracts/interfaces/external/ILayerZeroOracle.js';
 
 const _abi = [
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "_dstChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_dstChainId',
+        type: 'uint16',
       },
       {
-        internalType: "uint16",
-        name: "_outboundProofType",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_outboundProofType',
+        type: 'uint16',
       },
     ],
-    name: "getPrice",
+    name: 'getPrice',
     outputs: [
       {
-        internalType: "uint256",
-        name: "price",
-        type: "uint256",
+        internalType: 'uint256',
+        name: 'price',
+        type: 'uint256',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "_address",
-        type: "address",
+        internalType: 'address',
+        name: '_address',
+        type: 'address',
       },
     ],
-    name: "isApproved",
+    name: 'isApproved',
     outputs: [
       {
-        internalType: "bool",
-        name: "approved",
-        type: "bool",
+        internalType: 'bool',
+        name: 'approved',
+        type: 'bool',
       },
     ],
-    stateMutability: "view",
-    type: "function",
+    stateMutability: 'view',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "_dstChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_dstChainId',
+        type: 'uint16',
       },
       {
-        internalType: "uint16",
-        name: "_outboundProofType",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_outboundProofType',
+        type: 'uint16',
       },
       {
-        internalType: "uint64",
-        name: "_outboundBlockConfirmations",
-        type: "uint64",
+        internalType: 'uint64',
+        name: '_outboundBlockConfirmations',
+        type: 'uint64',
       },
     ],
-    name: "notifyOracle",
+    name: 'notifyOracle',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
 ] as const;
 
@@ -84,7 +84,7 @@ export class ILayerZeroOracle__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): ILayerZeroOracle {
     return new Contract(address, _abi, runner) as unknown as ILayerZeroOracle;
   }

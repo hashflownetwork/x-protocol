@@ -11,24 +11,24 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
   TypedEventLog,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export interface ILayerZeroReceiverInterface extends Interface {
-  getFunction(nameOrSignature: "lzReceive"): FunctionFragment;
+  getFunction(nameOrSignature: 'lzReceive'): FunctionFragment;
 
   encodeFunctionData(
-    functionFragment: "lzReceive",
-    values: [BigNumberish, BytesLike, BigNumberish, BytesLike]
+    functionFragment: 'lzReceive',
+    values: [BigNumberish, BytesLike, BigNumberish, BytesLike],
   ): string;
 
-  decodeFunctionResult(functionFragment: "lzReceive", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'lzReceive', data: BytesLike): Result;
 }
 
 export interface ILayerZeroReceiver extends BaseContract {
@@ -40,38 +40,38 @@ export interface ILayerZeroReceiver extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   lzReceive: TypedContractMethod<
@@ -79,27 +79,27 @@ export interface ILayerZeroReceiver extends BaseContract {
       _srcChainId: BigNumberish,
       _srcAddress: BytesLike,
       _nonce: BigNumberish,
-      _payload: BytesLike
+      _payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "lzReceive"
+    nameOrSignature: 'lzReceive',
   ): TypedContractMethod<
     [
       _srcChainId: BigNumberish,
       _srcAddress: BytesLike,
       _nonce: BigNumberish,
-      _payload: BytesLike
+      _payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   filters: {};

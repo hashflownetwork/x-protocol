@@ -1,5 +1,5 @@
-import { HardhatRuntimeEnvironment } from 'hardhat/types/runtime';
-import { ethers } from 'ethers';
+import type { HardhatRuntimeEnvironment } from 'hardhat/types/hre';
+import type { ethers } from 'ethers';
 
 export const EVM_POOL_ADDRESS_HEX =
   '0x1E5604A142F15dA5Aab6DdC2fa00A1CC3E56059b';
@@ -31,7 +31,8 @@ export async function getSigners(hre: HardhatRuntimeEnvironment): Promise<{
   traderSigner: ethers.Signer;
   permissionedRelayerSigner: ethers.Signer;
 }> {
-  const allSigners = await hre.ethers.getSigners();
+  const { ethers: hardhatEthers } = await hre.network.getOrCreate();
+  const allSigners = await hardhatEthers.getSigners();
 
   return {
     mainSigner: allSigners[0],

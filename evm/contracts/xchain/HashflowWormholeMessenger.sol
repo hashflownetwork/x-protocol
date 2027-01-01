@@ -34,9 +34,10 @@ contract HashflowWormholeMessenger is
 
     receive() external payable {}
 
-    constructor(uint16 _hChainId, address _router)
-        HashflowXChainMessengerBase(_hChainId, _router)
-    {}
+    constructor(
+        uint16 _hChainId,
+        address _router
+    ) HashflowXChainMessengerBase(_hChainId, _router) {}
 
     /// @inheritdoc IHashflowWormholeMessenger
     function updateWormhole(address wormhole) external override onlyOwner {
@@ -49,11 +50,9 @@ contract HashflowWormholeMessenger is
     }
 
     /// @inheritdoc IHashflowWormholeMessenger
-    function updateWormholeConsistencyLevel(uint8 consistencyLevel)
-        external
-        override
-        onlyOwner
-    {
+    function updateWormholeConsistencyLevel(
+        uint8 consistencyLevel
+    ) external override onlyOwner {
         require(
             consistencyLevel != 0,
             'HashflowWormholeMessenger::updateWormholeConsistencyLevel Consistency level cannot be 0.'
@@ -63,11 +62,9 @@ contract HashflowWormholeMessenger is
     }
 
     /// @inheritdoc IHashflowWormholeMessenger
-    function updateWormholeConsistencyLevelFast(uint8 consistencyLevel)
-        external
-        override
-        onlyOwner
-    {
+    function updateWormholeConsistencyLevelFast(
+        uint8 consistencyLevel
+    ) external override onlyOwner {
         require(
             consistencyLevel != 0,
             'HashflowWormholeMessenger::updateWormholeConsistencyLevelFast Consistency level cannot be 0.'
@@ -77,11 +74,10 @@ contract HashflowWormholeMessenger is
     }
 
     /// @inheritdoc IHashflowWormholeMessenger
-    function updatePermissionedRelayer(uint16 _hChainId, bytes32 relayer)
-        external
-        override
-        onlyOwner
-    {
+    function updatePermissionedRelayer(
+        uint16 _hChainId,
+        bytes32 relayer
+    ) external override onlyOwner {
         require(
             _hChainId != hChainId,
             'HashflowWormholeMessenger::updatePermissionedRelayer Cannot update relayer for same chain.'
@@ -196,11 +192,9 @@ contract HashflowWormholeMessenger is
     }
 
     /// @inheritdoc IHashflowWormholeMessenger
-    function wormholeReceive(bytes memory encodedVM)
-        external
-        override
-        nonReentrant
-    {
+    function wormholeReceive(
+        bytes memory encodedVM
+    ) external override nonReentrant {
         (
             WormholeStructs.VM memory vm,
             bool valid,

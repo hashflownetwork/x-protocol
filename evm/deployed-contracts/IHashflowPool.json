@@ -7,17 +7,9 @@
         "address": "0x966d3e76E7a890A2d7B9AE1E370dC219E920F9D4",
         "deploymentTransactionHash": "0xa36fc3c240a63e35e04d7b32e97f102d8e3309d4e0b0048a43ab4aba18a05b59"
     },
-    "goerli": {
-        "address": "0xb56AaAfD327E1A369085E689caD6Df7A880e638C",
-        "deploymentTransactionHash": "0x3e31ddcdbe125fd50c0fb316543d58da90e2caa5c8cc9e99c5633f2fde423297"
-    },
     "bnb-testnet": {
         "address": "0xb56AaAfD327E1A369085E689caD6Df7A880e638C",
         "deploymentTransactionHash": "0xd3c3a5a16dba8f2fadce7f7a18767eda5a42c9d708b6f0706b74241a5ed105e7"
-    },
-    "mumbai": {
-        "address": "0xb56AaAfD327E1A369085E689caD6Df7A880e638C",
-        "deploymentTransactionHash": "0x08c0522f588aa15c1d1cec06edd60a1ab944ac0cadc2cf2a048be72146f8ca7a"
     },
     "ethereum": {
         "address": "0xCa310B1B942A30Ff4b40a5E1b69AB4607eC79Bc1",
@@ -50,9 +42,5 @@
     "base": {
         "address": "0x55084eE0fEf03f14a305cd24286359A35D735151",
         "deploymentTransactionHash": "0xe78bda27188fbbdea945bac1bd420b248b48e1eb0b4d6ebe6a615185d5fa79e9"
-    },
-    "monad-testnet": {
-        "address": "0x55084eE0fEf03f14a305cd24286359A35D735151",
-        "deploymentTransactionHash": "0x380e8f48ea81f90bfb2a0be0b7d13f5b5e06e8a1786cd421a8243858404a4c35"
     }
 }

@@ -46,16 +46,17 @@ interface IHashflowFactory is IQuote {
     /// @notice Returns where a Pool Creator is authorized to create pools.
     /// @param poolCreator The address of the Pool Creator.
     /// @return Whether the creator is allowed to create pools.
-    function allowedPoolCreators(address poolCreator)
-        external
-        view
-        returns (bool);
+    function allowedPoolCreators(
+        address poolCreator
+    ) external view returns (bool);
 
     /// @notice Updates the authorization status for a Pool Creator.
     /// @param poolCreator The address of the Pool Creator.
     /// @param status The new authorization status.
-    function updatePoolCreatorAuthorization(address poolCreator, bool status)
-        external;
+    function updatePoolCreatorAuthorization(
+        address poolCreator,
+        bool status
+    ) external;
 
     /// @notice Creates a HashflowPool smart contract.
     /// @param name Name of the pool.

@@ -7,10 +7,9 @@ import '@openzeppelin/contracts/token/ERC20/ERC20.sol';
 import '@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol';
 
 contract TestToken2 is ERC20Permit {
-    constructor(uint256 _totalSupply)
-        ERC20('Test Token 2', 'TT2')
-        ERC20Permit('Test Token 2')
-    {
+    constructor(
+        uint256 _totalSupply
+    ) ERC20('Test Token 2', 'TT2') ERC20Permit('Test Token 2') {
         _mint(msg.sender, _totalSupply);
     }
 

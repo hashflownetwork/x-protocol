@@ -90,17 +90,15 @@ interface IHashflowLayerZeroMessenger is
 
     /// @notice Returns the associated Hashflow Chain ID to a LayerZero Chain ID.
     /// @param lzChainId The LayerZero Chain ID.
-    function lzChainIdToHChainId(uint16 lzChainId)
-        external
-        view
-        returns (uint16);
+    function lzChainIdToHChainId(
+        uint16 lzChainId
+    ) external view returns (uint16);
 
     /// @notice Returns the associated LayerZero Chain ID to a Hashflow Chain ID.
     /// @param hChainId The Hashflow Chain Id.
-    function hChainIdToLzChainId(uint16 hChainId)
-        external
-        view
-        returns (uint16);
+    function hChainIdToLzChainId(
+        uint16 hChainId
+    ) external view returns (uint16);
 
     /// @notice Returns stored retryable payloads.
     /// @param srcChainId The source LayerZero chain ID.

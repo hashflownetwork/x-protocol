@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../common";
+} from '../../common.js';
 
 export declare namespace IHashflowXChainMessenger {
   export type XChainQuoteStruct = {
@@ -53,7 +53,7 @@ export declare namespace IHashflowXChainMessenger {
     quoteToken: string,
     baseTokenAmount: bigint,
     quoteTokenAmount: bigint,
-    txid: string
+    txid: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -74,101 +74,101 @@ export declare namespace IHashflowXChainMessenger {
 export interface HashflowXChainMessengerBaseInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "acceptOwnership"
-      | "hChainId"
-      | "owner"
-      | "pendingOwner"
-      | "renounceOwnership"
-      | "router"
-      | "tradeXChain"
-      | "transferOwnership"
-      | "updateXChainRemoteAddress"
-      | "withdrawFunds"
-      | "xChainRemotes"
+      | 'acceptOwnership'
+      | 'hChainId'
+      | 'owner'
+      | 'pendingOwner'
+      | 'renounceOwnership'
+      | 'router'
+      | 'tradeXChain'
+      | 'transferOwnership'
+      | 'updateXChainRemoteAddress'
+      | 'withdrawFunds'
+      | 'xChainRemotes',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
-      | "OwnershipTransferStarted"
-      | "OwnershipTransferred"
-      | "UpdateXChainRemoteAddress"
+      | 'OwnershipTransferStarted'
+      | 'OwnershipTransferred'
+      | 'UpdateXChainRemoteAddress',
   ): EventFragment;
 
   encodeFunctionData(
-    functionFragment: "acceptOwnership",
-    values?: undefined
+    functionFragment: 'acceptOwnership',
+    values?: undefined,
   ): string;
-  encodeFunctionData(functionFragment: "hChainId", values?: undefined): string;
-  encodeFunctionData(functionFragment: "owner", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'hChainId', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'owner', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "pendingOwner",
-    values?: undefined
+    functionFragment: 'pendingOwner',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "renounceOwnership",
-    values?: undefined
+    functionFragment: 'renounceOwnership',
+    values?: undefined,
   ): string;
-  encodeFunctionData(functionFragment: "router", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'router', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "tradeXChain",
+    functionFragment: 'tradeXChain',
     values: [
       IHashflowXChainMessenger.XChainQuoteStruct,
       AddressLike,
       BytesLike,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "transferOwnership",
-    values: [AddressLike]
+    functionFragment: 'transferOwnership',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainRemoteAddress",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'updateXChainRemoteAddress',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "withdrawFunds",
-    values?: undefined
+    functionFragment: 'withdrawFunds',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "xChainRemotes",
-    values: [BigNumberish]
+    functionFragment: 'xChainRemotes',
+    values: [BigNumberish],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "acceptOwnership",
-    data: BytesLike
+    functionFragment: 'acceptOwnership',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "hChainId", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "owner", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'hChainId', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'owner', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "pendingOwner",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "renounceOwnership",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "router", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "tradeXChain",
-    data: BytesLike
+    functionFragment: 'pendingOwner',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "transferOwnership",
-    data: BytesLike
+    functionFragment: 'renounceOwnership',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'router', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'tradeXChain',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainRemoteAddress",
-    data: BytesLike
+    functionFragment: 'transferOwnership',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "withdrawFunds",
-    data: BytesLike
+    functionFragment: 'updateXChainRemoteAddress',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "xChainRemotes",
-    data: BytesLike
+    functionFragment: 'withdrawFunds',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'xChainRemotes',
+    data: BytesLike,
   ): Result;
 }
 
@@ -220,146 +220,146 @@ export interface HashflowXChainMessengerBase extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
-  acceptOwnership: TypedContractMethod<[], [void], "nonpayable">;
+  acceptOwnership: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  hChainId: TypedContractMethod<[], [bigint], "view">;
+  hChainId: TypedContractMethod<[], [bigint], 'view'>;
 
-  owner: TypedContractMethod<[], [string], "view">;
+  owner: TypedContractMethod<[], [string], 'view'>;
 
-  pendingOwner: TypedContractMethod<[], [string], "view">;
+  pendingOwner: TypedContractMethod<[], [string], 'view'>;
 
-  renounceOwnership: TypedContractMethod<[], [void], "nonpayable">;
+  renounceOwnership: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  router: TypedContractMethod<[], [string], "view">;
+  router: TypedContractMethod<[], [string], 'view'>;
 
   tradeXChain: TypedContractMethod<
     [
       xChainQuote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   transferOwnership: TypedContractMethod<
     [newOwner: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainRemoteAddress: TypedContractMethod<
     [_hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  withdrawFunds: TypedContractMethod<[], [void], "nonpayable">;
+  withdrawFunds: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  xChainRemotes: TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+  xChainRemotes: TypedContractMethod<[arg0: BigNumberish], [string], 'view'>;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "acceptOwnership"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'acceptOwnership',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "hChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'hChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "owner"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'owner',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "pendingOwner"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'pendingOwner',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "renounceOwnership"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'renounceOwnership',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "router"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'router',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "tradeXChain"
+    nameOrSignature: 'tradeXChain',
   ): TypedContractMethod<
     [
       xChainQuote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "transferOwnership"
-  ): TypedContractMethod<[newOwner: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'transferOwnership',
+  ): TypedContractMethod<[newOwner: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updateXChainRemoteAddress"
+    nameOrSignature: 'updateXChainRemoteAddress',
   ): TypedContractMethod<
     [_hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "withdrawFunds"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'withdrawFunds',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "xChainRemotes"
-  ): TypedContractMethod<[arg0: BigNumberish], [string], "view">;
+    nameOrSignature: 'xChainRemotes',
+  ): TypedContractMethod<[arg0: BigNumberish], [string], 'view'>;
 
   getEvent(
-    key: "OwnershipTransferStarted"
+    key: 'OwnershipTransferStarted',
   ): TypedContractEvent<
     OwnershipTransferStartedEvent.InputTuple,
     OwnershipTransferStartedEvent.OutputTuple,
     OwnershipTransferStartedEvent.OutputObject
   >;
   getEvent(
-    key: "OwnershipTransferred"
+    key: 'OwnershipTransferred',
   ): TypedContractEvent<
     OwnershipTransferredEvent.InputTuple,
     OwnershipTransferredEvent.OutputTuple,
     OwnershipTransferredEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainRemoteAddress"
+    key: 'UpdateXChainRemoteAddress',
   ): TypedContractEvent<
     UpdateXChainRemoteAddressEvent.InputTuple,
     UpdateXChainRemoteAddressEvent.OutputTuple,
@@ -367,7 +367,7 @@ export interface HashflowXChainMessengerBase extends BaseContract {
   >;
 
   filters: {
-    "OwnershipTransferStarted(address,address)": TypedContractEvent<
+    'OwnershipTransferStarted(address,address)': TypedContractEvent<
       OwnershipTransferStartedEvent.InputTuple,
       OwnershipTransferStartedEvent.OutputTuple,
       OwnershipTransferStartedEvent.OutputObject
@@ -378,7 +378,7 @@ export interface HashflowXChainMessengerBase extends BaseContract {
       OwnershipTransferStartedEvent.OutputObject
     >;
 
-    "OwnershipTransferred(address,address)": TypedContractEvent<
+    'OwnershipTransferred(address,address)': TypedContractEvent<
       OwnershipTransferredEvent.InputTuple,
       OwnershipTransferredEvent.OutputTuple,
       OwnershipTransferredEvent.OutputObject
@@ -389,7 +389,7 @@ export interface HashflowXChainMessengerBase extends BaseContract {
       OwnershipTransferredEvent.OutputObject
     >;
 
-    "UpdateXChainRemoteAddress(uint16,bytes)": TypedContractEvent<
+    'UpdateXChainRemoteAddress(uint16,bytes)': TypedContractEvent<
       UpdateXChainRemoteAddressEvent.InputTuple,
       UpdateXChainRemoteAddressEvent.OutputTuple,
       UpdateXChainRemoteAddressEvent.OutputObject

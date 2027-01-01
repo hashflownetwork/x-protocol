@@ -2,60 +2,60 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   IERC20AllowanceExtension,
   IERC20AllowanceExtensionInterface,
-} from "../../../../contracts/pools/HashflowPool.sol/IERC20AllowanceExtension";
+} from '../../../../contracts/pools/HashflowPool.sol/IERC20AllowanceExtension.js';
 
 const _abi = [
   {
     inputs: [
       {
-        internalType: "address",
-        name: "spender",
-        type: "address",
+        internalType: 'address',
+        name: 'spender',
+        type: 'address',
       },
       {
-        internalType: "uint256",
-        name: "subtractedValue",
-        type: "uint256",
+        internalType: 'uint256',
+        name: 'subtractedValue',
+        type: 'uint256',
       },
     ],
-    name: "decreaseAllowance",
+    name: 'decreaseAllowance',
     outputs: [
       {
-        internalType: "bool",
-        name: "",
-        type: "bool",
+        internalType: 'bool',
+        name: '',
+        type: 'bool',
       },
     ],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
   {
     inputs: [
       {
-        internalType: "address",
-        name: "spender",
-        type: "address",
+        internalType: 'address',
+        name: 'spender',
+        type: 'address',
       },
       {
-        internalType: "uint256",
-        name: "addedValue",
-        type: "uint256",
+        internalType: 'uint256',
+        name: 'addedValue',
+        type: 'uint256',
       },
     ],
-    name: "increaseAllowance",
+    name: 'increaseAllowance',
     outputs: [
       {
-        internalType: "bool",
-        name: "",
-        type: "bool",
+        internalType: 'bool',
+        name: '',
+        type: 'bool',
       },
     ],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
 ] as const;
 
@@ -66,12 +66,12 @@ export class IERC20AllowanceExtension__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): IERC20AllowanceExtension {
     return new Contract(
       address,
       _abi,
-      runner
+      runner,
     ) as unknown as IERC20AllowanceExtension;
   }
 }

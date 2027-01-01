@@ -12,14 +12,14 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
   TypedEventLog,
   TypedListener,
   TypedContractMethod,
-} from "../../common";
+} from '../../common.js';
 
 export declare namespace IQuote {
   export type XChainRFQTQuoteStruct = {
@@ -59,7 +59,7 @@ export declare namespace IQuote {
     nonce: bigint,
     txid: string,
     xChainMessenger: string,
-    signature: string
+    signature: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -84,57 +84,57 @@ export declare namespace IQuote {
 export interface DummyXChainAppInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "authorizeXChainCaller"
-      | "authorizeXChainMessengerCaller"
-      | "debugXCalldata"
-      | "xCaller"
-      | "xChainCall"
-      | "xChainReceive"
-      | "xCounter"
+      | 'authorizeXChainCaller'
+      | 'authorizeXChainMessengerCaller'
+      | 'debugXCalldata'
+      | 'xCaller'
+      | 'xChainCall'
+      | 'xChainReceive'
+      | 'xCounter',
   ): FunctionFragment;
 
   encodeFunctionData(
-    functionFragment: "authorizeXChainCaller",
-    values: [AddressLike, BigNumberish, BytesLike]
+    functionFragment: 'authorizeXChainCaller',
+    values: [AddressLike, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "authorizeXChainMessengerCaller",
-    values: [AddressLike, AddressLike]
+    functionFragment: 'authorizeXChainMessengerCaller',
+    values: [AddressLike, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "debugXCalldata",
-    values: [AddressLike]
+    functionFragment: 'debugXCalldata',
+    values: [AddressLike],
   ): string;
-  encodeFunctionData(functionFragment: "xCaller", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'xCaller', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "xChainCall",
-    values: [AddressLike, AddressLike, IQuote.XChainRFQTQuoteStruct]
+    functionFragment: 'xChainCall',
+    values: [AddressLike, AddressLike, IQuote.XChainRFQTQuoteStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "xChainReceive",
-    values: [BigNumberish]
+    functionFragment: 'xChainReceive',
+    values: [BigNumberish],
   ): string;
-  encodeFunctionData(functionFragment: "xCounter", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'xCounter', values?: undefined): string;
 
   decodeFunctionResult(
-    functionFragment: "authorizeXChainCaller",
-    data: BytesLike
+    functionFragment: 'authorizeXChainCaller',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "authorizeXChainMessengerCaller",
-    data: BytesLike
+    functionFragment: 'authorizeXChainMessengerCaller',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "debugXCalldata",
-    data: BytesLike
+    functionFragment: 'debugXCalldata',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "xCaller", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "xChainCall", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'xCaller', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'xChainCall', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "xChainReceive",
-    data: BytesLike
+    functionFragment: 'xChainReceive',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "xCounter", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'xCounter', data: BytesLike): Result;
 }
 
 export interface DummyXChainApp extends BaseContract {
@@ -146,123 +146,123 @@ export interface DummyXChainApp extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   authorizeXChainCaller: TypedContractMethod<
     [router: AddressLike, hashflowChainId: BigNumberish, caller: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   authorizeXChainMessengerCaller: TypedContractMethod<
     [router: AddressLike, messenger: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   debugXCalldata: TypedContractMethod<
     [dstContract: AddressLike],
     [[string, string]],
-    "view"
+    'view'
   >;
 
-  xCaller: TypedContractMethod<[], [string], "view">;
+  xCaller: TypedContractMethod<[], [string], 'view'>;
 
   xChainCall: TypedContractMethod<
     [
       router: AddressLike,
       dstContract: AddressLike,
-      quote: IQuote.XChainRFQTQuoteStruct
+      quote: IQuote.XChainRFQTQuoteStruct,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   xChainReceive: TypedContractMethod<
     [increment: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  xCounter: TypedContractMethod<[], [bigint], "view">;
+  xCounter: TypedContractMethod<[], [bigint], 'view'>;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "authorizeXChainCaller"
+    nameOrSignature: 'authorizeXChainCaller',
   ): TypedContractMethod<
     [router: AddressLike, hashflowChainId: BigNumberish, caller: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "authorizeXChainMessengerCaller"
+    nameOrSignature: 'authorizeXChainMessengerCaller',
   ): TypedContractMethod<
     [router: AddressLike, messenger: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "debugXCalldata"
+    nameOrSignature: 'debugXCalldata',
   ): TypedContractMethod<
     [dstContract: AddressLike],
     [[string, string]],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "xCaller"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'xCaller',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "xChainCall"
+    nameOrSignature: 'xChainCall',
   ): TypedContractMethod<
     [
       router: AddressLike,
       dstContract: AddressLike,
-      quote: IQuote.XChainRFQTQuoteStruct
+      quote: IQuote.XChainRFQTQuoteStruct,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "xChainReceive"
-  ): TypedContractMethod<[increment: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'xChainReceive',
+  ): TypedContractMethod<[increment: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "xCounter"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'xCounter',
+  ): TypedContractMethod<[], [bigint], 'view'>;
 
   filters: {};
 }

@@ -1,0 +1,39 @@
+version: 2.1
+
+jobs:
+  evm:
+    parameters:
+      node:
+        type: string
+    docker:
+      - image: cimg/node:<< parameters.node >>
+    working_directory: ~/project/evm
+    steps:
+      - checkout:
+          path: ~/project
+      - restore_cache:
+          keys:
+            - evm-yarn-<< parameters.node >>-{{ checksum "yarn.lock" }}
+      - run: yarn install --frozen-lockfile
+      - save_cache:
+          key: evm-yarn-<< parameters.node >>-{{ checksum "yarn.lock" }}
+          paths:
+            - ~/.cache/yarn
+      - run: yarn build
+      - run:
+          name: Check that the build left no changes
+          command: |
+            git status --porcelain .
+            test -z "$(git status --porcelain .)"
+      - run: yarn check:bytecode
+      - run: yarn test
+      - run: yarn lint
+      - run: yarn typecheck
+
+workflows:
+  evm:
+    jobs:
+      - evm:
+          matrix:
+            parameters:
+              node: ['22.18', '26.0']

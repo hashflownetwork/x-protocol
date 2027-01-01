@@ -1,28 +1,25 @@
-import '@nomicfoundation/hardhat-ethers';
-import '@nomicfoundation/hardhat-verify';
-import '@nomicfoundation/hardhat-chai-matchers';
-import '@typechain/hardhat';
-import { HardhatUserConfig } from 'hardhat/config';
-import 'hardhat-gas-reporter';
-import 'hardhat-contract-sizer';
-
+import hardhatEthers from '@nomicfoundation/hardhat-ethers';
+import hardhatEthersChaiMatchers from '@nomicfoundation/hardhat-ethers-chai-matchers';
+import hardhatMocha from '@nomicfoundation/hardhat-mocha';
+import hardhatTypechain from '@nomicfoundation/hardhat-typechain';
+import hardhatVerify from '@nomicfoundation/hardhat-verify';
 import dotenv from 'dotenv';
+import { defineConfig } from 'hardhat/config';
+import type { NetworkUserConfig } from 'hardhat/types/config';
 
+import type { NetworkNameExtended } from './src/utils';
 import {
   HARDHAT_NETWORK_CONFIG_BY_NAME,
   NETWORK_NAMES_EXTENDED,
-  NetworkNameExtended,
 } from './src/utils';
-import { NetworkUserConfig } from 'hardhat/types';
+import { buildTasks } from './tasks/build';
+import { coreTasks } from './tasks/core';
+import { deployTasks } from './tasks/deploy';
+import { wormholeSetupTasks } from './tasks/integration-tests/wormhole-setup';
+import { wormholeTradeTasks } from './tasks/integration-tests/wormhole-trade';
+import { operationsTasks } from './tasks/operations';
 
-import './tasks/core';
-import './tasks/deploy';
-import './tasks/operations';
-import './tasks/integration-tests/wormhole-setup';
-import './tasks/integration-tests/wormhole-trade';
-import './tasks/integration-tests/aave-xapp-test';
-
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const providedAccounts = process.env.PRIVATE_KEY
   ? [process.env.PRIVATE_KEY]
@@ -48,6 +45,7 @@ const networks: Partial<
 
     return {
       [networkName]: {
+        type: 'http' as const,
         chainId: networkConfig.chainId,
         url: rpcURL,
         accounts: providedAccounts,
@@ -60,6 +58,7 @@ const networks: Partial<
 // They are run in two different Ganache EVM processes
 
 networks['wormhole1'] = {
+  type: 'http',
   chainId: 1,
   url: 'http://localhost:8545',
   accounts: [
@@ -70,6 +69,7 @@ networks['wormhole1'] = {
 };
 
 networks['wormhole2'] = {
+  type: 'http',
   chainId: 1397,
   url: 'http://localhost:8546',
   accounts: [
@@ -79,93 +79,65 @@ networks['wormhole2'] = {
   ],
 };
 
-const blockscanApiKeys: Record<string, string> = {};
+const simulatedNetwork = {
+  type: 'edr-simulated' as const,
+  chainId: Number(process.env.HARDHAT_CHAIN_ID ?? 31337),
+};
 
-if (process.env.ETHERSCAN_API_KEY) {
-  blockscanApiKeys['mainnet'] = process.env.ETHERSCAN_API_KEY;
-  blockscanApiKeys['goerli'] = process.env.ETHERSCAN_API_KEY;
-  blockscanApiKeys['sepolia'] = process.env.ETHERSCAN_API_KEY;
-}
-if (process.env.POLYGONSCAN_API_KEY) {
-  blockscanApiKeys['polygon'] = process.env.POLYGONSCAN_API_KEY;
-  blockscanApiKeys['polygonMumbai'] = process.env.POLYGONSCAN_API_KEY;
-}
-if (process.env.BSCSCAN_API_KEY) {
-  blockscanApiKeys['bsc'] = process.env.BSCSCAN_API_KEY;
-  blockscanApiKeys['bscTestnet'] = process.env.BSCSCAN_API_KEY;
-}
-
-if (process.env.SNOWTRACE_API_KEY) {
-  blockscanApiKeys['avalanche'] = process.env.SNOWTRACE_API_KEY;
-}
-
-if (process.env.OPTIMISTIC_ETHERSCAN_API_KEY) {
-  blockscanApiKeys['optimisticEthereum'] =
-    process.env.OPTIMISTIC_ETHERSCAN_API_KEY;
-}
-
-if (process.env.ARBISCAN_API_KEY) {
-  blockscanApiKeys['arbitrumOne'] = process.env.ARBISCAN_API_KEY;
-}
-
-if (process.env.BASESCAN_API_KEY) {
-  blockscanApiKeys['base'] = process.env.BASESCAN_API_KEY;
-}
-
-blockscanApiKeys['monadTestnet'] = 'DUMMY';
-
-const config: HardhatUserConfig = {
-  networks: {
-    ...networks,
-    hardhat: {
-      chainId: Number(process.env.HARDHAT_CHAIN_ID ?? 31337),
+const compiler = {
+  version: '0.8.18',
+  settings: {
+    optimizer: {
+      enabled: true,
+      runs: 200,
     },
   },
+};
+
+export default defineConfig({
+  plugins: [
+    hardhatEthers,
+    hardhatEthersChaiMatchers,
+    hardhatMocha,
+    hardhatTypechain,
+    hardhatVerify,
+  ],
+  tasks: [
+    ...buildTasks,
+    ...coreTasks,
+    ...deployTasks,
+    ...operationsTasks,
+    ...wormholeSetupTasks,
+    ...wormholeTradeTasks,
+  ],
+  networks: {
+    ...(networks as Record<string, NetworkUserConfig>),
+    // `default` is used by tasks and tests, `node` by `hardhat node`.
+    default: simulatedNetwork,
+    hardhat: simulatedNetwork,
+    node: simulatedNetwork,
+  },
   solidity: {
-    compilers: [
-      {
-        version: '0.8.18',
-        settings: {
-          optimizer: {
-            enabled: true,
-            runs: 200,
-          },
-        },
-      },
+    // Deployments use the default profile and `verify` uses production, so
+    // the two must compile identically.
+    profiles: {
+      default: compiler,
+      production: compiler,
+    },
+    // Dependencies whose ABIs we publish.
+    npmFilesToBuild: [
+      '@openzeppelin/contracts/token/ERC20/ERC20.sol',
+      '@openzeppelin/contracts/token/ERC20/IERC20.sol',
     ],
   },
-  gasReporter: {
-    enabled: process.env.REPORT_GAS !== undefined,
-    currency: 'USD',
-  },
-  sourcify: {
-    enabled: false,
-    apiUrl: 'https://sourcify-api-monad.blockvision.org/',
-    browserUrl: 'https://testnet.monadexplorer.com/',
-  },
-  etherscan: {
-    enabled: false,
-    apiKey: blockscanApiKeys,
-    customChains: [
-      {
-        network: 'monadTestnet',
-        chainId: 10143,
-        urls: {
-          apiURL: 'https://explorer.monad-testnet.category.xyz/api',
-          browserURL: 'https://explorer.monad-testnet.category.xyz',
-        },
-      },
-    ],
-  },
-  contractSizer: {
-    alphaSort: true,
-    disambiguatePaths: false,
-    runOnCompile: true,
-    strict: true,
+  verify: {
+    etherscan: {
+      apiKey: process.env.ETHERSCAN_API_KEY ?? '',
+    },
+    blockscout: { enabled: false },
+    sourcify: { enabled: false },
   },
   typechain: {
     outDir: 'types',
   },
-};
-
-export default config;
+});

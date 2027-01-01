@@ -1,16 +1,17 @@
 import { expect } from 'chai';
-import { ethers } from 'hardhat';
+import { ethers } from './network';
 import { hashMessage, sendETH } from './utils';
+import type { RFQMQuoteData } from './utils';
 import {
   expandTo18Decimals,
-  RFQMQuoteData,
   signERC20Permit,
   signQuoteRFQMTaker,
   signQuoteRFQMMaker,
   ZERO_ADDRESS,
 } from './utils';
-import { HashflowPool } from '../types/index';
-import { Contracts, ContractFactory } from './contracts';
+import type { HashflowPool } from '../types/index';
+import type { Contracts } from './contracts';
+import { ContractFactory } from './contracts';
 
 let contracts: Contracts;
 let privPoolAddress: string;

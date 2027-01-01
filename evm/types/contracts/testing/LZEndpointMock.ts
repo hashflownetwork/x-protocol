@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,356 +21,356 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../common";
+} from '../../common.js';
 
 export interface LZEndpointMockInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "blockNextMsg"
-      | "defaultAdapterParams"
-      | "estimateFees"
-      | "forceResumeReceive"
-      | "getChainId"
-      | "getConfig"
-      | "getInboundNonce"
-      | "getLengthOfQueue"
-      | "getOutboundNonce"
-      | "getReceiveLibraryAddress"
-      | "getReceiveVersion"
-      | "getSendLibraryAddress"
-      | "getSendVersion"
-      | "hasStoredPayload"
-      | "inboundNonce"
-      | "isReceivingPayload"
-      | "isSendingPayload"
-      | "lzEndpointLookup"
-      | "mockChainId"
-      | "msgsToDeliver"
-      | "nextMsgBlocked"
-      | "oracleFee"
-      | "outboundNonce"
-      | "protocolFeeConfig"
-      | "receivePayload"
-      | "relayerFeeConfig"
-      | "retryPayload"
-      | "send"
-      | "setConfig"
-      | "setDefaultAdapterParams"
-      | "setDestLzEndpoint"
-      | "setOracleFee"
-      | "setProtocolFee"
-      | "setReceiveVersion"
-      | "setRelayerPrice"
-      | "setSendVersion"
-      | "storedPayload"
+      | 'blockNextMsg'
+      | 'defaultAdapterParams'
+      | 'estimateFees'
+      | 'forceResumeReceive'
+      | 'getChainId'
+      | 'getConfig'
+      | 'getInboundNonce'
+      | 'getLengthOfQueue'
+      | 'getOutboundNonce'
+      | 'getReceiveLibraryAddress'
+      | 'getReceiveVersion'
+      | 'getSendLibraryAddress'
+      | 'getSendVersion'
+      | 'hasStoredPayload'
+      | 'inboundNonce'
+      | 'isReceivingPayload'
+      | 'isSendingPayload'
+      | 'lzEndpointLookup'
+      | 'mockChainId'
+      | 'msgsToDeliver'
+      | 'nextMsgBlocked'
+      | 'oracleFee'
+      | 'outboundNonce'
+      | 'protocolFeeConfig'
+      | 'receivePayload'
+      | 'relayerFeeConfig'
+      | 'retryPayload'
+      | 'send'
+      | 'setConfig'
+      | 'setDefaultAdapterParams'
+      | 'setDestLzEndpoint'
+      | 'setOracleFee'
+      | 'setProtocolFee'
+      | 'setReceiveVersion'
+      | 'setRelayerPrice'
+      | 'setSendVersion'
+      | 'storedPayload',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
-      | "PayloadCleared"
-      | "PayloadStored"
-      | "UaForceResumeReceive"
-      | "ValueTransferFailed"
+      | 'PayloadCleared'
+      | 'PayloadStored'
+      | 'UaForceResumeReceive'
+      | 'ValueTransferFailed',
   ): EventFragment;
 
   encodeFunctionData(
-    functionFragment: "blockNextMsg",
-    values?: undefined
+    functionFragment: 'blockNextMsg',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "defaultAdapterParams",
-    values?: undefined
+    functionFragment: 'defaultAdapterParams',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "estimateFees",
-    values: [BigNumberish, AddressLike, BytesLike, boolean, BytesLike]
+    functionFragment: 'estimateFees',
+    values: [BigNumberish, AddressLike, BytesLike, boolean, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "forceResumeReceive",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'forceResumeReceive',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getChainId",
-    values?: undefined
+    functionFragment: 'getChainId',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "getConfig",
-    values: [BigNumberish, BigNumberish, AddressLike, BigNumberish]
+    functionFragment: 'getConfig',
+    values: [BigNumberish, BigNumberish, AddressLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "getInboundNonce",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'getInboundNonce',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getLengthOfQueue",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'getLengthOfQueue',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getOutboundNonce",
-    values: [BigNumberish, AddressLike]
+    functionFragment: 'getOutboundNonce',
+    values: [BigNumberish, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getReceiveLibraryAddress",
-    values: [AddressLike]
+    functionFragment: 'getReceiveLibraryAddress',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getReceiveVersion",
-    values: [AddressLike]
+    functionFragment: 'getReceiveVersion',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getSendLibraryAddress",
-    values: [AddressLike]
+    functionFragment: 'getSendLibraryAddress',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "getSendVersion",
-    values: [AddressLike]
+    functionFragment: 'getSendVersion',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "hasStoredPayload",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'hasStoredPayload',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "inboundNonce",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'inboundNonce',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "isReceivingPayload",
-    values?: undefined
+    functionFragment: 'isReceivingPayload',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "isSendingPayload",
-    values?: undefined
+    functionFragment: 'isSendingPayload',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "lzEndpointLookup",
-    values: [AddressLike]
+    functionFragment: 'lzEndpointLookup',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "mockChainId",
-    values?: undefined
+    functionFragment: 'mockChainId',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "msgsToDeliver",
-    values: [BigNumberish, BytesLike, BigNumberish]
+    functionFragment: 'msgsToDeliver',
+    values: [BigNumberish, BytesLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "nextMsgBlocked",
-    values?: undefined
+    functionFragment: 'nextMsgBlocked',
+    values?: undefined,
   ): string;
-  encodeFunctionData(functionFragment: "oracleFee", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'oracleFee', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "outboundNonce",
-    values: [BigNumberish, AddressLike]
-  ): string;
-  encodeFunctionData(
-    functionFragment: "protocolFeeConfig",
-    values?: undefined
+    functionFragment: 'outboundNonce',
+    values: [BigNumberish, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "receivePayload",
+    functionFragment: 'protocolFeeConfig',
+    values?: undefined,
+  ): string;
+  encodeFunctionData(
+    functionFragment: 'receivePayload',
     values: [
       BigNumberish,
       BytesLike,
       AddressLike,
       BigNumberish,
       BigNumberish,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "relayerFeeConfig",
-    values?: undefined
+    functionFragment: 'relayerFeeConfig',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "retryPayload",
-    values: [BigNumberish, BytesLike, BytesLike]
+    functionFragment: 'retryPayload',
+    values: [BigNumberish, BytesLike, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "send",
+    functionFragment: 'send',
     values: [
       BigNumberish,
       BytesLike,
       BytesLike,
       AddressLike,
       AddressLike,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "setConfig",
-    values: [BigNumberish, BigNumberish, BigNumberish, BytesLike]
+    functionFragment: 'setConfig',
+    values: [BigNumberish, BigNumberish, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setDefaultAdapterParams",
-    values: [BytesLike]
+    functionFragment: 'setDefaultAdapterParams',
+    values: [BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setDestLzEndpoint",
-    values: [AddressLike, AddressLike]
+    functionFragment: 'setDestLzEndpoint',
+    values: [AddressLike, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setOracleFee",
-    values: [BigNumberish]
+    functionFragment: 'setOracleFee',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "setProtocolFee",
-    values: [BigNumberish, BigNumberish]
+    functionFragment: 'setProtocolFee',
+    values: [BigNumberish, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "setReceiveVersion",
-    values: [BigNumberish]
+    functionFragment: 'setReceiveVersion',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "setRelayerPrice",
+    functionFragment: 'setRelayerPrice',
     values: [
       BigNumberish,
       BigNumberish,
       BigNumberish,
       BigNumberish,
-      BigNumberish
-    ]
+      BigNumberish,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "setSendVersion",
-    values: [BigNumberish]
+    functionFragment: 'setSendVersion',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "storedPayload",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'storedPayload',
+    values: [BigNumberish, BytesLike],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "blockNextMsg",
-    data: BytesLike
+    functionFragment: 'blockNextMsg',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "defaultAdapterParams",
-    data: BytesLike
+    functionFragment: 'defaultAdapterParams',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "estimateFees",
-    data: BytesLike
+    functionFragment: 'estimateFees',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "forceResumeReceive",
-    data: BytesLike
+    functionFragment: 'forceResumeReceive',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "getChainId", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "getConfig", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'getChainId', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'getConfig', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "getInboundNonce",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "getLengthOfQueue",
-    data: BytesLike
+    functionFragment: 'getInboundNonce',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getOutboundNonce",
-    data: BytesLike
+    functionFragment: 'getLengthOfQueue',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getReceiveLibraryAddress",
-    data: BytesLike
+    functionFragment: 'getOutboundNonce',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getReceiveVersion",
-    data: BytesLike
+    functionFragment: 'getReceiveLibraryAddress',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getSendLibraryAddress",
-    data: BytesLike
+    functionFragment: 'getReceiveVersion',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "getSendVersion",
-    data: BytesLike
+    functionFragment: 'getSendLibraryAddress',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "hasStoredPayload",
-    data: BytesLike
+    functionFragment: 'getSendVersion',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "inboundNonce",
-    data: BytesLike
+    functionFragment: 'hasStoredPayload',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "isReceivingPayload",
-    data: BytesLike
+    functionFragment: 'inboundNonce',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "isSendingPayload",
-    data: BytesLike
+    functionFragment: 'isReceivingPayload',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "lzEndpointLookup",
-    data: BytesLike
+    functionFragment: 'isSendingPayload',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "mockChainId",
-    data: BytesLike
+    functionFragment: 'lzEndpointLookup',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "msgsToDeliver",
-    data: BytesLike
+    functionFragment: 'mockChainId',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "nextMsgBlocked",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "oracleFee", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "outboundNonce",
-    data: BytesLike
+    functionFragment: 'msgsToDeliver',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "protocolFeeConfig",
-    data: BytesLike
+    functionFragment: 'nextMsgBlocked',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'oracleFee', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'outboundNonce',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "receivePayload",
-    data: BytesLike
+    functionFragment: 'protocolFeeConfig',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "relayerFeeConfig",
-    data: BytesLike
+    functionFragment: 'receivePayload',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "retryPayload",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "send", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "setConfig", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "setDefaultAdapterParams",
-    data: BytesLike
+    functionFragment: 'relayerFeeConfig',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setDestLzEndpoint",
-    data: BytesLike
+    functionFragment: 'retryPayload',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'send', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'setConfig', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'setDefaultAdapterParams',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setOracleFee",
-    data: BytesLike
+    functionFragment: 'setDestLzEndpoint',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setProtocolFee",
-    data: BytesLike
+    functionFragment: 'setOracleFee',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setReceiveVersion",
-    data: BytesLike
+    functionFragment: 'setProtocolFee',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setRelayerPrice",
-    data: BytesLike
+    functionFragment: 'setReceiveVersion',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "setSendVersion",
-    data: BytesLike
+    functionFragment: 'setRelayerPrice',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "storedPayload",
-    data: BytesLike
+    functionFragment: 'setSendVersion',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'storedPayload',
+    data: BytesLike,
   ): Result;
 }
 
@@ -379,13 +379,13 @@ export namespace PayloadClearedEvent {
     srcChainId: BigNumberish,
     srcAddress: BytesLike,
     nonce: BigNumberish,
-    dstAddress: AddressLike
+    dstAddress: AddressLike,
   ];
   export type OutputTuple = [
     srcChainId: bigint,
     srcAddress: string,
     nonce: bigint,
-    dstAddress: string
+    dstAddress: string,
   ];
   export interface OutputObject {
     srcChainId: bigint;
@@ -406,7 +406,7 @@ export namespace PayloadStoredEvent {
     dstAddress: AddressLike,
     nonce: BigNumberish,
     payload: BytesLike,
-    reason: BytesLike
+    reason: BytesLike,
   ];
   export type OutputTuple = [
     srcChainId: bigint,
@@ -414,7 +414,7 @@ export namespace PayloadStoredEvent {
     dstAddress: string,
     nonce: bigint,
     payload: string,
-    reason: string
+    reason: string,
   ];
   export interface OutputObject {
     srcChainId: bigint;
@@ -465,43 +465,43 @@ export interface LZEndpointMock extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
-  blockNextMsg: TypedContractMethod<[], [void], "nonpayable">;
+  blockNextMsg: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  defaultAdapterParams: TypedContractMethod<[], [string], "view">;
+  defaultAdapterParams: TypedContractMethod<[], [string], 'view'>;
 
   estimateFees: TypedContractMethod<
     [
@@ -509,84 +509,84 @@ export interface LZEndpointMock extends BaseContract {
       _userApplication: AddressLike,
       _payload: BytesLike,
       _payInZRO: boolean,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [[bigint, bigint] & { nativeFee: bigint; zroFee: bigint }],
-    "view"
+    'view'
   >;
 
   forceResumeReceive: TypedContractMethod<
     [_srcChainId: BigNumberish, _path: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  getChainId: TypedContractMethod<[], [bigint], "view">;
+  getChainId: TypedContractMethod<[], [bigint], 'view'>;
 
   getConfig: TypedContractMethod<
     [
       arg0: BigNumberish,
       arg1: BigNumberish,
       arg2: AddressLike,
-      arg3: BigNumberish
+      arg3: BigNumberish,
     ],
     [string],
-    "view"
+    'view'
   >;
 
   getInboundNonce: TypedContractMethod<
     [_chainID: BigNumberish, _path: BytesLike],
     [bigint],
-    "view"
+    'view'
   >;
 
   getLengthOfQueue: TypedContractMethod<
     [_srcChainId: BigNumberish, _srcAddress: BytesLike],
     [bigint],
-    "view"
+    'view'
   >;
 
   getOutboundNonce: TypedContractMethod<
     [_chainID: BigNumberish, _srcAddress: AddressLike],
     [bigint],
-    "view"
+    'view'
   >;
 
   getReceiveLibraryAddress: TypedContractMethod<
     [arg0: AddressLike],
     [string],
-    "view"
+    'view'
   >;
 
-  getReceiveVersion: TypedContractMethod<[arg0: AddressLike], [bigint], "view">;
+  getReceiveVersion: TypedContractMethod<[arg0: AddressLike], [bigint], 'view'>;
 
   getSendLibraryAddress: TypedContractMethod<
     [arg0: AddressLike],
     [string],
-    "view"
+    'view'
   >;
 
-  getSendVersion: TypedContractMethod<[arg0: AddressLike], [bigint], "view">;
+  getSendVersion: TypedContractMethod<[arg0: AddressLike], [bigint], 'view'>;
 
   hasStoredPayload: TypedContractMethod<
     [_srcChainId: BigNumberish, _path: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
 
   inboundNonce: TypedContractMethod<
     [arg0: BigNumberish, arg1: BytesLike],
     [bigint],
-    "view"
+    'view'
   >;
 
-  isReceivingPayload: TypedContractMethod<[], [boolean], "view">;
+  isReceivingPayload: TypedContractMethod<[], [boolean], 'view'>;
 
-  isSendingPayload: TypedContractMethod<[], [boolean], "view">;
+  isSendingPayload: TypedContractMethod<[], [boolean], 'view'>;
 
-  lzEndpointLookup: TypedContractMethod<[arg0: AddressLike], [string], "view">;
+  lzEndpointLookup: TypedContractMethod<[arg0: AddressLike], [string], 'view'>;
 
-  mockChainId: TypedContractMethod<[], [bigint], "view">;
+  mockChainId: TypedContractMethod<[], [bigint], 'view'>;
 
   msgsToDeliver: TypedContractMethod<
     [arg0: BigNumberish, arg1: BytesLike, arg2: BigNumberish],
@@ -595,25 +595,25 @@ export interface LZEndpointMock extends BaseContract {
         dstAddress: string;
         nonce: bigint;
         payload: string;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
 
-  nextMsgBlocked: TypedContractMethod<[], [boolean], "view">;
+  nextMsgBlocked: TypedContractMethod<[], [boolean], 'view'>;
 
-  oracleFee: TypedContractMethod<[], [bigint], "view">;
+  oracleFee: TypedContractMethod<[], [bigint], 'view'>;
 
   outboundNonce: TypedContractMethod<
     [arg0: BigNumberish, arg1: AddressLike],
     [bigint],
-    "view"
+    'view'
   >;
 
   protocolFeeConfig: TypedContractMethod<
     [],
     [[bigint, bigint] & { zroFee: bigint; nativeBP: bigint }],
-    "view"
+    'view'
   >;
 
   receivePayload: TypedContractMethod<
@@ -623,10 +623,10 @@ export interface LZEndpointMock extends BaseContract {
       _dstAddress: AddressLike,
       _nonce: BigNumberish,
       _gasLimit: BigNumberish,
-      _payload: BytesLike
+      _payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   relayerFeeConfig: TypedContractMethod<
@@ -638,15 +638,15 @@ export interface LZEndpointMock extends BaseContract {
         dstNativeAmtCap: bigint;
         baseGas: bigint;
         gasPerByte: bigint;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
 
   retryPayload: TypedContractMethod<
     [_srcChainId: BigNumberish, _path: BytesLike, _payload: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   send: TypedContractMethod<
@@ -656,10 +656,10 @@ export interface LZEndpointMock extends BaseContract {
       _payload: BytesLike,
       _refundAddress: AddressLike,
       _zroPaymentAddress: AddressLike,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   setConfig: TypedContractMethod<
@@ -667,40 +667,40 @@ export interface LZEndpointMock extends BaseContract {
       arg0: BigNumberish,
       arg1: BigNumberish,
       arg2: BigNumberish,
-      arg3: BytesLike
+      arg3: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setDefaultAdapterParams: TypedContractMethod<
     [_adapterParams: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setDestLzEndpoint: TypedContractMethod<
     [destAddr: AddressLike, lzEndpointAddr: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setOracleFee: TypedContractMethod<
     [_oracleFee: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setProtocolFee: TypedContractMethod<
     [_zroFee: BigNumberish, _nativeBP: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setReceiveVersion: TypedContractMethod<
     [arg0: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setRelayerPrice: TypedContractMethod<
@@ -709,16 +709,16 @@ export interface LZEndpointMock extends BaseContract {
       _dstGasPriceInWei: BigNumberish,
       _dstNativeAmtCap: BigNumberish,
       _baseGas: BigNumberish,
-      _gasPerByte: BigNumberish
+      _gasPerByte: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setSendVersion: TypedContractMethod<
     [arg0: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   storedPayload: TypedContractMethod<
@@ -728,117 +728,117 @@ export interface LZEndpointMock extends BaseContract {
         payloadLength: bigint;
         dstAddress: string;
         payloadHash: string;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "blockNextMsg"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'blockNextMsg',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "defaultAdapterParams"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'defaultAdapterParams',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "estimateFees"
+    nameOrSignature: 'estimateFees',
   ): TypedContractMethod<
     [
       _dstChainId: BigNumberish,
       _userApplication: AddressLike,
       _payload: BytesLike,
       _payInZRO: boolean,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [[bigint, bigint] & { nativeFee: bigint; zroFee: bigint }],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "forceResumeReceive"
+    nameOrSignature: 'forceResumeReceive',
   ): TypedContractMethod<
     [_srcChainId: BigNumberish, _path: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "getChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'getChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "getConfig"
+    nameOrSignature: 'getConfig',
   ): TypedContractMethod<
     [
       arg0: BigNumberish,
       arg1: BigNumberish,
       arg2: AddressLike,
-      arg3: BigNumberish
+      arg3: BigNumberish,
     ],
     [string],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "getInboundNonce"
+    nameOrSignature: 'getInboundNonce',
   ): TypedContractMethod<
     [_chainID: BigNumberish, _path: BytesLike],
     [bigint],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "getLengthOfQueue"
+    nameOrSignature: 'getLengthOfQueue',
   ): TypedContractMethod<
     [_srcChainId: BigNumberish, _srcAddress: BytesLike],
     [bigint],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "getOutboundNonce"
+    nameOrSignature: 'getOutboundNonce',
   ): TypedContractMethod<
     [_chainID: BigNumberish, _srcAddress: AddressLike],
     [bigint],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "getReceiveLibraryAddress"
-  ): TypedContractMethod<[arg0: AddressLike], [string], "view">;
+    nameOrSignature: 'getReceiveLibraryAddress',
+  ): TypedContractMethod<[arg0: AddressLike], [string], 'view'>;
   getFunction(
-    nameOrSignature: "getReceiveVersion"
-  ): TypedContractMethod<[arg0: AddressLike], [bigint], "view">;
+    nameOrSignature: 'getReceiveVersion',
+  ): TypedContractMethod<[arg0: AddressLike], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "getSendLibraryAddress"
-  ): TypedContractMethod<[arg0: AddressLike], [string], "view">;
+    nameOrSignature: 'getSendLibraryAddress',
+  ): TypedContractMethod<[arg0: AddressLike], [string], 'view'>;
   getFunction(
-    nameOrSignature: "getSendVersion"
-  ): TypedContractMethod<[arg0: AddressLike], [bigint], "view">;
+    nameOrSignature: 'getSendVersion',
+  ): TypedContractMethod<[arg0: AddressLike], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "hasStoredPayload"
+    nameOrSignature: 'hasStoredPayload',
   ): TypedContractMethod<
     [_srcChainId: BigNumberish, _path: BytesLike],
     [boolean],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "inboundNonce"
+    nameOrSignature: 'inboundNonce',
   ): TypedContractMethod<
     [arg0: BigNumberish, arg1: BytesLike],
     [bigint],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "isReceivingPayload"
-  ): TypedContractMethod<[], [boolean], "view">;
+    nameOrSignature: 'isReceivingPayload',
+  ): TypedContractMethod<[], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "isSendingPayload"
-  ): TypedContractMethod<[], [boolean], "view">;
+    nameOrSignature: 'isSendingPayload',
+  ): TypedContractMethod<[], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "lzEndpointLookup"
-  ): TypedContractMethod<[arg0: AddressLike], [string], "view">;
+    nameOrSignature: 'lzEndpointLookup',
+  ): TypedContractMethod<[arg0: AddressLike], [string], 'view'>;
   getFunction(
-    nameOrSignature: "mockChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'mockChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "msgsToDeliver"
+    nameOrSignature: 'msgsToDeliver',
   ): TypedContractMethod<
     [arg0: BigNumberish, arg1: BytesLike, arg2: BigNumberish],
     [
@@ -846,32 +846,32 @@ export interface LZEndpointMock extends BaseContract {
         dstAddress: string;
         nonce: bigint;
         payload: string;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "nextMsgBlocked"
-  ): TypedContractMethod<[], [boolean], "view">;
+    nameOrSignature: 'nextMsgBlocked',
+  ): TypedContractMethod<[], [boolean], 'view'>;
   getFunction(
-    nameOrSignature: "oracleFee"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'oracleFee',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "outboundNonce"
+    nameOrSignature: 'outboundNonce',
   ): TypedContractMethod<
     [arg0: BigNumberish, arg1: AddressLike],
     [bigint],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "protocolFeeConfig"
+    nameOrSignature: 'protocolFeeConfig',
   ): TypedContractMethod<
     [],
     [[bigint, bigint] & { zroFee: bigint; nativeBP: bigint }],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "receivePayload"
+    nameOrSignature: 'receivePayload',
   ): TypedContractMethod<
     [
       _srcChainId: BigNumberish,
@@ -879,13 +879,13 @@ export interface LZEndpointMock extends BaseContract {
       _dstAddress: AddressLike,
       _nonce: BigNumberish,
       _gasLimit: BigNumberish,
-      _payload: BytesLike
+      _payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "relayerFeeConfig"
+    nameOrSignature: 'relayerFeeConfig',
   ): TypedContractMethod<
     [],
     [
@@ -895,19 +895,19 @@ export interface LZEndpointMock extends BaseContract {
         dstNativeAmtCap: bigint;
         baseGas: bigint;
         gasPerByte: bigint;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "retryPayload"
+    nameOrSignature: 'retryPayload',
   ): TypedContractMethod<
     [_srcChainId: BigNumberish, _path: BytesLike, _payload: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "send"
+    nameOrSignature: 'send',
   ): TypedContractMethod<
     [
       _chainId: BigNumberish,
@@ -915,64 +915,64 @@ export interface LZEndpointMock extends BaseContract {
       _payload: BytesLike,
       _refundAddress: AddressLike,
       _zroPaymentAddress: AddressLike,
-      _adapterParams: BytesLike
+      _adapterParams: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "setConfig"
+    nameOrSignature: 'setConfig',
   ): TypedContractMethod<
     [
       arg0: BigNumberish,
       arg1: BigNumberish,
       arg2: BigNumberish,
-      arg3: BytesLike
+      arg3: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setDefaultAdapterParams"
-  ): TypedContractMethod<[_adapterParams: BytesLike], [void], "nonpayable">;
+    nameOrSignature: 'setDefaultAdapterParams',
+  ): TypedContractMethod<[_adapterParams: BytesLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "setDestLzEndpoint"
+    nameOrSignature: 'setDestLzEndpoint',
   ): TypedContractMethod<
     [destAddr: AddressLike, lzEndpointAddr: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setOracleFee"
-  ): TypedContractMethod<[_oracleFee: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setOracleFee',
+  ): TypedContractMethod<[_oracleFee: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "setProtocolFee"
+    nameOrSignature: 'setProtocolFee',
   ): TypedContractMethod<
     [_zroFee: BigNumberish, _nativeBP: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setReceiveVersion"
-  ): TypedContractMethod<[arg0: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setReceiveVersion',
+  ): TypedContractMethod<[arg0: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "setRelayerPrice"
+    nameOrSignature: 'setRelayerPrice',
   ): TypedContractMethod<
     [
       _dstPriceRatio: BigNumberish,
       _dstGasPriceInWei: BigNumberish,
       _dstNativeAmtCap: BigNumberish,
       _baseGas: BigNumberish,
-      _gasPerByte: BigNumberish
+      _gasPerByte: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setSendVersion"
-  ): TypedContractMethod<[arg0: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setSendVersion',
+  ): TypedContractMethod<[arg0: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "storedPayload"
+    nameOrSignature: 'storedPayload',
   ): TypedContractMethod<
     [arg0: BigNumberish, arg1: BytesLike],
     [
@@ -980,34 +980,34 @@ export interface LZEndpointMock extends BaseContract {
         payloadLength: bigint;
         dstAddress: string;
         payloadHash: string;
-      }
+      },
     ],
-    "view"
+    'view'
   >;
 
   getEvent(
-    key: "PayloadCleared"
+    key: 'PayloadCleared',
   ): TypedContractEvent<
     PayloadClearedEvent.InputTuple,
     PayloadClearedEvent.OutputTuple,
     PayloadClearedEvent.OutputObject
   >;
   getEvent(
-    key: "PayloadStored"
+    key: 'PayloadStored',
   ): TypedContractEvent<
     PayloadStoredEvent.InputTuple,
     PayloadStoredEvent.OutputTuple,
     PayloadStoredEvent.OutputObject
   >;
   getEvent(
-    key: "UaForceResumeReceive"
+    key: 'UaForceResumeReceive',
   ): TypedContractEvent<
     UaForceResumeReceiveEvent.InputTuple,
     UaForceResumeReceiveEvent.OutputTuple,
     UaForceResumeReceiveEvent.OutputObject
   >;
   getEvent(
-    key: "ValueTransferFailed"
+    key: 'ValueTransferFailed',
   ): TypedContractEvent<
     ValueTransferFailedEvent.InputTuple,
     ValueTransferFailedEvent.OutputTuple,
@@ -1015,7 +1015,7 @@ export interface LZEndpointMock extends BaseContract {
   >;
 
   filters: {
-    "PayloadCleared(uint16,bytes,uint64,address)": TypedContractEvent<
+    'PayloadCleared(uint16,bytes,uint64,address)': TypedContractEvent<
       PayloadClearedEvent.InputTuple,
       PayloadClearedEvent.OutputTuple,
       PayloadClearedEvent.OutputObject
@@ -1026,7 +1026,7 @@ export interface LZEndpointMock extends BaseContract {
       PayloadClearedEvent.OutputObject
     >;
 
-    "PayloadStored(uint16,bytes,address,uint64,bytes,bytes)": TypedContractEvent<
+    'PayloadStored(uint16,bytes,address,uint64,bytes,bytes)': TypedContractEvent<
       PayloadStoredEvent.InputTuple,
       PayloadStoredEvent.OutputTuple,
       PayloadStoredEvent.OutputObject
@@ -1037,7 +1037,7 @@ export interface LZEndpointMock extends BaseContract {
       PayloadStoredEvent.OutputObject
     >;
 
-    "UaForceResumeReceive(uint16,bytes)": TypedContractEvent<
+    'UaForceResumeReceive(uint16,bytes)': TypedContractEvent<
       UaForceResumeReceiveEvent.InputTuple,
       UaForceResumeReceiveEvent.OutputTuple,
       UaForceResumeReceiveEvent.OutputObject
@@ -1048,7 +1048,7 @@ export interface LZEndpointMock extends BaseContract {
       UaForceResumeReceiveEvent.OutputObject
     >;
 
-    "ValueTransferFailed(address,uint256)": TypedContractEvent<
+    'ValueTransferFailed(address,uint256)': TypedContractEvent<
       ValueTransferFailedEvent.InputTuple,
       ValueTransferFailedEvent.OutputTuple,
       ValueTransferFailedEvent.OutputObject

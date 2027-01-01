@@ -34,16 +34,15 @@ contract HashflowLayerZeroMessenger is
 
     receive() external payable {}
 
-    constructor(uint16 _hChainId, address _router)
-        HashflowXChainMessengerBase(_hChainId, _router)
-    {}
+    constructor(
+        uint16 _hChainId,
+        address _router
+    ) HashflowXChainMessengerBase(_hChainId, _router) {}
 
     /// @inheritdoc IHashflowLayerZeroMessenger
-    function updateLzEndpoint(address newLzEndpoint)
-        external
-        override
-        onlyOwner
-    {
+    function updateLzEndpoint(
+        address newLzEndpoint
+    ) external override onlyOwner {
         require(
             newLzEndpoint.isContract(),
             'HashflowLayerZeroMessenger::updateLzEndpoint LayerZero endpoint must be a contract.'
@@ -58,11 +57,9 @@ contract HashflowLayerZeroMessenger is
     }
 
     /// @inheritdoc IHashflowLayerZeroMessenger
-    function updateLzGasEstimate(uint256 newGasEstimate)
-        external
-        override
-        onlyOwner
-    {
+    function updateLzGasEstimate(
+        uint256 newGasEstimate
+    ) external override onlyOwner {
         require(
             newGasEstimate > 20000 && newGasEstimate < 300000,
             'HashflowLayerZeroMessenger::updateLzGasEstimate Gas Estimate is out of bounds.'
@@ -219,14 +216,14 @@ contract HashflowLayerZeroMessenger is
         // to the address of the source remote (xchainRemotes[srcHChainId])
         if (
             (xChainRemotes[srcHashflowChainId].length + 20) !=
-            srcAddress.length ||
+                srcAddress.length ||
             keccak256(
                 bytes.concat(
                     xChainRemotes[srcHashflowChainId],
                     abi.encodePacked(address(this))
                 )
             ) !=
-            keccak256(srcAddress)
+                keccak256(srcAddress)
         ) {
             if (shouldThrow) {
                 revert(
@@ -396,9 +393,8 @@ contract HashflowLayerZeroMessenger is
         retryablePayload.payloadLength = uint64(payload.length);
         retryablePayload.payloadHash = keccak256(payload);
 
-        retryableLayerZeroPayloads[srcChainId][srcAddress][
-            nonce
-        ] = retryablePayload;
+        retryableLayerZeroPayloads[srcChainId][srcAddress][nonce] =
+            retryablePayload;
 
         emit LayerZeroPayloadStored(srcChainId, srcAddress, nonce, payload);
     }
@@ -415,7 +411,7 @@ contract HashflowLayerZeroMessenger is
 
     /// @dev Function used to set LayerZero configuration.
     function setConfig(
-        uint16, /*_version*/
+        uint16 /*_version*/,
         uint16 _chainId,
         uint256 _configType,
         bytes calldata _config
@@ -429,11 +425,10 @@ contract HashflowLayerZeroMessenger is
     }
 
     /// @dev Used to forcefully skip the current LayerZero message in the queue and resume receiving.
-    function forceResumeReceive(uint16 _srcChainId, bytes calldata _srcAddress)
-        external
-        override
-        onlyOwner
-    {
+    function forceResumeReceive(
+        uint16 _srcChainId,
+        bytes calldata _srcAddress
+    ) external override onlyOwner {
         ILayerZeroEndpoint(lzEndpoint).forceResumeReceive(
             _srcChainId,
             _srcAddress

@@ -54,10 +54,9 @@ interface IHashflowXChainMessenger {
 
     /// @notice Returns the registered remote for a Hashflow Chain ID.
     /// @param hChainId The foreign Hashflow Chain ID.
-    function xChainRemotes(uint16 hChainId)
-        external
-        view
-        returns (bytes memory);
+    function xChainRemotes(
+        uint16 hChainId
+    ) external view returns (bytes memory);
 
     /// @notice Send X-Chain trade fill message.
     /// @param xChainQuote Quote object.

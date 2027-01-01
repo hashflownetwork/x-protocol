@@ -2,40 +2,40 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
+import { Contract, Interface, type ContractRunner } from 'ethers';
 import type {
   ILayerZeroReceiver,
   ILayerZeroReceiverInterface,
-} from "../../../../contracts/interfaces/external/ILayerZeroReceiver";
+} from '../../../../contracts/interfaces/external/ILayerZeroReceiver.js';
 
 const _abi = [
   {
     inputs: [
       {
-        internalType: "uint16",
-        name: "_srcChainId",
-        type: "uint16",
+        internalType: 'uint16',
+        name: '_srcChainId',
+        type: 'uint16',
       },
       {
-        internalType: "bytes",
-        name: "_srcAddress",
-        type: "bytes",
+        internalType: 'bytes',
+        name: '_srcAddress',
+        type: 'bytes',
       },
       {
-        internalType: "uint64",
-        name: "_nonce",
-        type: "uint64",
+        internalType: 'uint64',
+        name: '_nonce',
+        type: 'uint64',
       },
       {
-        internalType: "bytes",
-        name: "_payload",
-        type: "bytes",
+        internalType: 'bytes',
+        name: '_payload',
+        type: 'bytes',
       },
     ],
-    name: "lzReceive",
+    name: 'lzReceive',
     outputs: [],
-    stateMutability: "nonpayable",
-    type: "function",
+    stateMutability: 'nonpayable',
+    type: 'function',
   },
 ] as const;
 
@@ -46,7 +46,7 @@ export class ILayerZeroReceiver__factory {
   }
   static connect(
     address: string,
-    runner?: ContractRunner | null
+    runner?: ContractRunner | null,
   ): ILayerZeroReceiver {
     return new Contract(address, _abi, runner) as unknown as ILayerZeroReceiver;
   }

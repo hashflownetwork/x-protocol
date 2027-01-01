@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export declare namespace IHashflowXChainMessenger {
   export type XChainQuoteStruct = {
@@ -53,7 +53,7 @@ export declare namespace IHashflowXChainMessenger {
     quoteToken: string,
     baseTokenAmount: bigint,
     quoteTokenAmount: bigint,
-    txid: string
+    txid: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -74,186 +74,186 @@ export declare namespace IHashflowXChainMessenger {
 export interface IHashflowLayerZeroMessengerInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "forceResumeReceive"
-      | "hChainId"
-      | "hChainIdToLzChainId"
-      | "lzChainIdToHChainId"
-      | "lzEndpoint"
-      | "lzGasEstimate"
-      | "lzReceive"
-      | "retryPayload"
-      | "retryableLayerZeroPayloads"
-      | "router"
-      | "setConfig"
-      | "setReceiveVersion"
-      | "setSendVersion"
-      | "tradeXChain"
-      | "updateLzChainIdForHashflowChainId"
-      | "updateLzEndpoint"
-      | "updateLzGasEstimate"
-      | "updateXChainRemoteAddress"
-      | "withdrawFunds"
-      | "xChainRemotes"
+      | 'forceResumeReceive'
+      | 'hChainId'
+      | 'hChainIdToLzChainId'
+      | 'lzChainIdToHChainId'
+      | 'lzEndpoint'
+      | 'lzGasEstimate'
+      | 'lzReceive'
+      | 'retryPayload'
+      | 'retryableLayerZeroPayloads'
+      | 'router'
+      | 'setConfig'
+      | 'setReceiveVersion'
+      | 'setSendVersion'
+      | 'tradeXChain'
+      | 'updateLzChainIdForHashflowChainId'
+      | 'updateLzEndpoint'
+      | 'updateLzGasEstimate'
+      | 'updateXChainRemoteAddress'
+      | 'withdrawFunds'
+      | 'xChainRemotes',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
-      | "LayerZeroMessageFailed"
-      | "LayerZeroMessageMalformed"
-      | "LayerZeroMessageReceive"
-      | "LayerZeroMessageSend"
-      | "LayerZeroMessageUnauthorized"
-      | "LayerZeroPayloadStored"
-      | "UpdateLzChainId"
-      | "UpdateLzEndpoint"
-      | "UpdateLzGasEstimate"
-      | "UpdateXChainRemoteAddress"
+      | 'LayerZeroMessageFailed'
+      | 'LayerZeroMessageMalformed'
+      | 'LayerZeroMessageReceive'
+      | 'LayerZeroMessageSend'
+      | 'LayerZeroMessageUnauthorized'
+      | 'LayerZeroPayloadStored'
+      | 'UpdateLzChainId'
+      | 'UpdateLzEndpoint'
+      | 'UpdateLzGasEstimate'
+      | 'UpdateXChainRemoteAddress',
   ): EventFragment;
 
   encodeFunctionData(
-    functionFragment: "forceResumeReceive",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'forceResumeReceive',
+    values: [BigNumberish, BytesLike],
   ): string;
-  encodeFunctionData(functionFragment: "hChainId", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'hChainId', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "hChainIdToLzChainId",
-    values: [BigNumberish]
-  ): string;
-  encodeFunctionData(
-    functionFragment: "lzChainIdToHChainId",
-    values: [BigNumberish]
+    functionFragment: 'hChainIdToLzChainId',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "lzEndpoint",
-    values?: undefined
+    functionFragment: 'lzChainIdToHChainId',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "lzGasEstimate",
-    values?: undefined
+    functionFragment: 'lzEndpoint',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "lzReceive",
-    values: [BigNumberish, BytesLike, BigNumberish, BytesLike]
+    functionFragment: 'lzGasEstimate',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "retryPayload",
-    values: [BigNumberish, BytesLike, BigNumberish, BytesLike]
+    functionFragment: 'lzReceive',
+    values: [BigNumberish, BytesLike, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "retryableLayerZeroPayloads",
-    values: [BigNumberish, BytesLike, BigNumberish]
-  ): string;
-  encodeFunctionData(functionFragment: "router", values?: undefined): string;
-  encodeFunctionData(
-    functionFragment: "setConfig",
-    values: [BigNumberish, BigNumberish, BigNumberish, BytesLike]
+    functionFragment: 'retryPayload',
+    values: [BigNumberish, BytesLike, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setReceiveVersion",
-    values: [BigNumberish]
+    functionFragment: 'retryableLayerZeroPayloads',
+    values: [BigNumberish, BytesLike, BigNumberish],
+  ): string;
+  encodeFunctionData(functionFragment: 'router', values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: 'setConfig',
+    values: [BigNumberish, BigNumberish, BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "setSendVersion",
-    values: [BigNumberish]
+    functionFragment: 'setReceiveVersion',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChain",
+    functionFragment: 'setSendVersion',
+    values: [BigNumberish],
+  ): string;
+  encodeFunctionData(
+    functionFragment: 'tradeXChain',
     values: [
       IHashflowXChainMessenger.XChainQuoteStruct,
       AddressLike,
       BytesLike,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateLzChainIdForHashflowChainId",
-    values: [BigNumberish, BigNumberish]
+    functionFragment: 'updateLzChainIdForHashflowChainId',
+    values: [BigNumberish, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateLzEndpoint",
-    values: [AddressLike]
+    functionFragment: 'updateLzEndpoint',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateLzGasEstimate",
-    values: [BigNumberish]
+    functionFragment: 'updateLzGasEstimate',
+    values: [BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainRemoteAddress",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'updateXChainRemoteAddress',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "withdrawFunds",
-    values?: undefined
+    functionFragment: 'withdrawFunds',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "xChainRemotes",
-    values: [BigNumberish]
+    functionFragment: 'xChainRemotes',
+    values: [BigNumberish],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "forceResumeReceive",
-    data: BytesLike
+    functionFragment: 'forceResumeReceive',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "hChainId", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'hChainId', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "hChainIdToLzChainId",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "lzChainIdToHChainId",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "lzEndpoint", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "lzGasEstimate",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "lzReceive", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "retryPayload",
-    data: BytesLike
+    functionFragment: 'hChainIdToLzChainId',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "retryableLayerZeroPayloads",
-    data: BytesLike
+    functionFragment: 'lzChainIdToHChainId',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "router", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "setConfig", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'lzEndpoint', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "setReceiveVersion",
-    data: BytesLike
+    functionFragment: 'lzGasEstimate',
+    data: BytesLike,
   ): Result;
+  decodeFunctionResult(functionFragment: 'lzReceive', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "setSendVersion",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "tradeXChain",
-    data: BytesLike
+    functionFragment: 'retryPayload',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateLzChainIdForHashflowChainId",
-    data: BytesLike
+    functionFragment: 'retryableLayerZeroPayloads',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'router', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'setConfig', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'setReceiveVersion',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateLzEndpoint",
-    data: BytesLike
+    functionFragment: 'setSendVersion',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateLzGasEstimate",
-    data: BytesLike
+    functionFragment: 'tradeXChain',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainRemoteAddress",
-    data: BytesLike
+    functionFragment: 'updateLzChainIdForHashflowChainId',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "withdrawFunds",
-    data: BytesLike
+    functionFragment: 'updateLzEndpoint',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "xChainRemotes",
-    data: BytesLike
+    functionFragment: 'updateLzGasEstimate',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'updateXChainRemoteAddress',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'withdrawFunds',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'xChainRemotes',
+    data: BytesLike,
   ): Result;
 }
 
@@ -261,12 +261,12 @@ export namespace LayerZeroMessageFailedEvent {
   export type InputTuple = [
     srcChainId: BigNumberish,
     srcAddress: BytesLike,
-    nonce: BigNumberish
+    nonce: BigNumberish,
   ];
   export type OutputTuple = [
     srcChainId: bigint,
     srcAddress: string,
-    nonce: bigint
+    nonce: bigint,
   ];
   export interface OutputObject {
     srcChainId: bigint;
@@ -284,13 +284,13 @@ export namespace LayerZeroMessageMalformedEvent {
     srcChainId: BigNumberish,
     srcAddress: BytesLike,
     nonce: BigNumberish,
-    payload: BytesLike
+    payload: BytesLike,
   ];
   export type OutputTuple = [
     srcChainId: bigint,
     srcAddress: string,
     nonce: bigint,
-    payload: string
+    payload: string,
   ];
   export interface OutputObject {
     srcChainId: bigint;
@@ -332,12 +332,12 @@ export namespace LayerZeroMessageUnauthorizedEvent {
   export type InputTuple = [
     srcChainId: BigNumberish,
     srcAddress: BytesLike,
-    nonce: BigNumberish
+    nonce: BigNumberish,
   ];
   export type OutputTuple = [
     srcChainId: bigint,
     srcAddress: string,
-    nonce: bigint
+    nonce: bigint,
   ];
   export interface OutputObject {
     srcChainId: bigint;
@@ -355,13 +355,13 @@ export namespace LayerZeroPayloadStoredEvent {
     srcChainId: BigNumberish,
     srcAddress: BytesLike,
     nonce: BigNumberish,
-    payload: BytesLike
+    payload: BytesLike,
   ];
   export type OutputTuple = [
     srcChainId: bigint,
     srcAddress: string,
     nonce: bigint,
-    payload: string
+    payload: string,
   ];
   export interface OutputObject {
     srcChainId: bigint;
@@ -391,7 +391,7 @@ export namespace UpdateLzChainIdEvent {
 export namespace UpdateLzEndpointEvent {
   export type InputTuple = [
     lzEndpoint: AddressLike,
-    prevLzEndpoint: AddressLike
+    prevLzEndpoint: AddressLike,
   ];
   export type OutputTuple = [lzEndpoint: string, prevLzEndpoint: string];
   export interface OutputObject {
@@ -438,73 +438,73 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   forceResumeReceive: TypedContractMethod<
     [_srcChainId: BigNumberish, _srcAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  hChainId: TypedContractMethod<[], [bigint], "view">;
+  hChainId: TypedContractMethod<[], [bigint], 'view'>;
 
   hChainIdToLzChainId: TypedContractMethod<
     [hChainId: BigNumberish],
     [bigint],
-    "view"
+    'view'
   >;
 
   lzChainIdToHChainId: TypedContractMethod<
     [lzChainId: BigNumberish],
     [bigint],
-    "view"
+    'view'
   >;
 
-  lzEndpoint: TypedContractMethod<[], [string], "view">;
+  lzEndpoint: TypedContractMethod<[], [string], 'view'>;
 
-  lzGasEstimate: TypedContractMethod<[], [bigint], "view">;
+  lzGasEstimate: TypedContractMethod<[], [bigint], 'view'>;
 
   lzReceive: TypedContractMethod<
     [
       _srcChainId: BigNumberish,
       _srcAddress: BytesLike,
       _nonce: BigNumberish,
-      _payload: BytesLike
+      _payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   retryPayload: TypedContractMethod<
@@ -512,41 +512,41 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       srcChainId: BigNumberish,
       srcAddress: BytesLike,
       nonce: BigNumberish,
-      payload: BytesLike
+      payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   retryableLayerZeroPayloads: TypedContractMethod<
     [srcChainId: BigNumberish, srcAddress: BytesLike, nonce: BigNumberish],
     [[bigint, string]],
-    "view"
+    'view'
   >;
 
-  router: TypedContractMethod<[], [string], "view">;
+  router: TypedContractMethod<[], [string], 'view'>;
 
   setConfig: TypedContractMethod<
     [
       _version: BigNumberish,
       _chainId: BigNumberish,
       _configType: BigNumberish,
-      _config: BytesLike
+      _config: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setReceiveVersion: TypedContractMethod<
     [_version: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   setSendVersion: TypedContractMethod<
     [_version: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeXChain: TypedContractMethod<
@@ -554,226 +554,226 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       xChainQuote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   updateLzChainIdForHashflowChainId: TypedContractMethod<
     [hChainId: BigNumberish, lzChainId: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateLzEndpoint: TypedContractMethod<
     [lzEndpoint: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateLzGasEstimate: TypedContractMethod<
     [lzGasEstimate: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainRemoteAddress: TypedContractMethod<
     [hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  withdrawFunds: TypedContractMethod<[], [void], "nonpayable">;
+  withdrawFunds: TypedContractMethod<[], [void], 'nonpayable'>;
 
   xChainRemotes: TypedContractMethod<
     [hChainId: BigNumberish],
     [string],
-    "view"
+    'view'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "forceResumeReceive"
+    nameOrSignature: 'forceResumeReceive',
   ): TypedContractMethod<
     [_srcChainId: BigNumberish, _srcAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "hChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'hChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "hChainIdToLzChainId"
-  ): TypedContractMethod<[hChainId: BigNumberish], [bigint], "view">;
+    nameOrSignature: 'hChainIdToLzChainId',
+  ): TypedContractMethod<[hChainId: BigNumberish], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "lzChainIdToHChainId"
-  ): TypedContractMethod<[lzChainId: BigNumberish], [bigint], "view">;
+    nameOrSignature: 'lzChainIdToHChainId',
+  ): TypedContractMethod<[lzChainId: BigNumberish], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "lzEndpoint"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'lzEndpoint',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "lzGasEstimate"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'lzGasEstimate',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "lzReceive"
+    nameOrSignature: 'lzReceive',
   ): TypedContractMethod<
     [
       _srcChainId: BigNumberish,
       _srcAddress: BytesLike,
       _nonce: BigNumberish,
-      _payload: BytesLike
+      _payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "retryPayload"
+    nameOrSignature: 'retryPayload',
   ): TypedContractMethod<
     [
       srcChainId: BigNumberish,
       srcAddress: BytesLike,
       nonce: BigNumberish,
-      payload: BytesLike
+      payload: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "retryableLayerZeroPayloads"
+    nameOrSignature: 'retryableLayerZeroPayloads',
   ): TypedContractMethod<
     [srcChainId: BigNumberish, srcAddress: BytesLike, nonce: BigNumberish],
     [[bigint, string]],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "router"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'router',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "setConfig"
+    nameOrSignature: 'setConfig',
   ): TypedContractMethod<
     [
       _version: BigNumberish,
       _chainId: BigNumberish,
       _configType: BigNumberish,
-      _config: BytesLike
+      _config: BytesLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "setReceiveVersion"
-  ): TypedContractMethod<[_version: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setReceiveVersion',
+  ): TypedContractMethod<[_version: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "setSendVersion"
-  ): TypedContractMethod<[_version: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'setSendVersion',
+  ): TypedContractMethod<[_version: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "tradeXChain"
+    nameOrSignature: 'tradeXChain',
   ): TypedContractMethod<
     [
       xChainQuote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "updateLzChainIdForHashflowChainId"
+    nameOrSignature: 'updateLzChainIdForHashflowChainId',
   ): TypedContractMethod<
     [hChainId: BigNumberish, lzChainId: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateLzEndpoint"
-  ): TypedContractMethod<[lzEndpoint: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'updateLzEndpoint',
+  ): TypedContractMethod<[lzEndpoint: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updateLzGasEstimate"
-  ): TypedContractMethod<[lzGasEstimate: BigNumberish], [void], "nonpayable">;
+    nameOrSignature: 'updateLzGasEstimate',
+  ): TypedContractMethod<[lzGasEstimate: BigNumberish], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updateXChainRemoteAddress"
+    nameOrSignature: 'updateXChainRemoteAddress',
   ): TypedContractMethod<
     [hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "withdrawFunds"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'withdrawFunds',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "xChainRemotes"
-  ): TypedContractMethod<[hChainId: BigNumberish], [string], "view">;
+    nameOrSignature: 'xChainRemotes',
+  ): TypedContractMethod<[hChainId: BigNumberish], [string], 'view'>;
 
   getEvent(
-    key: "LayerZeroMessageFailed"
+    key: 'LayerZeroMessageFailed',
   ): TypedContractEvent<
     LayerZeroMessageFailedEvent.InputTuple,
     LayerZeroMessageFailedEvent.OutputTuple,
     LayerZeroMessageFailedEvent.OutputObject
   >;
   getEvent(
-    key: "LayerZeroMessageMalformed"
+    key: 'LayerZeroMessageMalformed',
   ): TypedContractEvent<
     LayerZeroMessageMalformedEvent.InputTuple,
     LayerZeroMessageMalformedEvent.OutputTuple,
     LayerZeroMessageMalformedEvent.OutputObject
   >;
   getEvent(
-    key: "LayerZeroMessageReceive"
+    key: 'LayerZeroMessageReceive',
   ): TypedContractEvent<
     LayerZeroMessageReceiveEvent.InputTuple,
     LayerZeroMessageReceiveEvent.OutputTuple,
     LayerZeroMessageReceiveEvent.OutputObject
   >;
   getEvent(
-    key: "LayerZeroMessageSend"
+    key: 'LayerZeroMessageSend',
   ): TypedContractEvent<
     LayerZeroMessageSendEvent.InputTuple,
     LayerZeroMessageSendEvent.OutputTuple,
     LayerZeroMessageSendEvent.OutputObject
   >;
   getEvent(
-    key: "LayerZeroMessageUnauthorized"
+    key: 'LayerZeroMessageUnauthorized',
   ): TypedContractEvent<
     LayerZeroMessageUnauthorizedEvent.InputTuple,
     LayerZeroMessageUnauthorizedEvent.OutputTuple,
     LayerZeroMessageUnauthorizedEvent.OutputObject
   >;
   getEvent(
-    key: "LayerZeroPayloadStored"
+    key: 'LayerZeroPayloadStored',
   ): TypedContractEvent<
     LayerZeroPayloadStoredEvent.InputTuple,
     LayerZeroPayloadStoredEvent.OutputTuple,
     LayerZeroPayloadStoredEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateLzChainId"
+    key: 'UpdateLzChainId',
   ): TypedContractEvent<
     UpdateLzChainIdEvent.InputTuple,
     UpdateLzChainIdEvent.OutputTuple,
     UpdateLzChainIdEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateLzEndpoint"
+    key: 'UpdateLzEndpoint',
   ): TypedContractEvent<
     UpdateLzEndpointEvent.InputTuple,
     UpdateLzEndpointEvent.OutputTuple,
     UpdateLzEndpointEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateLzGasEstimate"
+    key: 'UpdateLzGasEstimate',
   ): TypedContractEvent<
     UpdateLzGasEstimateEvent.InputTuple,
     UpdateLzGasEstimateEvent.OutputTuple,
     UpdateLzGasEstimateEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateXChainRemoteAddress"
+    key: 'UpdateXChainRemoteAddress',
   ): TypedContractEvent<
     UpdateXChainRemoteAddressEvent.InputTuple,
     UpdateXChainRemoteAddressEvent.OutputTuple,
@@ -781,7 +781,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
   >;
 
   filters: {
-    "LayerZeroMessageFailed(uint16,bytes,uint64)": TypedContractEvent<
+    'LayerZeroMessageFailed(uint16,bytes,uint64)': TypedContractEvent<
       LayerZeroMessageFailedEvent.InputTuple,
       LayerZeroMessageFailedEvent.OutputTuple,
       LayerZeroMessageFailedEvent.OutputObject
@@ -792,7 +792,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       LayerZeroMessageFailedEvent.OutputObject
     >;
 
-    "LayerZeroMessageMalformed(uint16,bytes,uint64,bytes)": TypedContractEvent<
+    'LayerZeroMessageMalformed(uint16,bytes,uint64,bytes)': TypedContractEvent<
       LayerZeroMessageMalformedEvent.InputTuple,
       LayerZeroMessageMalformedEvent.OutputTuple,
       LayerZeroMessageMalformedEvent.OutputObject
@@ -803,7 +803,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       LayerZeroMessageMalformedEvent.OutputObject
     >;
 
-    "LayerZeroMessageReceive(bytes32)": TypedContractEvent<
+    'LayerZeroMessageReceive(bytes32)': TypedContractEvent<
       LayerZeroMessageReceiveEvent.InputTuple,
       LayerZeroMessageReceiveEvent.OutputTuple,
       LayerZeroMessageReceiveEvent.OutputObject
@@ -814,7 +814,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       LayerZeroMessageReceiveEvent.OutputObject
     >;
 
-    "LayerZeroMessageSend(bytes32)": TypedContractEvent<
+    'LayerZeroMessageSend(bytes32)': TypedContractEvent<
       LayerZeroMessageSendEvent.InputTuple,
       LayerZeroMessageSendEvent.OutputTuple,
       LayerZeroMessageSendEvent.OutputObject
@@ -825,7 +825,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       LayerZeroMessageSendEvent.OutputObject
     >;
 
-    "LayerZeroMessageUnauthorized(uint16,bytes,uint64)": TypedContractEvent<
+    'LayerZeroMessageUnauthorized(uint16,bytes,uint64)': TypedContractEvent<
       LayerZeroMessageUnauthorizedEvent.InputTuple,
       LayerZeroMessageUnauthorizedEvent.OutputTuple,
       LayerZeroMessageUnauthorizedEvent.OutputObject
@@ -836,7 +836,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       LayerZeroMessageUnauthorizedEvent.OutputObject
     >;
 
-    "LayerZeroPayloadStored(uint16,bytes,uint64,bytes)": TypedContractEvent<
+    'LayerZeroPayloadStored(uint16,bytes,uint64,bytes)': TypedContractEvent<
       LayerZeroPayloadStoredEvent.InputTuple,
       LayerZeroPayloadStoredEvent.OutputTuple,
       LayerZeroPayloadStoredEvent.OutputObject
@@ -847,7 +847,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       LayerZeroPayloadStoredEvent.OutputObject
     >;
 
-    "UpdateLzChainId(uint256,uint256)": TypedContractEvent<
+    'UpdateLzChainId(uint256,uint256)': TypedContractEvent<
       UpdateLzChainIdEvent.InputTuple,
       UpdateLzChainIdEvent.OutputTuple,
       UpdateLzChainIdEvent.OutputObject
@@ -858,7 +858,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       UpdateLzChainIdEvent.OutputObject
     >;
 
-    "UpdateLzEndpoint(address,address)": TypedContractEvent<
+    'UpdateLzEndpoint(address,address)': TypedContractEvent<
       UpdateLzEndpointEvent.InputTuple,
       UpdateLzEndpointEvent.OutputTuple,
       UpdateLzEndpointEvent.OutputObject
@@ -869,7 +869,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       UpdateLzEndpointEvent.OutputObject
     >;
 
-    "UpdateLzGasEstimate(uint256)": TypedContractEvent<
+    'UpdateLzGasEstimate(uint256)': TypedContractEvent<
       UpdateLzGasEstimateEvent.InputTuple,
       UpdateLzGasEstimateEvent.OutputTuple,
       UpdateLzGasEstimateEvent.OutputObject
@@ -880,7 +880,7 @@ export interface IHashflowLayerZeroMessenger extends BaseContract {
       UpdateLzGasEstimateEvent.OutputObject
     >;
 
-    "UpdateXChainRemoteAddress(uint16,bytes)": TypedContractEvent<
+    'UpdateXChainRemoteAddress(uint16,bytes)': TypedContractEvent<
       UpdateXChainRemoteAddressEvent.InputTuple,
       UpdateXChainRemoteAddressEvent.OutputTuple,
       UpdateXChainRemoteAddressEvent.OutputObject

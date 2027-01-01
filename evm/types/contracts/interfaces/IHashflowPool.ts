@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../common";
+} from '../../common.js';
 
 export declare namespace IQuote {
   export type RFQMQuoteStruct = {
@@ -49,7 +49,7 @@ export declare namespace IQuote {
     quoteExpiry: bigint,
     txid: string,
     takerSignature: string,
-    makerSignature: string
+    makerSignature: string,
   ] & {
     pool: string;
     externalAccount: string;
@@ -93,7 +93,7 @@ export declare namespace IQuote {
     quoteExpiry: bigint,
     nonce: bigint,
     txid: string,
-    signature: string
+    signature: string,
   ] & {
     pool: string;
     externalAccount: string;
@@ -147,7 +147,7 @@ export declare namespace IQuote {
     txid: string,
     xChainMessenger: string,
     takerSignature: string,
-    makerSignature: string
+    makerSignature: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -205,7 +205,7 @@ export declare namespace IQuote {
     nonce: bigint,
     txid: string,
     xChainMessenger: string,
-    signature: string
+    signature: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -235,190 +235,190 @@ export declare namespace IHashflowPool {
 
   export type AuthorizedXChainPoolStructOutput = [
     chainId: bigint,
-    pool: string
+    pool: string,
   ] & { chainId: bigint; pool: string };
 }
 
 export interface IHashflowPoolInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "approveToken"
-      | "decreaseTokenAllowance"
-      | "fillXChain"
-      | "getReserves"
-      | "increaseTokenAllowance"
-      | "initialize"
-      | "isValidSignature"
-      | "killswitchOperations"
-      | "name"
-      | "nonces"
-      | "operations"
-      | "removeLiquidity"
-      | "router"
-      | "signerConfiguration"
-      | "tradeRFQM"
-      | "tradeRFQT"
-      | "tradeXChainRFQM"
-      | "tradeXChainRFQT"
-      | "updateSigner"
-      | "updateWithdrawalAccount"
-      | "updateXChainMessengerAuthorization"
-      | "updateXChainPoolAuthorization"
+      | 'approveToken'
+      | 'decreaseTokenAllowance'
+      | 'fillXChain'
+      | 'getReserves'
+      | 'increaseTokenAllowance'
+      | 'initialize'
+      | 'isValidSignature'
+      | 'killswitchOperations'
+      | 'name'
+      | 'nonces'
+      | 'operations'
+      | 'removeLiquidity'
+      | 'router'
+      | 'signerConfiguration'
+      | 'tradeRFQM'
+      | 'tradeRFQT'
+      | 'tradeXChainRFQM'
+      | 'tradeXChainRFQT'
+      | 'updateSigner'
+      | 'updateWithdrawalAccount'
+      | 'updateXChainMessengerAuthorization'
+      | 'updateXChainPoolAuthorization',
   ): FunctionFragment;
 
   getEvent(
     nameOrSignatureOrTopic:
-      | "RemoveLiquidity"
-      | "Trade"
-      | "UpdateSigner"
-      | "UpdateWithdrawalAccount"
-      | "XChainTrade"
-      | "XChainTradeFill"
+      | 'RemoveLiquidity'
+      | 'Trade'
+      | 'UpdateSigner'
+      | 'UpdateWithdrawalAccount'
+      | 'XChainTrade'
+      | 'XChainTradeFill',
   ): EventFragment;
 
   encodeFunctionData(
-    functionFragment: "approveToken",
-    values: [AddressLike, AddressLike, BigNumberish]
+    functionFragment: 'approveToken',
+    values: [AddressLike, AddressLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "decreaseTokenAllowance",
-    values: [AddressLike, AddressLike, BigNumberish]
+    functionFragment: 'decreaseTokenAllowance',
+    values: [AddressLike, AddressLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "fillXChain",
-    values: [AddressLike, BytesLike, AddressLike, AddressLike, BigNumberish]
+    functionFragment: 'fillXChain',
+    values: [AddressLike, BytesLike, AddressLike, AddressLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "getReserves",
-    values: [AddressLike]
+    functionFragment: 'getReserves',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "increaseTokenAllowance",
-    values: [AddressLike, AddressLike, BigNumberish]
+    functionFragment: 'increaseTokenAllowance',
+    values: [AddressLike, AddressLike, BigNumberish],
   ): string;
   encodeFunctionData(
-    functionFragment: "initialize",
-    values: [string, AddressLike, AddressLike, AddressLike]
+    functionFragment: 'initialize',
+    values: [string, AddressLike, AddressLike, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "isValidSignature",
-    values: [BytesLike, BytesLike]
+    functionFragment: 'isValidSignature',
+    values: [BytesLike, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "killswitchOperations",
-    values: [boolean]
+    functionFragment: 'killswitchOperations',
+    values: [boolean],
   ): string;
-  encodeFunctionData(functionFragment: "name", values?: undefined): string;
-  encodeFunctionData(functionFragment: "nonces", values: [AddressLike]): string;
+  encodeFunctionData(functionFragment: 'name', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'nonces', values: [AddressLike]): string;
   encodeFunctionData(
-    functionFragment: "operations",
-    values?: undefined
-  ): string;
-  encodeFunctionData(
-    functionFragment: "removeLiquidity",
-    values: [AddressLike, AddressLike, BigNumberish]
-  ): string;
-  encodeFunctionData(functionFragment: "router", values?: undefined): string;
-  encodeFunctionData(
-    functionFragment: "signerConfiguration",
-    values?: undefined
+    functionFragment: 'operations',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQM",
-    values: [IQuote.RFQMQuoteStruct]
+    functionFragment: 'removeLiquidity',
+    values: [AddressLike, AddressLike, BigNumberish],
+  ): string;
+  encodeFunctionData(functionFragment: 'router', values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: 'signerConfiguration',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeRFQT",
-    values: [IQuote.RFQTQuoteStruct]
+    functionFragment: 'tradeRFQM',
+    values: [IQuote.RFQMQuoteStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChainRFQM",
-    values: [IQuote.XChainRFQMQuoteStruct]
+    functionFragment: 'tradeRFQT',
+    values: [IQuote.RFQTQuoteStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "tradeXChainRFQT",
-    values: [IQuote.XChainRFQTQuoteStruct, AddressLike]
+    functionFragment: 'tradeXChainRFQM',
+    values: [IQuote.XChainRFQMQuoteStruct],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateSigner",
-    values: [AddressLike]
+    functionFragment: 'tradeXChainRFQT',
+    values: [IQuote.XChainRFQTQuoteStruct, AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateWithdrawalAccount",
-    values: [AddressLike[], boolean]
+    functionFragment: 'updateSigner',
+    values: [AddressLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainMessengerAuthorization",
-    values: [AddressLike, boolean]
+    functionFragment: 'updateWithdrawalAccount',
+    values: [AddressLike[], boolean],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainPoolAuthorization",
-    values: [IHashflowPool.AuthorizedXChainPoolStruct[], boolean]
+    functionFragment: 'updateXChainMessengerAuthorization',
+    values: [AddressLike, boolean],
+  ): string;
+  encodeFunctionData(
+    functionFragment: 'updateXChainPoolAuthorization',
+    values: [IHashflowPool.AuthorizedXChainPoolStruct[], boolean],
   ): string;
 
   decodeFunctionResult(
-    functionFragment: "approveToken",
-    data: BytesLike
+    functionFragment: 'approveToken',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "decreaseTokenAllowance",
-    data: BytesLike
+    functionFragment: 'decreaseTokenAllowance',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "fillXChain", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'fillXChain', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "getReserves",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(
-    functionFragment: "increaseTokenAllowance",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "initialize", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "isValidSignature",
-    data: BytesLike
+    functionFragment: 'getReserves',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "killswitchOperations",
-    data: BytesLike
+    functionFragment: 'increaseTokenAllowance',
+    data: BytesLike,
   ): Result;
-  decodeFunctionResult(functionFragment: "name", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "nonces", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "operations", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'initialize', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "removeLiquidity",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "router", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "signerConfiguration",
-    data: BytesLike
-  ): Result;
-  decodeFunctionResult(functionFragment: "tradeRFQM", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "tradeRFQT", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "tradeXChainRFQM",
-    data: BytesLike
+    functionFragment: 'isValidSignature',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "tradeXChainRFQT",
-    data: BytesLike
+    functionFragment: 'killswitchOperations',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'name', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'nonces', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'operations', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'removeLiquidity',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'router', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'signerConfiguration',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(functionFragment: 'tradeRFQM', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'tradeRFQT', data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: 'tradeXChainRFQM',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateSigner",
-    data: BytesLike
+    functionFragment: 'tradeXChainRFQT',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateWithdrawalAccount",
-    data: BytesLike
+    functionFragment: 'updateSigner',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainMessengerAuthorization",
-    data: BytesLike
+    functionFragment: 'updateWithdrawalAccount',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainPoolAuthorization",
-    data: BytesLike
+    functionFragment: 'updateXChainMessengerAuthorization',
+    data: BytesLike,
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: 'updateXChainPoolAuthorization',
+    data: BytesLike,
   ): Result;
 }
 
@@ -426,12 +426,12 @@ export namespace RemoveLiquidityEvent {
   export type InputTuple = [
     token: AddressLike,
     recipient: AddressLike,
-    withdrawAmount: BigNumberish
+    withdrawAmount: BigNumberish,
   ];
   export type OutputTuple = [
     token: string,
     recipient: string,
-    withdrawAmount: bigint
+    withdrawAmount: bigint,
   ];
   export interface OutputObject {
     token: string;
@@ -452,7 +452,7 @@ export namespace TradeEvent {
     baseToken: AddressLike,
     quoteToken: AddressLike,
     baseTokenAmount: BigNumberish,
-    quoteTokenAmount: BigNumberish
+    quoteTokenAmount: BigNumberish,
   ];
   export type OutputTuple = [
     trader: string,
@@ -461,7 +461,7 @@ export namespace TradeEvent {
     baseToken: string,
     quoteToken: string,
     baseTokenAmount: bigint,
-    quoteTokenAmount: bigint
+    quoteTokenAmount: bigint,
   ];
   export interface OutputObject {
     trader: string;
@@ -514,7 +514,7 @@ export namespace XChainTradeEvent {
     baseToken: AddressLike,
     quoteToken: BytesLike,
     baseTokenAmount: BigNumberish,
-    quoteTokenAmount: BigNumberish
+    quoteTokenAmount: BigNumberish,
   ];
   export type OutputTuple = [
     dstChainId: bigint,
@@ -525,7 +525,7 @@ export namespace XChainTradeEvent {
     baseToken: string,
     quoteToken: string,
     baseTokenAmount: bigint,
-    quoteTokenAmount: bigint
+    quoteTokenAmount: bigint,
   ];
   export interface OutputObject {
     dstChainId: bigint;
@@ -565,50 +565,50 @@ export interface IHashflowPool extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
   approveToken: TypedContractMethod<
     [token: AddressLike, spender: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   decreaseTokenAllowance: TypedContractMethod<
     [token: AddressLike, spender: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   fillXChain: TypedContractMethod<
@@ -617,18 +617,18 @@ export interface IHashflowPool extends BaseContract {
       txid: BytesLike,
       trader: AddressLike,
       quoteToken: AddressLike,
-      quoteTokenAmount: BigNumberish
+      quoteTokenAmount: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  getReserves: TypedContractMethod<[token: AddressLike], [bigint], "view">;
+  getReserves: TypedContractMethod<[token: AddressLike], [bigint], 'view'>;
 
   increaseTokenAllowance: TypedContractMethod<
     [token: AddressLike, spender: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   initialize: TypedContractMethod<
@@ -636,255 +636,255 @@ export interface IHashflowPool extends BaseContract {
       name: string,
       signer: AddressLike,
       operations: AddressLike,
-      router: AddressLike
+      router: AddressLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   isValidSignature: TypedContractMethod<
     [hash: BytesLike, signature: BytesLike],
     [string],
-    "view"
+    'view'
   >;
 
   killswitchOperations: TypedContractMethod<
     [enabled: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  name: TypedContractMethod<[], [string], "view">;
+  name: TypedContractMethod<[], [string], 'view'>;
 
-  nonces: TypedContractMethod<[trader: AddressLike], [bigint], "view">;
+  nonces: TypedContractMethod<[trader: AddressLike], [bigint], 'view'>;
 
-  operations: TypedContractMethod<[], [string], "view">;
+  operations: TypedContractMethod<[], [string], 'view'>;
 
   removeLiquidity: TypedContractMethod<
     [token: AddressLike, recipient: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  router: TypedContractMethod<[], [string], "view">;
+  router: TypedContractMethod<[], [string], 'view'>;
 
-  signerConfiguration: TypedContractMethod<[], [[string, boolean]], "view">;
+  signerConfiguration: TypedContractMethod<[], [[string, boolean]], 'view'>;
 
   tradeRFQM: TypedContractMethod<
     [quote: IQuote.RFQMQuoteStruct],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeRFQT: TypedContractMethod<
     [quote: IQuote.RFQTQuoteStruct],
     [void],
-    "payable"
+    'payable'
   >;
 
   tradeXChainRFQM: TypedContractMethod<
     [quote: IQuote.XChainRFQMQuoteStruct],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   tradeXChainRFQT: TypedContractMethod<
     [quote: IQuote.XChainRFQTQuoteStruct, trader: AddressLike],
     [void],
-    "payable"
+    'payable'
   >;
 
   updateSigner: TypedContractMethod<
     [signer: AddressLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateWithdrawalAccount: TypedContractMethod<
     [withdrawalAccounts: AddressLike[], authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainMessengerAuthorization: TypedContractMethod<
     [xChainMessenger: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   updateXChainPoolAuthorization: TypedContractMethod<
     [pools: IHashflowPool.AuthorizedXChainPoolStruct[], authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "approveToken"
+    nameOrSignature: 'approveToken',
   ): TypedContractMethod<
     [token: AddressLike, spender: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "decreaseTokenAllowance"
+    nameOrSignature: 'decreaseTokenAllowance',
   ): TypedContractMethod<
     [token: AddressLike, spender: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "fillXChain"
+    nameOrSignature: 'fillXChain',
   ): TypedContractMethod<
     [
       externalAccount: AddressLike,
       txid: BytesLike,
       trader: AddressLike,
       quoteToken: AddressLike,
-      quoteTokenAmount: BigNumberish
+      quoteTokenAmount: BigNumberish,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "getReserves"
-  ): TypedContractMethod<[token: AddressLike], [bigint], "view">;
+    nameOrSignature: 'getReserves',
+  ): TypedContractMethod<[token: AddressLike], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "increaseTokenAllowance"
+    nameOrSignature: 'increaseTokenAllowance',
   ): TypedContractMethod<
     [token: AddressLike, spender: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "initialize"
+    nameOrSignature: 'initialize',
   ): TypedContractMethod<
     [
       name: string,
       signer: AddressLike,
       operations: AddressLike,
-      router: AddressLike
+      router: AddressLike,
     ],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "isValidSignature"
+    nameOrSignature: 'isValidSignature',
   ): TypedContractMethod<
     [hash: BytesLike, signature: BytesLike],
     [string],
-    "view"
+    'view'
   >;
   getFunction(
-    nameOrSignature: "killswitchOperations"
-  ): TypedContractMethod<[enabled: boolean], [void], "nonpayable">;
+    nameOrSignature: 'killswitchOperations',
+  ): TypedContractMethod<[enabled: boolean], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "name"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'name',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "nonces"
-  ): TypedContractMethod<[trader: AddressLike], [bigint], "view">;
+    nameOrSignature: 'nonces',
+  ): TypedContractMethod<[trader: AddressLike], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "operations"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'operations',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "removeLiquidity"
+    nameOrSignature: 'removeLiquidity',
   ): TypedContractMethod<
     [token: AddressLike, recipient: AddressLike, amount: BigNumberish],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "router"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'router',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "signerConfiguration"
-  ): TypedContractMethod<[], [[string, boolean]], "view">;
+    nameOrSignature: 'signerConfiguration',
+  ): TypedContractMethod<[], [[string, boolean]], 'view'>;
   getFunction(
-    nameOrSignature: "tradeRFQM"
-  ): TypedContractMethod<[quote: IQuote.RFQMQuoteStruct], [void], "nonpayable">;
+    nameOrSignature: 'tradeRFQM',
+  ): TypedContractMethod<[quote: IQuote.RFQMQuoteStruct], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "tradeRFQT"
-  ): TypedContractMethod<[quote: IQuote.RFQTQuoteStruct], [void], "payable">;
+    nameOrSignature: 'tradeRFQT',
+  ): TypedContractMethod<[quote: IQuote.RFQTQuoteStruct], [void], 'payable'>;
   getFunction(
-    nameOrSignature: "tradeXChainRFQM"
+    nameOrSignature: 'tradeXChainRFQM',
   ): TypedContractMethod<
     [quote: IQuote.XChainRFQMQuoteStruct],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "tradeXChainRFQT"
+    nameOrSignature: 'tradeXChainRFQT',
   ): TypedContractMethod<
     [quote: IQuote.XChainRFQTQuoteStruct, trader: AddressLike],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "updateSigner"
-  ): TypedContractMethod<[signer: AddressLike], [void], "nonpayable">;
+    nameOrSignature: 'updateSigner',
+  ): TypedContractMethod<[signer: AddressLike], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "updateWithdrawalAccount"
+    nameOrSignature: 'updateWithdrawalAccount',
   ): TypedContractMethod<
     [withdrawalAccounts: AddressLike[], authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainMessengerAuthorization"
+    nameOrSignature: 'updateXChainMessengerAuthorization',
   ): TypedContractMethod<
     [xChainMessenger: AddressLike, authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainPoolAuthorization"
+    nameOrSignature: 'updateXChainPoolAuthorization',
   ): TypedContractMethod<
     [pools: IHashflowPool.AuthorizedXChainPoolStruct[], authorized: boolean],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
   getEvent(
-    key: "RemoveLiquidity"
+    key: 'RemoveLiquidity',
   ): TypedContractEvent<
     RemoveLiquidityEvent.InputTuple,
     RemoveLiquidityEvent.OutputTuple,
     RemoveLiquidityEvent.OutputObject
   >;
   getEvent(
-    key: "Trade"
+    key: 'Trade',
   ): TypedContractEvent<
     TradeEvent.InputTuple,
     TradeEvent.OutputTuple,
     TradeEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateSigner"
+    key: 'UpdateSigner',
   ): TypedContractEvent<
     UpdateSignerEvent.InputTuple,
     UpdateSignerEvent.OutputTuple,
     UpdateSignerEvent.OutputObject
   >;
   getEvent(
-    key: "UpdateWithdrawalAccount"
+    key: 'UpdateWithdrawalAccount',
   ): TypedContractEvent<
     UpdateWithdrawalAccountEvent.InputTuple,
     UpdateWithdrawalAccountEvent.OutputTuple,
     UpdateWithdrawalAccountEvent.OutputObject
   >;
   getEvent(
-    key: "XChainTrade"
+    key: 'XChainTrade',
   ): TypedContractEvent<
     XChainTradeEvent.InputTuple,
     XChainTradeEvent.OutputTuple,
     XChainTradeEvent.OutputObject
   >;
   getEvent(
-    key: "XChainTradeFill"
+    key: 'XChainTradeFill',
   ): TypedContractEvent<
     XChainTradeFillEvent.InputTuple,
     XChainTradeFillEvent.OutputTuple,
@@ -892,7 +892,7 @@ export interface IHashflowPool extends BaseContract {
   >;
 
   filters: {
-    "RemoveLiquidity(address,address,uint256)": TypedContractEvent<
+    'RemoveLiquidity(address,address,uint256)': TypedContractEvent<
       RemoveLiquidityEvent.InputTuple,
       RemoveLiquidityEvent.OutputTuple,
       RemoveLiquidityEvent.OutputObject
@@ -903,7 +903,7 @@ export interface IHashflowPool extends BaseContract {
       RemoveLiquidityEvent.OutputObject
     >;
 
-    "Trade(address,address,bytes32,address,address,uint256,uint256)": TypedContractEvent<
+    'Trade(address,address,bytes32,address,address,uint256,uint256)': TypedContractEvent<
       TradeEvent.InputTuple,
       TradeEvent.OutputTuple,
       TradeEvent.OutputObject
@@ -914,7 +914,7 @@ export interface IHashflowPool extends BaseContract {
       TradeEvent.OutputObject
     >;
 
-    "UpdateSigner(address,address)": TypedContractEvent<
+    'UpdateSigner(address,address)': TypedContractEvent<
       UpdateSignerEvent.InputTuple,
       UpdateSignerEvent.OutputTuple,
       UpdateSignerEvent.OutputObject
@@ -925,7 +925,7 @@ export interface IHashflowPool extends BaseContract {
       UpdateSignerEvent.OutputObject
     >;
 
-    "UpdateWithdrawalAccount(address,bool)": TypedContractEvent<
+    'UpdateWithdrawalAccount(address,bool)': TypedContractEvent<
       UpdateWithdrawalAccountEvent.InputTuple,
       UpdateWithdrawalAccountEvent.OutputTuple,
       UpdateWithdrawalAccountEvent.OutputObject
@@ -936,7 +936,7 @@ export interface IHashflowPool extends BaseContract {
       UpdateWithdrawalAccountEvent.OutputObject
     >;
 
-    "XChainTrade(uint16,bytes32,address,bytes32,bytes32,address,bytes32,uint256,uint256)": TypedContractEvent<
+    'XChainTrade(uint16,bytes32,address,bytes32,bytes32,address,bytes32,uint256,uint256)': TypedContractEvent<
       XChainTradeEvent.InputTuple,
       XChainTradeEvent.OutputTuple,
       XChainTradeEvent.OutputObject
@@ -947,7 +947,7 @@ export interface IHashflowPool extends BaseContract {
       XChainTradeEvent.OutputObject
     >;
 
-    "XChainTradeFill(bytes32)": TypedContractEvent<
+    'XChainTradeFill(bytes32)': TypedContractEvent<
       XChainTradeFillEvent.InputTuple,
       XChainTradeFillEvent.OutputTuple,
       XChainTradeFillEvent.OutputObject

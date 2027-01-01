@@ -2,16 +2,29 @@
 
 This package contains Solidity Smart Contract code for the Hashflow protocol. This code is compatible with EVM chains (e.g. Ethereum, Arbitrum).
 
+Installing:
+
+```shell
+yarn add @hashflow/contracts-evm
+```
+
+The JavaScript exports (network configs, ABIs and deployed addresses) have no
+dependencies. To compile against the `.sol` files, also install OpenZeppelin:
+
+```shell
+yarn add '@openzeppelin/contracts@>=4.9.2 <5'
+```
+
 Compiling the code:
 
 ```shell
-yarn hardhat compile
+yarn build
 ```
 
 Running unit tests:
 
 ```shell
-yarn hardhat test
+yarn test
 ```
 
 # Initializing the Wormhole Messenger
@@ -33,11 +46,12 @@ Hashflow Chain IDs should be configured as such:
 | Avalanche       | 4                 |
 | Polygon         | 5                 |
 | BSC             | 6                 |
-| Solana          | 30                |
-| Ethereum Goerli | 101               |
-| Polygon Mumbai  | 103               |
+| Solana          | 20                |
 | BSC Testnet     | 104               |
-| Solana Devnet   | 130               |
+| Solana Devnet   | 100               |
+
+Hashflow Chain IDs 101 (Goerli), 103 (Mumbai), 105 (zkSync testnet) and 107
+(Monad Testnet) are retired and must not be reused.
 
 The `wormhole-messenger:deploy` task can be used to deploy the contract.
 
@@ -54,8 +68,6 @@ The address of the endpoint contract for each chain is as follows:
 | Avalanche       | 0x54a8e5f9c4CbA08F9943965859F6c34eAF03E26c |
 | Polygon         | 0x7A4B5a56256163F07b2C80A7cA55aBE66c4ec4d7 |
 | BSC             | 0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B |
-| Ethereum Goerli | 0x706abc4E45D419950511e474C7B9Ed348A4a716c |
-| Polygon Mumbai  | 0x0CBE91CF822c73C2315FB05100C2F714765d5c20 |
 | BSC Testnet     | 0x68605AD7b15c732a30b1BbC62BE8F2A509D74b4D |
 
 The `wormhole-messenger:initialize:wormhole` task can be used to initialize the Wormhole contract.

@@ -139,9 +139,10 @@ interface IHashflowPool is IQuote, IERC1271 {
     /// @notice Execute a cross-chain RFQ-T trade.
     /// @param quote The quote to be executed.
     /// @param trader The account that sends baseToken on this chain.
-    function tradeXChainRFQT(XChainRFQTQuote memory quote, address trader)
-        external
-        payable;
+    function tradeXChainRFQT(
+        XChainRFQTQuote memory quote,
+        address trader
+    ) external payable;
 
     /// @notice Execute a cross-chain RFQ-M trade.
     /// @param quote The quote to be executed.

@@ -135,10 +135,10 @@ interface IHashflowRouter is IQuote {
         bytes32 caller
     ) external view returns (bool);
 
-    function authorizedXChainMessengersByPool(address pool, address messenger)
-        external
-        view
-        returns (bool);
+    function authorizedXChainMessengersByPool(
+        address pool,
+        address messenger
+    ) external view returns (bool);
 
     function authorizedXChainMessengersByCallee(
         address callee,

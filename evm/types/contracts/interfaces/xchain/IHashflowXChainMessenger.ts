@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,7 +21,7 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../../../common";
+} from '../../../common.js';
 
 export declare namespace IHashflowXChainMessenger {
   export type XChainQuoteStruct = {
@@ -53,7 +53,7 @@ export declare namespace IHashflowXChainMessenger {
     quoteToken: string,
     baseTokenAmount: bigint,
     quoteTokenAmount: bigint,
-    txid: string
+    txid: string,
   ] & {
     srcChainId: bigint;
     dstChainId: bigint;
@@ -74,57 +74,57 @@ export declare namespace IHashflowXChainMessenger {
 export interface IHashflowXChainMessengerInterface extends Interface {
   getFunction(
     nameOrSignature:
-      | "hChainId"
-      | "router"
-      | "tradeXChain"
-      | "updateXChainRemoteAddress"
-      | "withdrawFunds"
-      | "xChainRemotes"
+      | 'hChainId'
+      | 'router'
+      | 'tradeXChain'
+      | 'updateXChainRemoteAddress'
+      | 'withdrawFunds'
+      | 'xChainRemotes',
   ): FunctionFragment;
 
-  getEvent(nameOrSignatureOrTopic: "UpdateXChainRemoteAddress"): EventFragment;
+  getEvent(nameOrSignatureOrTopic: 'UpdateXChainRemoteAddress'): EventFragment;
 
-  encodeFunctionData(functionFragment: "hChainId", values?: undefined): string;
-  encodeFunctionData(functionFragment: "router", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'hChainId', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'router', values?: undefined): string;
   encodeFunctionData(
-    functionFragment: "tradeXChain",
+    functionFragment: 'tradeXChain',
     values: [
       IHashflowXChainMessenger.XChainQuoteStruct,
       AddressLike,
       BytesLike,
-      BytesLike
-    ]
+      BytesLike,
+    ],
   ): string;
   encodeFunctionData(
-    functionFragment: "updateXChainRemoteAddress",
-    values: [BigNumberish, BytesLike]
+    functionFragment: 'updateXChainRemoteAddress',
+    values: [BigNumberish, BytesLike],
   ): string;
   encodeFunctionData(
-    functionFragment: "withdrawFunds",
-    values?: undefined
+    functionFragment: 'withdrawFunds',
+    values?: undefined,
   ): string;
   encodeFunctionData(
-    functionFragment: "xChainRemotes",
-    values: [BigNumberish]
+    functionFragment: 'xChainRemotes',
+    values: [BigNumberish],
   ): string;
 
-  decodeFunctionResult(functionFragment: "hChainId", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "router", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'hChainId', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'router', data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "tradeXChain",
-    data: BytesLike
+    functionFragment: 'tradeXChain',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateXChainRemoteAddress",
-    data: BytesLike
+    functionFragment: 'updateXChainRemoteAddress',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "withdrawFunds",
-    data: BytesLike
+    functionFragment: 'withdrawFunds',
+    data: BytesLike,
   ): Result;
   decodeFunctionResult(
-    functionFragment: "xChainRemotes",
-    data: BytesLike
+    functionFragment: 'xChainRemotes',
+    data: BytesLike,
   ): Result;
 }
 
@@ -150,107 +150,107 @@ export interface IHashflowXChainMessenger extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
   removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
+    event?: TCEvent,
   ): Promise<this>;
 
-  hChainId: TypedContractMethod<[], [bigint], "view">;
+  hChainId: TypedContractMethod<[], [bigint], 'view'>;
 
-  router: TypedContractMethod<[], [string], "view">;
+  router: TypedContractMethod<[], [string], 'view'>;
 
   tradeXChain: TypedContractMethod<
     [
       xChainQuote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
 
   updateXChainRemoteAddress: TypedContractMethod<
     [hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
 
-  withdrawFunds: TypedContractMethod<[], [void], "nonpayable">;
+  withdrawFunds: TypedContractMethod<[], [void], 'nonpayable'>;
 
   xChainRemotes: TypedContractMethod<
     [hChainId: BigNumberish],
     [string],
-    "view"
+    'view'
   >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
+    key: string | FunctionFragment,
   ): T;
 
   getFunction(
-    nameOrSignature: "hChainId"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'hChainId',
+  ): TypedContractMethod<[], [bigint], 'view'>;
   getFunction(
-    nameOrSignature: "router"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: 'router',
+  ): TypedContractMethod<[], [string], 'view'>;
   getFunction(
-    nameOrSignature: "tradeXChain"
+    nameOrSignature: 'tradeXChain',
   ): TypedContractMethod<
     [
       xChainQuote: IHashflowXChainMessenger.XChainQuoteStruct,
       caller: AddressLike,
       dstContract: BytesLike,
-      dstCalldata: BytesLike
+      dstCalldata: BytesLike,
     ],
     [void],
-    "payable"
+    'payable'
   >;
   getFunction(
-    nameOrSignature: "updateXChainRemoteAddress"
+    nameOrSignature: 'updateXChainRemoteAddress',
   ): TypedContractMethod<
     [hChainId: BigNumberish, remoteAddress: BytesLike],
     [void],
-    "nonpayable"
+    'nonpayable'
   >;
   getFunction(
-    nameOrSignature: "withdrawFunds"
-  ): TypedContractMethod<[], [void], "nonpayable">;
+    nameOrSignature: 'withdrawFunds',
+  ): TypedContractMethod<[], [void], 'nonpayable'>;
   getFunction(
-    nameOrSignature: "xChainRemotes"
-  ): TypedContractMethod<[hChainId: BigNumberish], [string], "view">;
+    nameOrSignature: 'xChainRemotes',
+  ): TypedContractMethod<[hChainId: BigNumberish], [string], 'view'>;
 
   getEvent(
-    key: "UpdateXChainRemoteAddress"
+    key: 'UpdateXChainRemoteAddress',
   ): TypedContractEvent<
     UpdateXChainRemoteAddressEvent.InputTuple,
     UpdateXChainRemoteAddressEvent.OutputTuple,
@@ -258,7 +258,7 @@ export interface IHashflowXChainMessenger extends BaseContract {
   >;
 
   filters: {
-    "UpdateXChainRemoteAddress(uint16,bytes)": TypedContractEvent<
+    'UpdateXChainRemoteAddress(uint16,bytes)': TypedContractEvent<
       UpdateXChainRemoteAddressEvent.InputTuple,
       UpdateXChainRemoteAddressEvent.OutputTuple,
       UpdateXChainRemoteAddressEvent.OutputObject

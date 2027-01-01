@@ -1,38 +1,69 @@
+import type { NewTaskDefinition } from 'hardhat/types/tasks';
+import { parseEther } from 'ethers';
 import { task } from 'hardhat/config';
+import { requireOptions } from './utils';
 
-task('core:transfer-eth', 'Tranfers ETH to an account')
-  .addParam('account', 'Account to send ETH to')
-  .addParam('amount', 'Amount of ETH to end', '0')
-  .setAction(async (taskArgs, hre) => {
-    const allSigners = await hre.ethers.getSigners();
-    const mainSigner = allSigners[0];
+export const coreTasks: NewTaskDefinition[] = [];
 
-    const tx = {
-      to: taskArgs.account,
-      value: BigInt(taskArgs.amount) ** BigInt(18),
-    };
+coreTasks.push(
+  task('core:transfer-eth', 'Tranfers ETH to an account')
+    .addOption({
+      name: 'account',
+      description: 'Account to send ETH to',
+      defaultValue: '',
+    })
+    .addOption({
+      name: 'amount',
+      description: 'Amount of ETH to send',
+      defaultValue: '0',
+    })
+    .setInlineAction(async (taskArgs, hre) => {
+      requireOptions(taskArgs, ['account']);
+      const { ethers } = await hre.network.getOrCreate();
 
-    await (await mainSigner.sendTransaction(tx)).wait();
-  });
+      const allSigners = await ethers.getSigners();
+      const mainSigner = allSigners[0];
 
-task('core:fast-forward-nonce')
-  .addParam('targetNonce', 'The nonce to fast-forward to')
-  .setAction(async (taskArgs, hre) => {
-    const targetNonce = Number(taskArgs.targetNonce);
+      const tx = {
+        to: taskArgs.account,
+        value: parseEther(taskArgs.amount),
+      };
 
-    if (Number.isNaN(targetNonce) || !Number.isInteger(targetNonce)) {
-      throw new Error(`Invalid target nonce ${taskArgs.targetNonce}`);
-    }
+      await (await mainSigner.sendTransaction(tx)).wait();
+    })
+    .build(),
+);
 
-    const allSigners = await hre.ethers.getSigners();
-    const mainSigner = allSigners[0];
-    const mainSignerAddress = await mainSigner.getAddress();
+coreTasks.push(
+  task('core:fast-forward-nonce')
+    .addOption({
+      name: 'targetNonce',
+      description: 'The nonce to fast-forward to',
+      defaultValue: '',
+    })
+    .setInlineAction(async (taskArgs, hre) => {
+      requireOptions(taskArgs, ['targetNonce']);
+      const { ethers } = await hre.network.getOrCreate();
 
-    let signerNonce = await mainSigner.getNonce();
+      const targetNonce = Number(taskArgs.targetNonce);
 
-    while (signerNonce < targetNonce) {
-      console.log(`Signer nonce is at ${signerNonce}. Bumping.`);
-      await hre.run('core:transfer-eth', { account: mainSignerAddress });
-      signerNonce = await mainSigner.getNonce();
-    }
-  });
+      if (Number.isNaN(targetNonce) || !Number.isInteger(targetNonce)) {
+        throw new Error(`Invalid target nonce ${taskArgs.targetNonce}`);
+      }
+
+      const allSigners = await ethers.getSigners();
+      const mainSigner = allSigners[0];
+      const mainSignerAddress = await mainSigner.getAddress();
+
+      let signerNonce = await mainSigner.getNonce();
+
+      while (signerNonce < targetNonce) {
+        console.log(`Signer nonce is at ${signerNonce}. Bumping.`);
+        await hre.tasks
+          .getTask('core:transfer-eth')
+          .run({ account: mainSignerAddress });
+        signerNonce = await mainSigner.getNonce();
+      }
+    })
+    .build(),
+);

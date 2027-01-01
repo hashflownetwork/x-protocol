@@ -1,15 +1,19 @@
-import { BaseContract } from 'ethers';
+import type {
+  BaseContract,
+  BigNumberish,
+  Signer,
+  TransactionResponse,
+} from 'ethers';
 import fs from 'fs';
 import path from 'path';
+import type { NetworkConfigExtended, NetworkNameExtended } from '../src/utils';
 import {
   HARDHAT_NETWORK_CONFIG_BY_NAME,
   MAIN_NETWORK_NAMES,
   TEST_NETWORK_NAMES,
   WORMHOLE_NETWORK_NAMES,
-  NetworkConfigExtended,
-  NetworkNameExtended,
 } from '../src/utils';
-import { HardhatRuntimeEnvironment } from 'hardhat/types';
+import type { HardhatRuntimeEnvironment } from 'hardhat/types/hre';
 
 const CONTRACT_METADATA_DIR = '../deployed-contracts';
 
@@ -86,7 +90,7 @@ export async function registerDeployedContract(
 export function getNetworkConfigFromHardhatRuntimeEnvironment(
   hre: HardhatRuntimeEnvironment,
 ): NetworkConfigExtended {
-  const networkName = hre.hardhatArguments.network as NetworkNameExtended;
+  const networkName = hre.globalOptions.network as NetworkNameExtended;
 
   return HARDHAT_NETWORK_CONFIG_BY_NAME[networkName];
 }
@@ -107,7 +111,38 @@ function getContractMetadata(
 
 function getContractMetadataFilePath(contractName: ContractName): string {
   return path.resolve(
-    __dirname,
+    import.meta.dirname,
     `${CONTRACT_METADATA_DIR}/${contractName}.json`,
   );
+}
+
+export async function sendETH(
+  signer: Signer,
+  value: BigNumberish,
+  recipient: string,
+): Promise<TransactionResponse> {
+  const tx = {
+    from: await signer.getAddress(),
+    to: recipient,
+    value,
+    nonce: await signer.getNonce(),
+    gasLimit: '50000',
+    gasPrice: '100000000000',
+    type: 0,
+  };
+
+  return await signer.sendTransaction(tx);
+}
+
+/** Hardhat 3 options always have a default, so required ones are checked here. */
+export function requireOptions(
+  taskArgs: Record<string, unknown>,
+  names: string[],
+): void {
+  for (const name of names) {
+    if (!taskArgs[name]) {
+      const flag = name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+      throw new Error(`Missing required option --${flag}`);
+    }
+  }
 }
